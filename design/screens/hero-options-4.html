@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heading options: Shubh Lifafa</title>
+<link rel="stylesheet" href="../system/components.css">
+<link rel="stylesheet" href="../system/hero-options-2.css">
+</head>
+<body>
+<!-- The real landing page in a frame. Only the heading is swapped, so what you see is what gets built. -->
+<div class="choose">
+  <iframe title="Landing page with the heading you picked" id="view" src="landing.html"></iframe>
+  <form class="tray" onsubmit="return false">
+    <fieldset><legend>Heading</legend>
+      <label><input type="radio" name="t" value="now" checked><span>Now</span></label>
+      <label><input type="radio" name="t" value="a"><span>A The lifafa your guests can scan</span></label>
+      <label><input type="radio" name="t" value="b"><span>B Remember everyone who blessed you</span></label>
+      <label><input type="radio" name="t" value="c"><span>C Never lose a blessing again</span></label>
+      <label><input type="radio" name="t" value="d"><span>D Shagun from everyone you love</span></label>
+      <label><input type="radio" name="t" value="e"><span>E Scan, bless, give shagun</span></label>
+      <label><input type="radio" name="t" value="f"><span>F <b lang="hi" style="font:400 1.05em/1 var(--font-display)">शगुन भी, आशीर्वाद भी</b></span></label>
+    </fieldset>
+    <fieldset><legend>Screen</legend>
+      <label><input type="radio" name="s" value="wide" checked><span>Computer</span></label>
+      <label><input type="radio" name="s" value="phone"><span>Phone</span></label>
+    </fieldset>
+  </form>
+</div>
+<script>
+(() => {
+  document.documentElement.classList.add("chooser");
+  const T = { now: ["Every blessing,", "with a name", "on it"], a: ["The lifafa", "your guests", "can scan"], b: ["Remember", "everyone who", "blessed you"], c: ["Never lose", "a blessing", "again"], d: ["Shagun from", "everyone", "you love"], e: ["Scan, bless,", "give shagun"], f: ["शगुन भी,", "आशीर्वाद भी"] };
+  const v = document.querySelector("#view"), tray = document.querySelector(".tray");
+  for (const [k, x] of new URLSearchParams(location.hash.slice(1))) { const i = document.querySelector(`input[name="${CSS.escape(k)}"][value="${CSS.escape(x)}"]`); if (i) i.checked = true; }
+  function show() {
+    const f = new FormData(tray), t = f.get("t"), d = v.contentDocument, h = d && d.querySelector(".hero h1"); v.classList.toggle("narrow", f.get("s") === "phone");
+    history.replaceState(null, "", `#t=${t}&s=${f.get("s")}`); if (!h) return;
+    h.lang = t === "f" ? "hi" : "en"; h.replaceChildren(...T[t].flatMap(x => { const s = d.createElement("span"); s.textContent = x; return [s, " "]; }));
+    d.querySelector(".hero").dispatchEvent(new CustomEvent("headline")); v.contentWindow.scrollTo(0, 0);
+  }
+  v.addEventListener("load", show); tray.addEventListener("change", show);
+})();
+</script>
+</body>
+</html>

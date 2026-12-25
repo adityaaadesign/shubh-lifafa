@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero options: Shubh Lifafa</title>
+<link rel="stylesheet" href="../system/components.css">
+<link rel="stylesheet" href="../system/hero-options.css">
+</head>
+<body>
+<!-- This page has two jobs. Opened normally it is the chooser: a bar and a frame. With ?h= it is one hero, full screen. -->
+
+<div class="choose" hidden>
+  <iframe title="The hero you picked" id="view"></iframe>
+  <form class="tray" onsubmit="return false">
+    <fieldset><legend>Hero</legend>
+      <label><input type="radio" name="h" value="1" checked><span>1 Lotus pond</span></label>
+      <label><input type="radio" name="h" value="2"><span>2 Big envelope</span></label>
+      <label><input type="radio" name="h" value="3"><span>3 Phone in the pond</span></label>
+      <label><input type="radio" name="h" value="4"><span>4 Big Hindi name</span></label>
+    </fieldset>
+    <fieldset id="logos"><legend>Logo</legend>
+      <label><input type="radio" name="l" value="a" checked><span>A Hindi only</span></label>
+      <label><input type="radio" name="l" value="b"><span>B English only</span></label>
+      <label><input type="radio" name="l" value="c"><span>C Side by side</span></label>
+      <label><input type="radio" name="l" value="d"><span>D Lotus and English</span></label>
+    </fieldset>
+    <fieldset><legend>Screen</legend>
+      <label><input type="radio" name="s" value="wide" checked><span>Computer</span></label>
+      <label><input type="radio" name="s" value="phone"><span>Phone</span></label>
+    </fieldset>
+  </form>
+</div>
+
+<div class="h" hidden>
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="Shubh Lifafa">
+      <img class="flower" src="../art/looks/a-centre.webp" width="320" height="320" alt="">
+      <b lang="hi">शुभ लिफ़ाफ़ा</b><span>Shubh Lifafa</span>
+    </a>
+    <a class="enter" href="couple-setup.html#c6" target="_top">Sign in</a>
+  </header>
+  <main id="top">
+    <div class="text">
+      <h1>Every blessing, with a name on it</h1>
+      <p>Put our QR at your wedding. Guests scan it, send shagun by UPI and write a blessing.</p>
+      <a class="btn btn-primary" href="couple-setup.html" target="_top">Make our envelope</a>
+    </div>
+    <img class="env" src="../art/looks/h-envelope.webp" width="1900" height="1240" alt="A green envelope painted with lotuses, closed with a red wax seal">
+    <img class="phone" src="../art/screens/guest-s1.webp" width="643" height="1398" alt="A guest's phone showing Ananya and Rohan's envelope">
+    <p class="giant" lang="hi" aria-hidden="true">शुभ लिफ़ाफ़ा</p>
+  </main>
+  <div class="grove" aria-hidden="true"></div>
+</div>
+
+<script>
+(() => {
+  const q = new URLSearchParams(location.search), $ = s => document.querySelector(s);
+  if (q.has("h")) {
+    const e = $(".h"); e.hidden = false; e.className = "h h" + (q.get("h").match(/^[1-4]$/) || [1])[0] + " l" + (q.get("l") || "a").replace(/[^a-d]/g, ""); return;
+  }
+  document.documentElement.classList.add("chooser"); $(".choose").hidden = false;
+  const now = new URLSearchParams(location.hash.slice(1));
+  for (const [k, v] of now) { const i = document.querySelector(`input[name="${CSS.escape(k)}"][value="${CSS.escape(v)}"]`); if (i) i.checked = true; }
+  function show() {
+    const f = new FormData($(".tray")), h = f.get("h") || "4", l = f.get("l") || now.get("l") || "a";
+    $("#logos").disabled = h === "4"; // in this one the big word is the logo
+    $("#view").classList.toggle("narrow", f.get("s") === "phone");
+    const u = `?h=${h}&l=${l}`; if ($("#view").dataset.u !== u) { $("#view").dataset.u = u; $("#view").contentWindow.location.replace(location.pathname + u); }
+    now.set("l", l); history.replaceState(null, "", `#h=${h}&l=${l}&s=${f.get("s")}`);
+  }
+  $(".tray").addEventListener("change", show); show();
+})();
+</script>
+</body>
+</html>

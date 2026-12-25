@@ -1,0 +1,78 @@
+/* The landing page. A real page, not a board: it works from 320 px up. Loads after components.css and poster.css.
+   The first screen lives in hero-live.css and hero-live.js. */
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--surface-page); color: var(--text); font-family: var(--font-ui); font-size: var(--text-md); line-height: var(--leading-body); overflow-x: clip; }
+.wrap { width: min(1160px, 100% - 2 * var(--space-screen)); margin-inline: auto; }
+.skip { position: absolute; left: var(--s-4); top: -80px; z-index: 9; padding: var(--s-3) var(--s-4); background: var(--khadi-0); color: var(--text); border-radius: var(--radius-control); } .skip:focus { top: var(--s-4); }
+:is(h1, h2, h3) { font-family: var(--font-display); font-weight: 400; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(1.625rem, 1rem + 2.8vw, 3.25rem); line-height: 1.15; }
+[lang="hi"], [lang="mr"] { font-family: var(--font-display); font-weight: 400; }
+a.btn { text-decoration: none; } a.btn-text { text-decoration: underline; }
+.say { max-width: 52ch; margin: var(--s-3) 0 0; color: var(--text-muted); font-size: var(--text-lg); line-height: 1.5; text-wrap: pretty; }
+:is(.steps, .wall, summary):focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: 4px; border-radius: var(--radius-paper); }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ── Why ── */
+.why { padding-block: clamp(64px, 9vw, 120px); background: var(--khadi-50); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.versus { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.versus :is(th, td) { padding: var(--s-4) var(--s-4) var(--s-4) 0; text-align: left; vertical-align: top; font-size: clamp(1rem, .75rem + 1.1vw, 1.625rem); line-height: 1.35; text-wrap: pretty; }
+.versus :is(th, td):last-child { padding: var(--s-4) 0 var(--s-4) clamp(16px, 4vw, 48px); }
+.versus th { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.125rem, .8rem + 1.35vw, 1.875rem); }
+.versus :is(th, td):first-child { color: var(--text-muted); } .versus td:last-child { font-weight: 600; } .versus th:last-child { color: var(--green-800); }
+.versus td { border-top: 1px solid var(--rule); }
+.versus th > div { max-width: 340px; margin-bottom: var(--s-5); }
+.env-plain { display: grid; align-content: center; gap: 16%; aspect-ratio: 2 / 1; padding: 0 12%; container-type: inline-size; background: var(--khadi-0); border-radius: var(--radius-paper); box-shadow: var(--shadow-envelope); }
+.env-plain i { border-bottom: 1.5px dashed var(--gold-600); font: 400 max(14px, 6cqw)/1.5 var(--font-ui); min-height: 1.5em; } .env-plain i + i { width: 55%; }
+
+/* ── Guests ── */
+section { scroll-margin-top: var(--s-5); }
+.day, .posters, .promise, .ask-us { padding-block: clamp(64px, 9vw, 120px); }
+.steps, .wall { list-style: none; margin: var(--s-7) 0 0; padding: 0 max(var(--space-screen), (100% - 1160px) / 2) var(--s-3); display: grid; grid-auto-flow: column; gap: var(--s-5); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space-screen); }
+.steps { grid-auto-columns: min(250px, 68vw); } .wall { grid-auto-columns: min(300px, 74vw); }
+:is(.steps, .wall) li { scroll-snap-align: start; min-width: 0; }
+.steps img { display: block; width: 100%; height: auto; border-radius: var(--radius-control); box-shadow: var(--shadow-envelope); margin: 6px 0 var(--s-5); }
+.steps h3 { font-size: var(--text-xl); line-height: 1.25; } .steps p { margin: var(--s-1) 0 0; color: var(--text-muted); text-wrap: pretty; }
+
+/* ── Posters ── */
+.posters { background: var(--khadi-300); }
+.posters .say { color: var(--text); }
+.your-names { display: grid; grid-template-columns: repeat(2, minmax(0, 200px)); gap: var(--s-3); margin-top: var(--s-6); }
+.wall { margin-top: var(--s-6); } .wall .pst { box-shadow: var(--shadow-paper); } .wall [data-live]:not(.pst) { aspect-ratio: 210 / 297; background: var(--khadi-100); }
+.wall li > p { margin: var(--s-3) 0 0; font-weight: 600; }
+@media (min-width: 1000px) { .steps, .wall { grid-auto-columns: minmax(0, 1fr); overflow: visible; } .steps { gap: var(--s-7); } }
+
+/* ── The notebook ── */
+.two { display: grid; gap: clamp(32px, 6vw, 88px); }
+.book { background: var(--green-800); color: var(--khadi-50); padding-block: clamp(64px, 9vw, 120px); }
+.book h2 { color: var(--gold-300); } .book p { max-width: 46ch; margin: var(--s-4) 0 0; color: var(--khadi-100); text-wrap: pretty; }
+.reg { width: 100%; align-self: start; border-collapse: collapse; background: var(--khadi-50); color: var(--text); border-radius: var(--radius-paper); box-shadow: 0 24px 40px -18px rgba(8,23,15,.7); }
+.reg caption { caption-side: bottom; padding-top: var(--s-3); text-align: left; font-size: var(--text-xs); color: var(--khadi-100); }
+.reg th { padding: var(--s-4) var(--s-5) var(--s-2); text-align: left; font-weight: 600; font-size: var(--text-xs); color: var(--text-muted); }
+.reg td { padding: var(--s-3) var(--s-5); vertical-align: top; border-top: 1px solid var(--rule); line-height: 1.45; }
+.reg :is(th, td):last-child { width: 132px; text-align: right; border-left: 4px double rgba(163,51,58,.5); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.reg b { display: block; font-weight: 600; } .reg td:last-child b { font-weight: 700; } .reg span { display: block; font-size: var(--text-xs); color: var(--text-muted); } .reg span:is([lang="hi"], [lang="mr"]) { font-size: 1rem; }
+@media (max-width: 480px) { .reg :is(th, td) { padding-inline: var(--s-4); } .reg :is(th, td):last-child { width: 108px; } }
+
+/* ── Promises ── */
+.promise dl { margin: var(--s-6) 0 0; }
+.promise dl > div { display: grid; gap: var(--s-1) var(--s-6); padding: var(--s-5) 0; border-top: 1px solid var(--rule); }
+.promise dt { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.25; color: var(--green-800); } .promise dd { margin: 0; max-width: 54ch; font-size: var(--text-lg); line-height: 1.5; color: var(--text-muted); text-wrap: pretty; }
+
+/* ── Questions ── */
+.ask-us { padding-top: 0; }
+details { border-top: 1px solid var(--rule); } details:last-child { border-bottom: 1px solid var(--rule); }
+summary { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 64px; padding: var(--s-3) 0; font-weight: 600; font-size: var(--text-lg); line-height: 1.4; cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: 10px; height: 10px; margin: -6px 4px 0 0; border: solid var(--text-gold); border-width: 0 2px 2px 0; transform: rotate(45deg); } details[open] summary::after { transform: rotate(225deg); margin-top: 6px; }
+details p { margin: 0; padding: 0 var(--s-6) var(--s-5) 0; max-width: 58ch; color: var(--text-muted); text-wrap: pretty; }
+@media (min-width: 900px) { .two { grid-template-columns: 1fr 1fr; } .ask-us .two { grid-template-columns: 1fr 1.7fr; } .promise dl > div { grid-template-columns: 1fr 1.7fr; } }
+
+/* ── The end ── */
+.last { background: var(--green-950); color: var(--khadi-50); padding-top: clamp(64px, 9vw, 120px); }
+.last > .wrap:first-child { display: grid; justify-items: center; text-align: center; gap: var(--s-6); }
+.last .holds { width: min(520px, 100%); } /* the envelope's padding is a % of this box */ .last .env-front { transform: rotate(-2deg); } .last h2 { max-width: 16ch; }
+.btn.light { max-width: 340px; background: var(--khadi-50); color: var(--green-800); box-shadow: inset 0 0 0 4px var(--khadi-50), inset 0 0 0 5px var(--gold-600); }
+@media (hover: hover) and (pointer: fine) { .btn.light:hover { background: var(--khadi-0) !important; } }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-6); margin-top: clamp(56px, 8vw, 104px); padding-block: var(--s-5) var(--s-6); border-top: 1px solid rgba(209,170,85,.3); font-size: var(--text-xs); color: var(--green-200); } footer > span:first-child { font-family: var(--font-display); font-size: var(--text-md); } footer b { font-size: 1.125rem; color: var(--gold-300); margin-right: var(--s-1); }

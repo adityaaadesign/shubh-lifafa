@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shagun: six directions to explore</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#E6E7EA;color:#1d1a18;font-family:Hind,system-ui,sans-serif;font-size:16px;line-height:1.5;padding:32px 20px 80px}
+  .intro{max-width:760px;margin:0 auto 36px}
+  .intro h1{font-family:Hind;font-weight:600;font-size:30px;line-height:1.2;margin-bottom:8px}
+  .intro p{color:#4a4440}
+  .dir{max-width:760px;margin:0 auto 40px;background:#fff;border-radius:22px;padding:24px;display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start}
+  @media (max-width:700px){.dir{grid-template-columns:1fr}.phone{margin:0 auto}}
+  .info h2{font-family:Hind;font-weight:600;font-size:24px;line-height:1.2}
+  .info .feel{color:#4a4440;margin:4px 0 16px}
+  .info h3{font-size:14px;font-weight:600;color:#6b625c;margin:16px 0 6px}
+  .info p{font-size:15px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:flex;align-items:center;gap:8px;font-size:13px;background:#f5f3f1;border-radius:999px;padding:4px 10px 4px 4px}
+  .chip i{width:22px;height:22px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.08)}
+  .info .spec{font-size:30px;line-height:1.15;margin-top:4px}
+  .info .spec small{display:block;font-size:14px;color:#6b625c;font-family:Hind}
+  .risk{background:#fbf1ec;border-radius:12px;padding:10px 12px;margin-top:16px;font-size:14px}
+  .num{font-size:13px;color:#6b625c;margin-bottom:2px}
+
+  /* phone frame shared */
+  .phone{width:300px;height:620px;border-radius:34px;overflow:hidden;position:relative;box-shadow:0 18px 40px rgba(30,20,10,.22),0 0 0 6px #1d1a18}
+  .phone .brand{position:absolute;top:20px;left:20px;font-size:18px}
+  .phone .lang{position:absolute;top:22px;right:20px;font-size:14px}
+  .phone .cta{position:absolute;left:18px;right:18px;bottom:26px;height:60px;border-radius:30px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px}
+  .phone .cta small{font-size:15px;opacity:.85}
+  .phone svg.bg{position:absolute;inset:0}
+
+  /* 1 Lifafa press */
+  .lifafa{background:#B8255A;color:#3D0A26}
+  .lifafa .brand,.lifafa .lang{color:#FBE3EA;font-family:"Yatra One"}
+  .lifafa .window{position:absolute;top:200px;left:22px;right:22px;background:#FBE3EA;border-radius:6px;padding:22px 18px;text-align:center;outline:2px solid #C8961E;outline-offset:-8px}
+  .lifafa .window .nm{font-family:"Yatra One";font-weight:400;font-size:40px;line-height:1.05}
+  .lifafa .window p{font-family:Mukta;font-size:15px;margin-top:8px}
+  .lifafa .meta{position:absolute;top:420px;left:22px;right:22px;color:#FBE3EA;font-family:Mukta;font-size:15px;text-align:center}
+  .lifafa .meta b{font-family:"Yatra One";font-weight:400;font-size:20px;color:#FFE08A}
+  .lifafa .cta{background:#3D0A26;color:#FBE3EA;font-family:"Yatra One"}
+
+  /* 2 Mithai dabba */
+  .mithai{background:#8DBF6A;color:#2E1A47}
+  .mithai .brand,.mithai .lang{font-family:Tillana;font-weight:800}
+  .mithai .lid{position:absolute;top:70px;left:16px;right:16px;background:#F28AB3;border-radius:16px;padding:18px 16px;text-align:center;border:3px solid #2E1A47}
+  .mithai .lid .nm{font-family:Tillana;font-weight:800;font-size:38px;line-height:1}
+  .mithai .lid p{font-family:Hind;font-size:15px;margin-top:6px}
+  .mithai .tray{position:absolute;top:250px;left:16px;right:16px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .mithai .tray span{aspect-ratio:1;transform:rotate(45deg) scale(.72);background:repeating-linear-gradient(135deg,#E4E7EA 0 3px,#C9CDD2 3px 5px);border-radius:3px}
+  .mithai .tray span.e{background:transparent;outline:2px dashed rgba(46,26,71,.35)}
+  .mithai .meta{position:absolute;top:410px;left:18px;right:18px;font-family:Hind;font-size:15px;text-align:center}
+  .mithai .meta b{font-family:Tillana;font-weight:800;font-size:20px}
+  .mithai .cta{background:#2E1A47;color:#F7B8D2;font-family:Tillana;font-weight:800}
+
+  /* 3 Kolam doorway */
+  .kolam{background:#9E3B26;color:#F7F3EC}
+  .kolam .brand,.kolam .lang{font-family:Eczar;font-weight:600}
+  .kolam .nm{position:absolute;top:300px;left:0;right:0;text-align:center;font-family:Eczar;font-weight:800;font-size:40px;line-height:1.05}
+  .kolam .date{position:absolute;top:396px;left:0;right:0;text-align:center;font-family:"Martel Sans";font-size:15px}
+  .kolam .meta{position:absolute;top:440px;left:18px;right:18px;text-align:center;font-family:"Martel Sans";font-size:15px}
+  .kolam .meta b{color:#F7C75A;font-family:Eczar;font-size:20px}
+  .kolam .cta{background:#F7F3EC;color:#9E3B26;font-family:Eczar;font-weight:800}
+
+  /* 4 Pichhwai night */
+  .pichhwai{background:#14204A;color:#F2EEE4}
+  .pichhwai .brand,.pichhwai .lang{font-family:"Tiro Devanagari Hindi"}
+  .pichhwai .nm{position:absolute;top:150px;left:22px;right:22px;font-family:"Tiro Devanagari Hindi";font-weight:400;font-size:44px;line-height:1.02}
+  .pichhwai .date{position:absolute;top:262px;left:22px;font-family:"Anek Devanagari";font-size:15px;color:#E3A33A}
+  .pichhwai .meta{position:absolute;top:300px;left:22px;right:22px;font-family:"Anek Devanagari";font-size:15px}
+  .pichhwai .meta b{font-family:"Tiro Devanagari Hindi";font-weight:400;font-size:20px;color:#E58FA8}
+  .pichhwai .cta{background:#E58FA8;color:#14204A;font-family:"Tiro Devanagari Hindi"}
+
+  /* 5 Painted signboard */
+  .sign{background:#FFD21F;color:#121212}
+  .sign .brand,.sign .lang{font-family:"Bakbak One"}
+  .sign .board{position:absolute;top:96px;left:16px;right:16px;background:#0B6E4F;border:5px solid #121212;border-radius:10px;padding:18px 12px;text-align:center;color:#FFD21F}
+  .sign .board .nm{font-family:"Bakbak One";font-weight:400;font-size:42px;line-height:1;color:#FFF;text-shadow:3px 3px 0 #D7261E,5px 5px 0 #121212}
+  .sign .board p{font-family:Khula;font-weight:700;font-size:15px;margin-top:10px}
+  .sign .stripe{position:absolute;top:290px;left:0;right:0;height:18px;background:repeating-linear-gradient(90deg,#D7261E 0 22px,#FFD21F 22px 30px,#3FA7D6 30px 52px,#FFD21F 52px 60px)}
+  .sign .meta{position:absolute;top:340px;left:18px;right:18px;text-align:center;font-family:Khula;font-size:15px;font-weight:700}
+  .sign .meta b{font-family:"Bakbak One";font-weight:400;font-size:24px;color:#D7261E}
+  .sign .cta{background:#B81D16;color:#FFFFFF;font-family:"Bakbak One";border:4px solid #121212}
+
+  /* 6 Phulkari thread */
+  .phulkari{background:#7A2418;color:#FFF6E8}
+  .phulkari .brand,.phulkari .lang{font-family:Khand;font-weight:700}
+  .phulkari .nm{position:absolute;top:288px;left:22px;right:22px;font-family:Khand;font-weight:700;font-size:46px;line-height:.95;color:#F6B518}
+  .phulkari .date{position:absolute;top:392px;left:22px;font-family:Hind;font-size:15px}
+  .phulkari .meta{position:absolute;top:426px;left:22px;right:22px;font-family:Hind;font-size:15px}
+  .phulkari .meta b{font-family:Khand;font-weight:700;font-size:22px;color:#F6B518}
+  .phulkari .cta{background:#F6B518;color:#5A160D;font-family:Khand;font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="intro">
+  <h1>Six directions for Shagun</h1>
+  <p>Each one starts from something Indian families already know by heart. Each phone shows the couple's page that guests open. The couple is sample data. Pick one or two you like, mix parts of them, or bring your own inspiration.</p>
+</header>
+
+<!-- 1 -->
+<section class="dir">
+  <div class="phone lifafa">
+    <svg class="bg" viewBox="0 0 300 620" aria-hidden="true">
+      <path d="M0 0 H300 V120 L150 200 L0 120 Z" fill="#961A4B"/>
+      <path d="M0 120 L150 200 L300 120" fill="none" stroke="#C8961E" stroke-width="2"/>
+      <circle cx="150" cy="198" r="30" fill="#3D0A26"/><circle cx="150" cy="198" r="24" fill="none" stroke="#C8961E" stroke-width="1.5"/>
+      <text x="150" y="206" text-anchor="middle" font-family="Yatra One" font-size="20" fill="#FFE08A">शुभ</text>
+    </svg>
+    <span class="brand">Shagun</span><span class="lang">हिंदी</span>
+    <div class="window" style="top:250px"><p class="nm">Ananya &amp; Rohan</p><p>14 February 2027, Jaipur</p></div>
+    <p class="meta" style="top:430px"><b>128</b> blessings sealed so far<br>Dreaming of Kyoto</p>
+    <div class="cta">Give shagun <small>शगुन दें</small></div>
+  </div>
+  <div class="info">
+    <p class="num">Direction 1</p>
+    <h2>Lifafa press</h2>
+    <p class="feel">The whole page is the shagun envelope itself: printed pink paper, a flap, a seal that says शुभ.</p>
+    <h3>How blessings show up</h3>
+    <p>Giving folds the flap shut and presses the seal. The blessings wall is a stack of sealed envelopes, each with a name, never an amount.</p>
+    <h3>Palette</h3>
+    <div class="chips"><span class="chip"><i style="background:#B8255A"></i>Envelope pink</span><span class="chip"><i style="background:#961A4B"></i>Flap</span><span class="chip"><i style="background:#3D0A26"></i>Plum ink</span><span class="chip"><i style="background:#FBE3EA"></i>Window blush</span><span class="chip"><i style="background:#C8961E"></i>Foil ochre</span></div>
+    <h3>Type: Yatra One + Mukta</h3>
+    <p class="spec" style="font-family:'Yatra One'">Ananya &amp; Rohan शगुन<small>Printed-envelope lettering, a plain sans for reading</small></p>
+    <p class="risk">Risk: the most literal idea. The foil has to stay a flat printed ink, or it slides into the gold bling you ruled out.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="dir">
+  <div class="phone mithai">
+    <span class="brand">Shagun</span><span class="lang">हिंदी</span>
+    <div class="lid"><p class="nm">Ananya &amp; Rohan</p><p>14 February 2027, Jaipur</p></div>
+    <svg class="bg" viewBox="0 0 300 620" aria-hidden="true" style="pointer-events:none"><path d="M0 232 H300" stroke="#F29E38" stroke-width="3" stroke-dasharray="10 6"/></svg>
+    <div class="tray"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="e"></span><span class="e"></span><span class="e"></span></div>
+    <p class="meta"><b>128</b> blessings in the box<br>Next box: our Kyoto trip</p>
+    <div class="cta">Give shagun <small>शगुन दें</small></div>
+  </div>
+  <div class="info">
+    <p class="num">Direction 2</p>
+    <h2>Mithai dabba</h2>
+    <p class="feel">The sweet box everyone brings to a wedding: pista green, barfi pink, silver vark, a printed shop-style lid.</p>
+    <h3>How blessings show up</h3>
+    <p>Each blessing is one more silver-vark barfi placed in the box. A dream is a box that fills up piece by piece. Joyful and a little playful.</p>
+    <h3>Palette</h3>
+    <div class="chips"><span class="chip"><i style="background:#8DBF6A"></i>Pista green</span><span class="chip"><i style="background:#F28AB3"></i>Barfi pink</span><span class="chip"><i style="background:#D9DCE0"></i>Silver vark</span><span class="chip"><i style="background:#F29E38"></i>Kesar</span><span class="chip"><i style="background:#2E1A47"></i>Box ink</span></div>
+    <h3>Type: Tillana + Hind</h3>
+    <p class="spec" style="font-family:Tillana;font-weight:800">Ananya &amp; Rohan शगुन<small>Rounded sweet-shop lettering, a friendly sans for reading</small></p>
+    <p class="risk">Risk: can tip into cute and casual. Needs restraint to still feel like a wedding, not a food app.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="dir">
+  <div class="phone kolam">
+    <svg class="bg" viewBox="0 0 300 620" aria-hidden="true">
+      <g fill="#F7F3EC">
+        <circle cx="90" cy="110" r="4"/><circle cx="150" cy="110" r="4"/><circle cx="210" cy="110" r="4"/>
+        <circle cx="60" cy="160" r="4"/><circle cx="120" cy="160" r="4"/><circle cx="180" cy="160" r="4"/><circle cx="240" cy="160" r="4"/>
+        <circle cx="90" cy="210" r="4"/><circle cx="150" cy="210" r="4"/><circle cx="210" cy="210" r="4"/>
+        <circle cx="120" cy="260" r="4" opacity=".35"/><circle cx="180" cy="260" r="4" opacity=".35"/>
+      </g>
+      <g fill="none" stroke="#F7F3EC" stroke-width="2.5" stroke-linecap="round">
+        <path d="M150 85 C185 85 185 135 150 135 C115 135 115 85 150 85 Z"/>
+        <path d="M150 185 C185 185 185 235 150 235 C115 235 115 185 150 185 Z"/>
+        <path d="M90 135 C125 135 125 185 90 185 C55 185 55 135 90 135 Z"/>
+        <path d="M210 135 C245 135 245 185 210 185 C175 185 175 135 210 135 Z"/>
+        <path d="M120 160 L150 135 L180 160 L150 185 Z"/>
+      </g>
+      <g fill="#E9A825"><circle cx="150" cy="160" r="6"/></g>
+      <path d="M0 500 H300" stroke="#C4122F" stroke-width="6"/>
+    </svg>
+    <span class="brand">Shagun</span><span class="lang">हिंदी</span>
+    <p class="nm">Ananya &amp; Rohan</p>
+    <p class="date">14 February 2027, Jaipur</p>
+    <p class="meta"><b>128</b> blessings drawn into the kolam<br>Dreaming of Kyoto</p>
+    <div class="cta">Give shagun <small>शगुन दें</small></div>
+  </div>
+  <div class="info">
+    <p class="num">Direction 3</p>
+    <h2>Kolam doorway</h2>
+    <p class="feel">The welcome drawn in rice flour at the doorstep: white dots and loops on a red-oxide floor.</p>
+    <h3>How blessings show up</h3>
+    <p>Kolam is literally a grid of dots joined by one line. Each blessing adds a dot, and the line loops around it. The couple's kolam grows across the wedding.</p>
+    <h3>Palette</h3>
+    <div class="chips"><span class="chip"><i style="background:#9E3B26"></i>Red-oxide floor</span><span class="chip"><i style="background:#F7F3EC"></i>Rice flour</span><span class="chip"><i style="background:#E9A825"></i>Turmeric</span><span class="chip"><i style="background:#C4122F"></i>Kumkum</span><span class="chip"><i style="background:#0F6E74"></i>Peacock teal</span></div>
+    <h3>Type: Eczar + Martel Sans</h3>
+    <p class="spec" style="font-family:Eczar;font-weight:800">Ananya &amp; Rohan शगुन<small>A strong Indian-designed serif, a clean sans from the same tradition</small></p>
+    <p class="risk">Risk: the kolam drawing has to be done really well. A clumsy one looks like clip-art.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="dir">
+  <div class="phone pichhwai">
+    <svg class="bg" viewBox="0 0 300 620" aria-hidden="true">
+      <g fill="#F2EEE4" opacity=".7"><circle cx="40" cy="60" r="1.5"/><circle cx="90" cy="100" r="1"/><circle cx="260" cy="70" r="1.5"/><circle cx="200" cy="40" r="1"/><circle cx="150" cy="120" r="1.2"/><circle cx="30" cy="140" r="1"/><circle cx="270" cy="130" r="1.2"/></g>
+      <circle cx="240" cy="96" r="26" fill="#F2EEE4"/>
+      <rect y="380" width="300" height="240" fill="#0E1838"/>
+      <g fill="#2E6B4F"><ellipse cx="50" cy="430" rx="40" ry="12"/><ellipse cx="200" cy="420" rx="46" ry="13"/><ellipse cx="120" cy="470" rx="38" ry="11"/><ellipse cx="260" cy="470" rx="36" ry="11"/></g>
+      <g fill="#E58FA8">
+        <path d="M100 410 C100 385 112 372 120 368 C128 372 140 385 140 410 Z"/>
+        <path d="M90 412 C92 396 100 388 110 386 C104 396 104 404 108 412 Z"/><path d="M150 412 C148 396 140 388 130 386 C136 396 136 404 132 412 Z"/>
+        <path d="M225 398 C225 380 232 372 238 370 C244 372 251 380 251 398 Z" opacity=".8"/>
+      </g>
+      <path d="M70 380 C70 370 78 364 84 362 C90 364 98 370 98 380 Z" fill="#E58FA8" opacity=".35"/>
+    </svg>
+    <span class="brand">Shagun</span><span class="lang">हिंदी</span>
+    <p class="nm">Ananya &amp; Rohan</p>
+    <p class="date">14 February 2027, Jaipur</p>
+    <p class="meta"><b>128</b> blessings have bloomed<br>One lotus left to open: Kyoto</p>
+    <div class="cta">Give shagun <small>शगुन दें</small></div>
+  </div>
+  <div class="info">
+    <p class="num">Direction 4</p>
+    <h2>Pichhwai night</h2>
+    <p class="feel">Inspired by Nathdwara pichhwai paintings: a deep indigo night, a moon, and a lotus pond. Calm, artful, premium.</p>
+    <h3>How blessings show up</h3>
+    <p>Each dream is a lotus. Every blessing opens a petal, and the pond fills with flowers. The quietest and most "luxury" of the six.</p>
+    <h3>Palette</h3>
+    <div class="chips"><span class="chip"><i style="background:#14204A"></i>Night indigo</span><span class="chip"><i style="background:#E58FA8"></i>Lotus pink</span><span class="chip"><i style="background:#2E6B4F"></i>Leaf green</span><span class="chip"><i style="background:#E3A33A"></i>Kesar</span><span class="chip"><i style="background:#F2EEE4"></i>Moonlight</span></div>
+    <h3>Type: Tiro Devanagari Hindi + Anek Devanagari</h3>
+    <p class="spec" style="font-family:'Tiro Devanagari Hindi'">Ananya &amp; Rohan शगुन<small>A classical bilingual serif, a modern sans with true Hindi support</small></p>
+    <p class="risk">Risk: pichhwai is devotional art, so we borrow the night, moon and lotus only, never any deity imagery. A dark page also needs extra care for contrast.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="dir">
+  <div class="phone sign">
+    <span class="brand">Shagun</span><span class="lang">हिंदी</span>
+    <div class="board"><p class="nm">Ananya &amp; Rohan</p><p>14 February 2027, Jaipur</p></div>
+    <div class="stripe"></div>
+    <p class="meta"><b>128</b> blessings so far<br>Next stop: Kyoto!</p>
+    <div class="cta">Give shagun <small>शगुन दें</small></div>
+  </div>
+  <div class="info">
+    <p class="num">Direction 5</p>
+    <h2>Painted signboard</h2>
+    <p class="feel">India's hand-painted shop boards and truck lettering: loud yellow, painted green boards, shadowed letters.</p>
+    <h3>How blessings show up</h3>
+    <p>Each guest's name is "painted" onto the board as they bless. The most fun and street-level of the six, and very shareable.</p>
+    <h3>Palette</h3>
+    <div class="chips"><span class="chip"><i style="background:#FFD21F"></i>Signboard yellow</span><span class="chip"><i style="background:#0B6E4F"></i>Board green</span><span class="chip"><i style="background:#D7261E"></i>Truck red</span><span class="chip"><i style="background:#3FA7D6"></i>Sky blue</span><span class="chip"><i style="background:#121212"></i>Paint black</span></div>
+    <h3>Type: Bakbak One + Khula</h3>
+    <p class="spec" style="font-family:'Bakbak One'">Ananya &amp; Rohan शगुन<small>Chunky painted lettering, a sturdy sans for reading</small></p>
+    <p class="risk">Risk: can read as comedy or kitsch, and some families may find it not "wedding" enough.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="dir">
+  <div class="phone phulkari">
+    <svg class="bg" viewBox="0 0 300 620" aria-hidden="true">
+      <defs>
+        <pattern id="satinA" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.2" height="4" fill="#F6B518"/><rect x="2.2" width="1.8" height="4" fill="#E79A0A"/></pattern>
+        <pattern id="satinB" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="2.2" height="4" fill="#D3266B"/><rect x="2.2" width="1.8" height="4" fill="#B01A57"/></pattern>
+        <pattern id="satinC" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2.2" height="4" fill="#F26B1D"/><rect x="2.2" width="1.8" height="4" fill="#D65610"/></pattern>
+      </defs>
+      <g transform="translate(150 160)">
+        <path d="M0 -100 L60 0 L0 100 L-60 0 Z" fill="url(#satinA)"/>
+        <path d="M0 -60 L36 0 L0 60 L-36 0 Z" fill="url(#satinB)"/>
+        <path d="M0 -26 L16 0 L0 26 L-16 0 Z" fill="url(#satinC)"/>
+        <path d="M-110 -40 L-80 0 L-110 40 L-140 0 Z" fill="url(#satinB)"/>
+        <path d="M110 -40 L140 0 L110 40 L80 0 Z" fill="url(#satinB)" opacity=".35"/>
+      </g>
+    </svg>
+    <span class="brand">Shagun</span><span class="lang">हिंदी</span>
+    <p class="nm">Ananya &amp; Rohan</p>
+    <p class="date">14 February 2027, Jaipur</p>
+    <p class="meta"><b>128</b> blessings stitched in<br>Kyoto motif is nearly done</p>
+    <div class="cta">Give shagun <small>शगुन दें</small></div>
+  </div>
+  <div class="info">
+    <p class="num">Direction 6</p>
+    <h2>Phulkari thread</h2>
+    <p class="feel">Punjabi phulkari embroidery: dense silk satin-stitch in gold, magenta and orange on rust khaddar cloth.</p>
+    <h3>How blessings show up</h3>
+    <p>Each blessing adds stitches to a geometric motif. A dream is a motif being embroidered; when it is complete, it shines.</p>
+    <h3>Palette</h3>
+    <div class="chips"><span class="chip"><i style="background:#7A2418"></i>Khaddar rust</span><span class="chip"><i style="background:#F6B518"></i>Silk gold</span><span class="chip"><i style="background:#D3266B"></i>Magenta floss</span><span class="chip"><i style="background:#F26B1D"></i>Orange floss</span><span class="chip"><i style="background:#FFF6E8"></i>Thread white</span></div>
+    <h3>Type: Khand + Hind</h3>
+    <p class="spec" style="font-family:Khand;font-weight:700">Ananya &amp; Rohan शगुन<small>Narrow, geometric display like stitched letters, a plain sans for reading</small></p>
+    <p class="risk">Risk: strongly Punjabi, so it may feel regional to families from elsewhere. The thread texture needs real craft.</p>
+  </div>
+</section>
+
+</body>
+</html>

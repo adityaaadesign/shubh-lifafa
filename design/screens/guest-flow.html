@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shagun: guest flow v0.1</title>
+<link rel="stylesheet" href="../system/components.css">
+<style>
+  body { margin: 0; background: var(--green-950); color: var(--khadi-50);
+    font-family: var(--font-ui); }
+  .board-head { max-width: 1240px; margin: 0 auto; padding: 48px 32px 8px; }
+  .board-head h1 { font-family: var(--font-display); font-weight: 400; font-size: 40px; margin: 0 0 8px; line-height: 1.1; }
+  .board-head p { margin: 0; max-width: 64ch; color: var(--green-200); line-height: 1.55; }
+  .board { display: flex; flex-wrap: wrap; gap: 56px 44px; justify-content: center;
+    max-width: 1240px; margin: 0 auto; padding: 40px 32px 80px; }
+  figure { margin: 0; width: 380px; display: grid; justify-items: center; gap: 22px; }
+  figcaption { width: 340px; font-size: 15px; line-height: 1.55; color: var(--green-200); }
+  figcaption b { display: block; color: var(--gold-300); font-family: var(--font-display);
+    font-weight: 400; font-size: 22px; margin-bottom: 2px; }
+
+  /* svg parts */
+  .e-body { fill: var(--green-800); }
+  .e-flap { fill: #1C4634; }
+  .e-lining { fill: var(--green-900); }
+  .e-edge { fill: none; stroke: var(--foil); stroke-width: 1.25; }
+  .e-inset { fill: none; stroke: var(--foil); stroke-width: .8; opacity: .55; }
+  .seal-wax { fill: var(--seal); }
+  .seal-inner { fill: #6A1920; }
+  .seal-ring { fill: none; stroke: var(--gold-300); stroke-width: 1; opacity: .75; }
+  .seal-mono { fill: var(--gold-300); font-family: var(--font-display); font-size: 15px; letter-spacing: .5px; }
+  .art { color: var(--foil); }
+  .seal-motif { color: var(--gold-300); }
+
+  .center { text-align: center; }
+  .stack { display: flex; flex-direction: column; }
+  .s1 .stage { flex: 1; display: grid; place-items: center; padding-top: 28px; }
+  .s1 .env-btn { background: none; border: 0; padding: 0; transform: rotate(-3deg); cursor: pointer; }
+  .s1 .names { font-size: 2.375rem; margin: 0; white-space: nowrap; }
+  .s1 .when { margin: 6px 0 0; }
+  .s1 .hint { font-size: var(--text-lg); margin: 18px 0 0; color: var(--text-gold); }
+  .blessed { margin: auto 22px 18px; text-align: center; font-size: var(--text-sm); color: var(--text-muted); border-top: 1px solid var(--rule); padding-top: 12px; }
+  .blessed p { margin: 0; } .blessed b { color: var(--text); font-weight: 600; }
+  .blessed .btn-text { min-height: 40px; font-size: var(--text-sm); width: auto; margin: 0 auto; }
+  .wordmark { font-family: var(--font-display); color: var(--text-gold); font-size: 18px; text-align: center; margin-top: 10px; }
+
+  .s2 .card { margin-top: 10px; }
+  .s2 .title { font-size: var(--text-3xl); margin: -38px 0 -6px; text-align: center; }
+  .s2 .for { font-size: var(--text-lg); text-align: center; margin: 0; }
+  .s2 .ease { text-align: center; color: var(--text-gold); margin: 2px 0 12px; font-size: var(--text-md); }
+  .chips.three { grid-template-columns: repeat(3, 1fr); }
+  .chip.other { grid-column: span 2; font-size: var(--text-md); font-weight: 600; }
+  .private { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0; padding: 10px 12px; border-radius: 10px;
+    background: rgba(23,61,45,.07); color: var(--green-800); font-size: var(--text-sm); line-height: 1.4; }
+  .private svg { flex: none; margin-top: 1px; }
+  .check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--text-sm); }
+  .check input { width: 22px; height: 22px; accent-color: var(--green-800); margin: 0; }
+  .s2 .field { margin-top: 12px; }
+  .s2 .add { min-height: 40px; margin: 0 0 6px; justify-content: flex-start; padding: 0; font-size: var(--text-md); }
+  .s2 .note { font-size: var(--text-xs); text-align: center; margin: 10px 0 0; line-height: 1.45; }
+  .pocket { position: absolute; left: 0; bottom: 0; width: 360px; height: auto;
+    filter: drop-shadow(0 -6px 10px rgba(42,36,28,.25)); }
+
+  .s3 .card { margin-top: 40px; }
+  .s3 .sum { text-align: center; margin: -30px 0 0; font-size: var(--text-md); }
+  .s3 .sum strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: var(--text-3xl); line-height: 1.15; color: var(--text); }
+  .s3 h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-2xl); text-align: center; margin: 22px 0 6px; line-height: 1.15; }
+  .s3 .why { text-align: center; margin: 0 0 20px; }
+  .s3 .btn + .btn { margin-top: 10px; }
+
+  .s4 .stage, .s5 .stage { flex: 1; display: grid; place-items: center; align-content: center; gap: 28px; padding: 0 28px 60px; }
+  .s4 .line { font-size: var(--text-xl); margin: 0; color: var(--text-gold); }
+
+  .s5 .stage { gap: 18px; padding-bottom: 28px; }
+  .s5 .sent-env { transform: rotate(-7deg) translateY(4px); }
+  .s5 h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-2xl); margin: 8px 0 0; line-height: 1.15; }
+  .s5 p { margin: 0; }
+  .wall-entry { width: 100%; box-sizing: border-box; text-align: left; background: var(--surface-card);
+    border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow-paper);
+    border: var(--hairline) solid var(--rule); }
+  .wall-entry .who { font-weight: 600; }
+  .wall-entry .bl { font-family: var(--font-blessing); font-size: var(--text-lg); line-height: var(--leading-deva); margin: 2px 0 6px; }
+  .wall-entry .priv { font-size: var(--text-xs); color: var(--text-muted); }
+  .from-couple { font-family: var(--font-blessing); font-style: italic; font-size: var(--text-lg); color: var(--text); line-height: 1.5; }
+  .from-couple span { display: block; font-style: normal; font-family: var(--font-ui); font-size: var(--text-sm); color: var(--text-muted); margin-top: 4px; }
+  .petal { position: absolute; color: var(--lotus-300); }
+  .wall-head { padding: 6px 22px 12px; border-bottom: 1px solid var(--rule); }
+  .wall-head .back { background: none; border: 0; width: 44px; height: 44px; margin-left: -12px; color: var(--text); display: grid; place-items: center; }
+  .wall-head h2 { font-size: var(--text-xl); line-height: 1.2; margin: 0; font-weight: 400; }
+  .wall-head p { margin: 4px 0 0; font-size: var(--text-sm); line-height: 1.4; }
+  .bl-list { list-style: none; margin: 0; padding: 0 22px; flex: 1; overflow: hidden; }
+  .bl-list li { display: grid; grid-template-columns: 10px 1fr auto; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+  .bl-list .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--foil-hairline); margin-top: 9px; }
+  .bl-list .nm { font-weight: 600; } .bl-list .nm small { font-weight: 400; color: var(--text-muted); font-size: var(--text-xs); margin-left: 4px; }
+  .bl-list .bl { font-family: var(--font-blessing); font-size: var(--text-md); line-height: 1.5; color: var(--text); }
+  .bl-list .bl.none { font-family: var(--font-ui); color: var(--text-muted); font-size: var(--text-sm); }
+  .bl-list time { font-size: var(--text-xs); color: var(--text-muted); margin-top: 3px; }
+  .wall-cta { padding: 12px 22px 26px; background: linear-gradient(transparent, var(--surface-page) 30%); margin-top: -30px; position: relative; }
+</style>
+</head>
+<body>
+
+<!-- Ornament library: gold line art only, never filled -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="lattice" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0H18M0 0V18" stroke="#D1AA55" stroke-width=".6" opacity=".16"/>
+      <circle cx="9" cy="9" r="1" fill="#D1AA55" opacity=".22"/>
+    </pattern>
+    <pattern id="lining" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="22" height="22" fill="#12301F"/>
+      <path d="M0 0H22M0 0V22" stroke="#D1AA55" stroke-width=".7" opacity=".55"/>
+      <circle cx="11" cy="11" r="5" fill="none" stroke="#D1AA55" stroke-width=".8" opacity=".8"/>
+      <circle cx="11" cy="11" r="1.6" fill="#D1AA55" opacity=".8"/>
+    </pattern>
+    <symbol id="lotus" viewBox="0 0 120 110">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M60 86C36 85 18 71 10 55C30 55 48 67 60 86Z"/>
+        <path d="M60 86C84 85 102 71 110 55C90 55 72 67 60 86Z"/>
+        <path d="M60 86C42 76 31 56 34 33C47 44 57 62 60 86Z"/>
+        <path d="M60 86C78 76 89 56 86 33C73 44 63 62 60 86Z"/>
+        <path d="M60 86C48 66 49 40 60 18C71 40 72 66 60 86Z"/>
+        <path d="M60 80V30M46 74C42 64 40 52 40 44M74 74C78 64 80 52 80 44" opacity=".7"/>
+        <path d="M60 86C60 94 58 102 55 110"/>
+      </g>
+    </symbol>
+    <symbol id="bud" viewBox="0 0 30 64">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+        <path d="M15 4C5 18 6 33 15 42C24 33 25 18 15 4Z"/><path d="M15 12V40" opacity=".7"/>
+        <path d="M15 42C15 50 14 57 12 64"/>
+      </g>
+    </symbol>
+    <symbol id="leaf" viewBox="0 0 100 60">
+      <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 34L45 8C22 9 4 19 4 32C4 46 25 56 50 56C75 56 96 46 96 32C96 19 78 9 55 8Z"/>
+        <path d="M50 34C36 30 20 27 9 27M50 34C34 36 18 40 10 42M50 34C40 42 30 48 22 51M50 34C48 42 46 50 44 55M50 34C56 42 62 49 66 54M50 34C62 40 74 45 84 48M50 34C64 34 80 33 92 30M50 34C62 26 72 18 80 13M50 34C42 24 34 16 26 12" opacity=".6"/>
+      </g>
+    </symbol>
+    <symbol id="seal" viewBox="0 0 60 60">
+      <path class="seal-wax" d="M30 2C38 1 45 6 50 9C57 15 59 22 58 30C60 38 55 45 50 51C44 57 37 59 30 58C22 60 15 55 10 50C3 44 1 37 2 30C0 22 5 15 10 9C16 3 23 3 30 2Z"/>
+      <circle class="seal-inner" cx="30" cy="30" r="20"/>
+      <circle class="seal-ring" cx="30" cy="30" r="17.5"/>
+    </symbol>
+    <symbol id="petal" viewBox="0 0 20 34">
+      <path d="M10 1C2 11 2 24 10 33C18 24 18 11 10 1Z" fill="currentColor" opacity=".9"/>
+      <path d="M10 6V29" stroke="#C98C86" stroke-width=".8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="board-head">
+  <h1>Option A: Lifafa garden, v0.2</h1>
+  <p>What a guest sees after tapping the couple's link on WhatsApp. Every screen is one envelope moving through its life: sealed, opened, filled, sealed again, sent. Sample couple; motion is described here and gets built in Rive later.</p>
+</header>
+
+<main class="board">
+
+  <!-- 1 ARRIVE -->
+  <figure>
+    <div class="phone s1 stack">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="wordmark">Shagun</div>
+      <div class="stage">
+        <button class="env-btn" aria-label="Open the envelope from Ananya and Rohan">
+          <svg class="envelope" viewBox="0 0 300 150" aria-hidden="true">
+            <rect class="e-body" width="300" height="150" rx="5"/>
+            <rect width="300" height="150" rx="5" fill="url(#lattice)"/>
+            <rect class="e-inset" x="7" y="7" width="286" height="136" rx="3"/>
+            <use href="#lotus" class="art" x="16" y="64" width="78" height="72"/>
+            <use href="#bud" class="art" x="92" y="96" width="15" height="34"/>
+            <use href="#leaf" class="art" x="226" y="80" width="58" height="58"/>
+            <use href="#bud" class="art" x="206" y="100" width="13" height="30"/>
+            <path class="e-flap" d="M0 0H300V14C282 32 236 50 190 58C171 61 160 80 150 100C140 80 129 61 110 58C64 50 18 32 0 14Z"/>
+            <path class="e-edge" d="M0 14C18 32 64 50 110 58C129 61 140 80 150 100C160 80 171 61 190 58C236 50 282 32 300 14"/>
+            <use href="#seal" x="126" y="76" width="48" height="48"/>
+            <use href="#lotus" class="seal-motif" x="138" y="88" width="24" height="22"/>
+          </svg>
+        </button>
+      </div>
+      <div class="center" style="padding: 0 24px">
+        <h2 class="t-display names">Ananya &amp; Rohan</h2>
+        <p class="when t-muted">14 February 2027, Jaipur</p>
+        <p class="hint t-blessing">Tap the seal to open your envelope</p>
+      </div>
+      <div class="blessed">
+        <p>Blessed by <b>Dadi &amp; Dadu</b>, <b>the Sharma family</b>, <b>Priya &amp; Karan</b> and 125 others</p>
+        <button class="btn btn-text">See all blessings</button>
+      </div>
+    </div>
+    <figcaption><b>1. Arrive</b>The couple's names lead, not our brand. The envelope is the button. On load it settles onto the linen (one 400 ms drop); a tap on the seal cracks it and lifts the flap.</figcaption>
+  </figure>
+
+  <!-- 1b WHO HAS BLESSED -->
+  <figure>
+    <div class="phone wall stack">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="wall-head">
+        <button class="back" aria-label="Back to the envelope"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 class="t-display">Blessings for Ananya &amp; Rohan</h2>
+        <p class="t-muted">128 so far. You see names and wishes. Amounts are only for the couple.</p>
+      </div>
+      <ul class="bl-list">
+          <li><span class="dot" aria-hidden="true"></span><div><div class="nm">Dadi &amp; Dadu <small>Jaipur</small></div><div class="bl" lang="hi">सदा सुहागन रहो</div></div><time>2h</time></li>
+          <li><span class="dot" aria-hidden="true"></span><div><div class="nm">The Sharma family <small>Delhi</small></div><div class="bl">Wishing you a lifetime of laughter.</div></div><time>3h</time></li>
+          <li><span class="dot" aria-hidden="true"></span><div><div class="nm">Priya &amp; Karan <small>College friends</small></div><div class="bl">Kyoto better have good ramen!</div></div><time>5h</time></li>
+          <li><span class="dot" aria-hidden="true"></span><div><div class="nm">Nanaji <small>Udaipur</small></div><div class="bl" lang="hi">ढेर सारा आशीर्वाद</div></div><time>1d</time></li>
+          <li><span class="dot" aria-hidden="true"></span><div><div class="nm">The Kapoor parivaar <small>Neighbours</small></div><div class="bl none">Sent shagun</div></div><time>1d</time></li>
+          <li><span class="dot" aria-hidden="true"></span><div><div class="nm">A guest <small>Chose to stay private</small></div><div class="bl">Many happy years together.</div></div><time>2d</time></li>
+      </ul>
+      <div class="wall-cta"><button class="btn btn-primary">Give your shagun</button></div>
+    </div>
+    <figcaption><b>1b. Who has blessed</b>Before giving, a guest can see who else has blessed, with names and wishes only and no amounts anywhere. No one is ranked, so ₹101 sits next to ₹11,000 and nobody can tell. A guest can also stay private.</figcaption>
+  </figure>
+
+  <!-- 2 CHOOSE -->
+  <figure>
+    <div class="phone s2">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="card">
+        <svg class="arch" viewBox="0 0 312 90" aria-hidden="true">
+          <path d="M0 90V60C0 40 40 30 80 26C120 22 140 12 156 0C172 12 192 22 232 26C272 30 312 40 312 60V90Z" fill="var(--surface-card)"/>
+          <path d="M8 90V62C8 46 44 37 82 33C120 29 142 20 156 9C170 20 192 29 230 33C268 37 304 46 304 62V90" fill="none" stroke="var(--foil-hairline)" stroke-width="1.25"/>
+        </svg>
+        <div class="body">
+          <h2 class="t-display t-deva title" lang="hi">शगुन</h2>
+          <p class="for t-blessing">for Ananya &amp; Rohan</p>
+          <p class="ease t-blessing">Whatever you give is a blessing.</p>
+          <div class="chips three" role="group" aria-label="Choose an amount">
+            <button class="chip" aria-pressed="true">₹101</button>
+            <button class="chip" aria-pressed="false">₹501</button>
+            <button class="chip" aria-pressed="false">₹1,100</button>
+            <button class="chip" aria-pressed="false">₹2,100</button>
+            <button class="chip other" aria-pressed="false">Other amount</button>
+          </div>
+          <p class="private"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Only Ananya &amp; Rohan see the amount. Other guests see just your name and blessing.</span></p>
+          <div class="field">
+            <label for="nm">Your name</label>
+            <input id="nm" value="Meera Joshi">
+          </div>
+          <label class="check"><input type="checkbox" checked> Show my name to other guests</label>
+          <button class="btn btn-text add">+ Add a blessing</button>
+          <button class="btn btn-primary">Bless with ₹101</button>
+        </div>
+      </div>
+      <svg class="pocket" viewBox="0 0 360 70" aria-hidden="true">
+        <path class="e-body" d="M0 12C70 16 130 22 180 36C230 22 290 16 360 12V70H0Z"/>
+        <path d="M0 12C70 16 130 22 180 36C230 22 290 16 360 12V70H0Z" fill="url(#lattice)"/>
+        <path class="e-edge" d="M0 12C70 16 130 22 180 36C230 22 290 16 360 12"/>
+        <use href="#leaf" class="art" x="292" y="34" width="52" height="52"/>
+        <use href="#bud" class="art" x="20" y="40" width="14" height="32"/>
+      </svg>
+    </div>
+    <figcaption><b>2. Fill the envelope</b>The card rises out of the pocket (640 ms). Amounts are the shubh numbers families already use, ending in 1. The button names the amount, so the guest knows what happens next. A blessing is optional and stays one tap away.</figcaption>
+  </figure>
+
+  <!-- 3 CONFIRM -->
+  <figure>
+    <div class="phone s3">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="card">
+        <svg class="arch" viewBox="0 0 312 90" aria-hidden="true">
+          <path d="M0 90V60C0 40 40 30 80 26C120 22 140 12 156 0C172 12 192 22 232 26C272 30 312 40 312 60V90Z" fill="var(--surface-card)"/>
+          <path d="M8 90V62C8 46 44 37 82 33C120 29 142 20 156 9C170 20 192 29 230 33C268 37 304 46 304 62V90" fill="none" stroke="var(--foil-hairline)" stroke-width="1.25"/>
+        </svg>
+        <div class="body">
+          <p class="sum t-muted"><strong>₹101</strong>for Ananya &amp; Rohan</p>
+          <h2>Did it go through?</h2>
+          <p class="why t-muted">Your UPI app has the final word. We never see your bank, so we go by what you tell us.</p>
+          <button class="btn btn-primary">Yes, seal my envelope</button>
+          <button class="btn btn-secondary">No, try again</button>
+          <button class="btn btn-text" style="margin-top:6px">Pay by scanning a QR instead</button>
+        </div>
+      </div>
+      <svg class="pocket" viewBox="0 0 360 150" aria-hidden="true">
+        <path class="e-body" d="M0 14C70 20 130 28 180 46C230 28 290 20 360 14V150H0Z"/>
+        <path d="M0 14C70 20 130 28 180 46C230 28 290 20 360 14V150H0Z" fill="url(#lattice)"/>
+        <path class="e-edge" d="M0 14C70 20 130 28 180 46C230 28 290 20 360 14"/>
+        <use href="#lotus" class="art" x="18" y="62" width="84" height="78"/>
+        <use href="#bud" class="art" x="100" y="94" width="15" height="34"/>
+        <use href="#leaf" class="art" x="276" y="70" width="64" height="64"/>
+      </svg>
+    </div>
+    <figcaption><b>3. Back from UPI</b>A plain UPI link can't tell us whether money moved, so we ask instead of faking a tick. An honest question beats a false receipt, and "try again" and QR give a way out when an app fails.</figcaption>
+  </figure>
+
+  <!-- 4 SEAL -->
+  <figure>
+    <div class="phone s4 stack">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="stage center">
+        <svg class="envelope" viewBox="0 -60 300 210" aria-hidden="true" style="width:300px">
+          <!-- flap mid-fold, showing its lining -->
+          <g transform="scale(1,-0.55)">
+            <path d="M0 0H300V14C282 32 236 50 190 58C171 61 160 80 150 100C140 80 129 61 110 58C64 50 18 32 0 14Z" fill="url(#lining)"/>
+            <path class="e-edge" d="M0 14C18 32 64 50 110 58C129 61 140 80 150 100C160 80 171 61 190 58C236 50 282 32 300 14"/>
+          </g>
+          <rect x="22" y="-14" width="256" height="40" rx="3" fill="var(--surface-card)"/>
+          <rect class="e-body" y="0" width="300" height="150" rx="5"/>
+          <rect width="300" height="150" rx="5" fill="url(#lattice)"/>
+          <rect class="e-inset" x="7" y="7" width="286" height="136" rx="3"/>
+          <use href="#lotus" class="art" x="16" y="64" width="78" height="72"/>
+          <use href="#leaf" class="art" x="226" y="80" width="58" height="58"/>
+          <use href="#bud" class="art" x="206" y="100" width="13" height="30"/>
+        </svg>
+        <svg width="70" height="70" viewBox="0 0 60 60" aria-hidden="true" style="margin-top:-150px; transform: rotate(-10deg) scale(1.12)">
+          <use href="#seal"/>
+          <use href="#lotus" class="seal-motif" x="16" y="16" width="28" height="26"/>
+        </svg>
+        <p class="line t-blessing" style="margin-top:56px">Sealing your blessing</p>
+      </div>
+    </div>
+    <figcaption><b>4. Seal (in motion)</b>The card sinks in (320 ms), the flap folds down (520 ms), and a wax seal with the guest's own initials presses onto it with a small overshoot and a light haptic. This is the moment the reel was about, made a ritual.</figcaption>
+  </figure>
+
+  <!-- 5 SENT -->
+  <figure>
+    <div class="phone s5 stack" style="position:relative">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <svg class="petal" style="left:52px;top:96px;width:12px;transform:rotate(-30deg)" viewBox="0 0 20 34" aria-hidden="true"><use href="#petal"/></svg>
+      <svg class="petal" style="right:58px;top:70px;width:15px;transform:rotate(24deg)" viewBox="0 0 20 34" aria-hidden="true"><use href="#petal"/></svg>
+      <svg class="petal" style="right:96px;top:250px;width:10px;transform:rotate(70deg)" viewBox="0 0 20 34" aria-hidden="true"><use href="#petal"/></svg>
+      <div class="stage center">
+        <svg class="envelope sent-env" viewBox="0 0 300 150" aria-hidden="true" style="width:210px">
+          <rect class="e-body" width="300" height="150" rx="5"/>
+          <rect width="300" height="150" rx="5" fill="url(#lattice)"/>
+          <rect class="e-inset" x="7" y="7" width="286" height="136" rx="3"/>
+          <use href="#lotus" class="art" x="16" y="64" width="78" height="72"/>
+          <use href="#leaf" class="art" x="226" y="80" width="58" height="58"/>
+          <path class="e-flap" d="M0 0H300V14C282 32 236 50 190 58C171 61 160 80 150 100C140 80 129 61 110 58C64 50 18 32 0 14Z"/>
+          <path class="e-edge" d="M0 14C18 32 64 50 110 58C129 61 140 80 150 100C160 80 171 61 190 58C236 50 282 32 300 14"/>
+          <use href="#seal" x="126" y="76" width="48" height="48"/>
+          <use href="#lotus" class="seal-motif" x="138" y="88" width="24" height="22"/>
+        </svg>
+        <h2>Your shagun is on its way</h2>
+        <p class="from-couple">“Thank you for blessing us. It goes toward our first home.”<span>Ananya &amp; Rohan</span></p>
+        <div class="wall-entry">
+          <div class="who">Meera Joshi</div>
+          <div class="bl" lang="hi">सदा सुखी रहो, सदा साथ रहो।</div>
+          <div class="priv">On their blessings wall. The amount stays between you and them.</div>
+        </div>
+        <button class="btn btn-secondary">See all 129 blessings</button>
+      </div>
+    </div>
+    <figcaption><b>5. Sent</b>The sealed envelope lifts and tilts away; three lotus petals drift once, then stop. The guest sees their own entry exactly as the couple's wall shows it, which proves the amount is private.</figcaption>
+  </figure>
+
+</main>
+</body>
+</html>

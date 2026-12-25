@@ -1,0 +1,19 @@
+import type { NextConfig } from "next";
+
+const config: NextConfig = {
+  poweredByHeader: false,
+  devIndicators: false,
+  turbopack: { root: __dirname },
+  images: { formats: ["image/webp"], minimumCacheTTL: 86400 },
+  // The site's older addresses keep working, printed posters included.
+  redirects: async () => [
+    { source: "/heroes", destination: "/", permanent: false },
+    { source: "/landing", destination: "/", permanent: false },
+    ...["guest", "couple-setup", "poster-maker", "ledger"].map(p => ({ source: `/${p}.html`, destination: `/${p}`, permanent: false })),
+  ],
+  headers: async () => [
+    { source: "/(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex" }, { key: "X-Content-Type-Options", value: "nosniff" }, { key: "Referrer-Policy", value: "no-referrer" }] },
+    { source: "/art/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=86400" }] },
+  ],
+};
+export default config;

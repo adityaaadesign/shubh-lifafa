@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Making a UPI payment feel like a wedding envelope · Aditya Bhosale</title>
+<!-- Looks like adybh.framer.website: its beige, its two browns, Switzer. To place it there, copy the <article>; every style sits under .sl-case.
+     Every claim comes from the facts table in docs/06-case-study-facts.md. Rules: case-study-kit/1-case-study-writing/01-rules-on-one-page.md -->
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap">
+<link rel="stylesheet" href="case-study.css">
+<style>body { margin: 0; background: #E8E1D0 }</style>
+</head>
+<body>
+<article class="sl-case" lang="en">
+
+  <header class="wrap top">
+    <p class="name">Shubh Lifafa</p>
+    <h1>Making a UPI payment feel like a wedding envelope</h1>
+    <p class="facts">Product design, from idea to working test version. <a href="https://shubh-lifafa.vercel.app/guest">Try it as a guest</a></p>
+    <div class="film">
+      <video id="film" src="film/film-loop-v4.mp4" poster="film/poster-v4.jpg" width="1920" height="1080" muted loop playsinline preload="metadata" aria-label="A film of the app: wedding gifts pile up, but the couple are saving for a first home. Guests scan a poster, give 501 rupees by UPI with a blessing and seal it, and every gift lands in the couple's list"></video>
+      <div class="bar"><button type="button" id="pause">Pause</button><button type="button" id="sound">Watch with sound</button></div>
+    </div>
+  </header>
+
+  <section class="wrap" data-section="Opening">
+    <h2>An envelope is easy to give, and easy to lose track of</h2>
+    <p>You’re at a wedding with ₹501 in an envelope. It joins a pile, and if your name isn’t on it, nobody knows it was you.</p>
+    <p>UPI would keep your name. But asking for it can feel like begging, a small amount can feel judged, and a payment can fail.</p>
+  </section>
+
+  <section class="wrap" data-section="Guest side">
+    <h2>A guest scans, gives and seals, all in the browser</h2>
+    <p>They scan the poster at the wedding. An envelope opens, they choose an amount, add a name and a blessing, and pay with UPI. Then they seal it.</p>
+    <ol class="flow" tabindex="0" aria-label="The guest's six screens">
+      <li><img src="img/guest-1-open.webp" width="640" height="1391" loading="lazy" alt="Sealed envelope with the couple's names and a Give shagun button"><b>Open</b></li>
+      <li><img src="img/guest-2-amount.webp" width="640" height="1391" loading="lazy" alt="Choosing 500 rupees and the one rupee coin"><b>Choose</b></li>
+      <li><img src="img/guest-3-name.webp" width="640" height="1391" loading="lazy" alt="Writing a name and picking a blessing"><b>Bless</b></li>
+      <li><img src="img/guest-4-pay.webp" width="640" height="1391" loading="lazy" alt="Paying with Google Pay, PhonePe, Paytm or BHIM"><b>Pay</b></li>
+      <li><img src="img/guest-5-paid.webp" width="640" height="1391" loading="lazy" alt="Paid? Seal my envelope"><b>Seal</b></li>
+      <li><img src="img/guest-6-sealed.webp" width="640" height="1391" loading="lazy" alt="Sealed with love, for Ananya and Rohan"><b>Thanked</b></li>
+    </ol>
+  </section>
+
+  <section class="wrap" data-section="Couple side">
+    <h2>The couple makes one envelope and keeps one list</h2>
+    <p>They add their names, their UPI ID and a goal if they have one. That makes a poster to print.</p>
+    <p>Their list shows who gave, how much and the blessing. Family can help add cash gifts, and it downloads as an Excel file.</p>
+    <ol class="flow" tabindex="0" aria-label="Six of the couple's screens">
+      <li><img src="img/couple-names.webp" width="640" height="1391" loading="lazy" alt="The couple types their names and wedding date"><b>Names</b></li>
+      <li><img src="img/couple-goal.webp" width="640" height="1391" loading="lazy" alt="Choosing a goal, their first home"><b>Goal</b></li>
+      <li><img src="img/couple-ready.webp" width="640" height="1391" loading="lazy" alt="The finished envelope, ready for a poster"><b>Poster</b></li>
+      <li><img src="img/couple-list.webp" width="640" height="1391" loading="lazy" alt="The shagun list with cash and UPI gifts"><b>List</b></li>
+      <li><img src="img/couple-helper.webp" width="640" height="1391" loading="lazy" alt="Adding a family member who can help"><b>Helper</b></li>
+      <li><img src="img/couple-excel.webp" width="640" height="1391" loading="lazy" alt="Downloading the list as an Excel file"><b>Excel</b></li>
+    </ol>
+  </section>
+
+  <div class="wrap part"><p>Why it works this way</p></div>
+
+  <section class="wrap" data-section="Context">
+    <h2>We never touch the money, so we can’t see it either</h2>
+    <p>Guests pay the couple’s own UPI ID, so ₹501 arrives as ₹501 and nobody has to trust a new company.</p>
+    <p>A payment gateway could confirm each gift, but it takes about 2% plus tax. So the last screen says “sealed”, never “paid”.</p>
+    <figure class="route">
+      <div><b>With a gateway</b><ol><li>Guest</li><li class="stop">Gateway keeps about ₹12</li><li>Couple gets about ₹489</li></ol></div>
+      <div class="kept"><b>Kept: straight to the couple</b><ol><li>Guest</li><li>Couple gets ₹501</li></ol></div>
+    </figure>
+  </section>
+
+  <section class="wrap" data-section="Envelope">
+    <h2>The phone became the envelope, with no app and no login</h2>
+    <p>Guests include grandparents, so I used steps they already knew: open, fill, seal.</p>
+    <p>I tried the same steps in three looks. In two of them you watch an envelope on a screen. In the one I kept, the screen is the envelope.</p>
+    <div class="compare">
+      <figure><img src="img/look-night.webp" width="330" height="624" loading="lazy" alt="An envelope above a dark lotus pond"><figcaption><b>Tried: over a night pond</b> Pretty, but the envelope is a small picture.</figcaption></figure>
+      <figure><img src="img/look-morning.webp" width="330" height="624" loading="lazy" alt="An envelope on a leaf in pink morning light"><figcaption><b>Tried: on a morning leaf</b> The same distance, in softer light.</figcaption></figure>
+      <figure class="kept"><img src="img/look-inside.webp" width="330" height="624" loading="lazy" alt="The whole screen is the envelope"><figcaption><b>Kept: inside the envelope</b> The flap opens and closes around you.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap" data-section="Poster">
+    <h2>I put the QR on a venue poster, so nobody is asked for money</h2>
+    <p>My first version was a link in the WhatsApp invite, which read as “pay us”. A poster asks nobody: guests who want to give, scan.</p>
+    <p>The cost: every gift now depends on that QR scanning, so I tested each design on 72 simulated photos.</p>
+    <div class="compare posters">
+      <figure style="--r:.46"><img src="img/old-link.webp" width="603" height="1311" loading="lazy" alt="Early guest page, opened from a WhatsApp link"><figcaption><b>Tried: a WhatsApp link</b> It landed with the invite, before anyone chose to give.</figcaption></figure>
+      <figure style="--r:.707"><img src="img/poster-pond-light.webp" width="640" height="905" loading="lazy" alt="Poster with a pale QR code directly on dark green"><figcaption><b>Tried: a pale QR on green</b> It blended in best, but scanned 0 times out of 72.</figcaption></figure>
+      <figure class="kept" style="--r:.707"><img src="img/poster-pond.webp" width="640" height="905" loading="lazy" alt="Poster with a dark QR code resting on a pale lotus leaf"><figcaption><b>Kept: a dark QR on a lotus leaf</b> It scanned 56 times. Plain black on white managed 57.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap" data-section="Amount">
+    <h2>Guests can’t see each other’s amounts, and their buttons stop at ₹1,000</h2>
+    <p>An early version offered ₹2,100 and listed everyone who had blessed the couple. Even without amounts, that list invited comparison.</p>
+    <p>So I removed both, and picked no amount in advance. The ₹1 coin stayed, because shagun, a gift of money, traditionally ends in one.</p>
+    <div class="compare">
+      <figure><img src="img/old-amounts.webp" width="603" height="1311" loading="lazy" alt="Early amount screen going up to 2,100 rupees"><figcaption><b>Tried: buttons up to ₹2,100</b> The top one read as a hint to give more.</figcaption></figure>
+      <figure><img src="img/old-wall.webp" width="603" height="1311" loading="lazy" alt="Early screen listing everyone who has blessed the couple"><figcaption><b>Tried: a list of who gave</b> Names and wishes only, but still a comparison.</figcaption></figure>
+      <figure class="kept"><img src="img/guest-2-amount.webp" width="640" height="1391" loading="lazy" alt="Final amount screen with three amounts and a one rupee coin"><figcaption><b>Kept: three amounts and a coin</b> “Hidden from other guests” sits under the total.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap" data-section="Payment">
+    <h2>My single pay button opened WhatsApp on an iPhone, so the app logos came back</h2>
+    <p>I had cut a list of UPI apps down to one button. Android asks which app to use, but the iPhone chose for you.</p>
+    <p>So iPhones got four logos, and a UPI ID to copy if none open. I haven’t confirmed this on a real iPhone yet.</p>
+    <div class="compare">
+      <figure><img src="img/old-apps.webp" width="603" height="1311" loading="lazy" alt="A long list of UPI apps with letter icons"><figcaption><b>Tried: a list of apps</b> Four rows to read before you could pay.</figcaption></figure>
+      <figure><img src="img/old-one-button.webp" width="603" height="1311" loading="lazy" alt="One Pay with UPI button"><figcaption><b>Tried: one button</b> Simple to look at, but it opened the wrong app.</figcaption></figure>
+      <figure class="kept"><img src="img/guest-4-pay.webp" width="640" height="1391" loading="lazy" alt="Four UPI logos and a UPI ID to copy"><figcaption><b>Kept: logos and an ID to copy</b> You look for your app’s logo instead of reading.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap" data-section="List">
+    <h2>I put cash in the same list, so the couple gets one record</h2>
+    <p>I wasn’t sure a UPI product should accept cash. But a list with half the gifts is no use to a family, so someone they trust can add envelopes too.</p>
+    <p>UPI gifts say “to check” until the couple finds them in their bank.</p>
+    <picture>
+      <source media="(max-width: 699px)" srcset="img/couple-list.webp" width="640" height="1391">
+      <img class="full" src="img/couple-list-laptop.webp" width="2000" height="1250" loading="lazy" alt="The couple's list on a laptop: each gift is marked cash or UPI, with a form beside it to add a cash gift">
+    </picture>
+  </section>
+
+  <section class="wrap" data-section="Learned">
+    <h2>What I learned</h2>
+    <dl class="learned">
+      <div><dt>Fewer choices isn’t always simpler</dt><dd>The app list I removed was doing a job. Only a real iPhone showed me.</dd></div>
+      <div><dt>Test the pretty one first</dt><dd>The QR that blended in best scanned 0 times out of 72. Nothing on screen warned me.</dd></div>
+      <div><dt>Removing can be the kinder design</dt><dd>The link, the guest list and the ₹2,100 button all worked. They just put pressure on people.</dd></div>
+      <div><dt>Copy the habit, not only the payment</dt><dd>Families already keep a gift register. The list made sense once it did that job too.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap" data-section="Next">
+    <h2>It isn’t proven until a wedding uses it</h2>
+    <p>This is a working test version. Gifts don’t reach the couple’s list yet, because there’s no server.</p>
+    <p>Next, I’d test payments on five phones. Then I’d run one wedding and measure one thing: how much shagun came by UPI instead of envelopes.</p>
+    <p><a class="go" href="https://shubh-lifafa.vercel.app">Open the test version</a></p>
+  </section>
+
+  <footer class="wrap end">
+    <p>Names and gifts shown are samples. The art is made from paintings in the Cleveland Museum of Art’s open collection (CC0). Gateway fee: <a href="https://razorpay.com/blog/razorpay-payment-gateway-pricing-explained/">Razorpay pricing</a>, checked December 2026.</p>
+    <p>Film voice: made with ElevenLabs (<a href="https://elevenlabs.io/">elevenlabs.io</a>).</p>
+  </footer>
+
+  <dialog id="full" aria-label="Film with sound"><video id="loud" controls playsinline preload="none" src="film/film-laura.mp4" poster="film/poster-v4.jpg" width="1920" height="1080"></video><form method="dialog"><button>Close</button></form></dialog>
+</article>
+<script>
+/* The film: silent and looping while you can see it, paused when you can't, still for people who turn motion off */
+{ const v = document.getElementById("film"), b = document.getElementById("pause"), d = document.getElementById("full"), loud = document.getElementById("loud");
+  let wanted = !matchMedia("(prefers-reduced-motion: reduce)").matches, seen = false;
+  const sync = () => { wanted && seen && !d.open ? v.play().catch(() => {}) : v.pause(); b.textContent = wanted ? "Pause" : "Play"; };
+  new IntersectionObserver(e => { seen = e[0].isIntersecting; sync(); }, { threshold: .25 }).observe(v);
+  b.onclick = () => { wanted = !wanted; sync(); };
+  document.getElementById("sound").onclick = () => { d.showModal(); sync(); loud.currentTime = 0; loud.play().catch(() => {}); };
+  const stop = () => { loud.pause(); sync(); };   // the close event can come late, so stop on the action itself too
+  d.onclose = stop; d.oncancel = () => loud.pause(); d.querySelector("form").onsubmit = () => loud.pause(); d.onclick = e => { if (e.target === d) { d.close(); stop(); } }; }
+</script>
+</body>
+</html>

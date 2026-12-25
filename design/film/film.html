@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shubh Lifafa film</title>
+<!-- The film as a page. Every frame is worked out from the time alone: seek(t) draws second t. Open it in a browser to play it (space = pause, arrows = step).
+     render.mjs photographs each frame. Sound follows CUES at the bottom of film.js. -->
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=block">
+<link rel="stylesheet" href="../system/fonts/fonts.css">
+<link rel="stylesheet" href="film.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="coin" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#E2C27A"/><circle cx="28" cy="28" r="26" fill="none" stroke="#9A7628" stroke-width="2"/><circle cx="28" cy="28" r="20.5" fill="none" stroke="#9A7628" stroke-width="1.3"/><path d="M12 20a17 17 0 0 1 10-8" stroke="#F3E2B4" stroke-width="2.2" fill="none" stroke-linecap="round"/><text x="28" y="35" text-anchor="middle" font-family="Mukta" font-weight="700" font-size="19" fill="#5A4212">₹1</text></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+</defs></svg>
+<div id="stage">
+  <div class="at pile" id="pile"></div>
+
+  <div class="at env rear" id="rear"><i class="back"></i><i class="flapin"></i></div>
+
+  <div class="at poster" id="poster"><img src="shots/poster-open.png"><img class="leaf" src="shots/poster-plain.png"><div class="scan"><i></i><i></i><i></i><i></i><b></b></div></div>
+
+  <div class="at slip" id="slip"><b>₹501</b><span>from The Sharma family</span><em lang="hi">सदा सुखी रहो</em><svg><use href="#coin"/></svg></div>
+
+  <div class="at env front" id="front"><i class="pocket"></i><i class="flap"></i><i class="wax"></i></div>
+  <div class="at petals" id="petals"></div>
+
+  <div class="at card" id="card">
+    <svg class="arch" viewBox="0 0 312 90"><path d="M0 90V60C0 40 40 30 80 26C120 22 140 12 156 0C172 12 192 22 232 26C272 30 312 40 312 60V90Z" fill="#F7F1E5"/><path d="M8 90V62C8 46 44 37 82 33C120 29 142 20 156 9C170 20 192 29 230 33C268 37 304 46 304 62V90" fill="none" stroke="#9A7628" stroke-width="1.25"/></svg>
+    <div class="body">
+      <h2 lang="hi">शगुन</h2><p class="for">for Ananya &amp; Rohan</p>
+      <div class="chips"><u>₹101</u><u>₹501</u><u>₹1,100</u><u id="hint">₹2,100</u></div>
+      <div class="tiles"><u>₹100</u><u id="pick"><s></s>₹500</u><u>₹1,000</u></div>
+      <div class="coinrow"><svg id="coin1"><use href="#coin"/></svg><p><b>Add the ₹1 coin</b><span>So it never ends at zero</span></p></div>
+      <div class="sum"><span>Your shagun</span><b id="sum">₹500</b></div>
+      <p class="private"><svg><use href="#lock"/></svg>Hidden from other guests</p>
+    </div>
+  </div>
+
+  <div class="at sheet" id="sheet">
+    <span class="grip"></span><b class="big">₹501</b><span class="to">to Ananya &amp; Rohan</span>
+    <div class="one" id="one">Pay with UPI</div>
+    <div class="wrong" id="wrong">WhatsApp opened</div>
+    <div class="apps" id="apps"><u><img src="../art/upi/gpay.svg"></u><u><img src="../art/upi/phonepe.svg"></u><u><img src="../art/upi/paytm.svg"></u><u><img src="../art/upi/bhim.svg"></u></div>
+    <div class="idrow" id="idrow"><p><span>Or pay to this UPI ID</span><b>sample@notabank</b></p><u>Copy</u></div>
+  </div>
+
+  <div class="at list" id="list">
+    <div class="head"><h3>Your shagun</h3><b id="total">₹1,51,708</b></div>
+    <div class="rows" id="rows"></div>
+  </div>
+
+  <div id="caps"></div>
+  <div id="end"><h1><span class="w"><i>Shubh</i></span> <span class="w"><i>Lifafa</i></span></h1><p><span class="w"><i>Designed and built by Aditya Bhosale</i></span></p></div>
+</div>
+<script src="film.js"></script>
+</body>
+</html>

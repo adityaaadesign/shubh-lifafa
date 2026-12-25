@@ -1,0 +1,34 @@
+/* The couple's real pages: the board's screens, one at a time, filling the phone. Laptops get the wide layouts. */
+.couple { min-height: 100dvh; background: var(--surface-page); color: var(--text); --safe-top: calc(env(safe-area-inset-top, 0px) + 12px); --safe-bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); }
+.couple button { cursor: pointer; } .couple button:disabled { cursor: not-allowed; } .couple :is(h1, h2):focus { outline: 0; }
+.couple [hidden] { display: none !important; } .couple main { display: flow-root; } .screen { scroll-margin-top: 200px; } /* opening a step's own address never scrolls past the top */
+.screen, .couple-bar { display: none; } .screen.on { display: block; }
+.couple .phone { width: 100%; max-width: 500px; height: 100dvh; margin: 0 auto; border-radius: 0; box-shadow: none; } .couple .phone::after { display: none; }
+.couple .setup:not(.fill) { padding-top: var(--safe-top); } .couple .pond:not(.pst) { padding-top: calc(env(safe-area-inset-top, 0px) + 26px); min-height: 270px; }
+.couple .env-front :is(.names, .date):empty { width: 60%; height: 1.1em; border-bottom: 1.5px dashed var(--gold-400); } .couple .env-front .date:empty { width: 36%; }
+.couple .nobody .btn { margin-inline: auto; } .couple .thumb, .couple .size { touch-action: manipulation; }
+.scan { display: grid; justify-items: center; } .scan svg { width: 190px; background: #FBF6EA; border-radius: var(--radius-inner); }
+.couple .test-note { margin: 0; padding-left: var(--s-3); border-left: 0; font-size: var(--text-xs); line-height: var(--leading-small); color: var(--text-muted); padding-left: 0; }
+.couple .env-front .date { font-size: 7cqw; white-space: nowrap; } .couple .desk .nobody .btn { width: auto; } .couple .tilt { max-width: 100%; height: auto; } .couple .low.two { grid-template-columns: minmax(0, 1fr); }
+.couple #p1 .pst:not(.thumb .pst) { width: min(312px, (100dvh - 390px) * .707); } .couple :is(#p2, #p3) .stagep .pst { width: min(238px, (100dvh - 480px) * .707); }
+@media (max-height: 800px) and (max-width: 899px) { .couple .main:not(.mid) > .env-front { width: 74%; padding: 0 15.5% 9.6%; align-self: center; } .couple .main:not(.mid) .env-front .coin { width: 30px; height: 30px; } .couple .main { gap: var(--s-4); } }
+@media (max-height: 700px) and (max-width: 899px) { .couple .main:not(.mid) > .env-front { width: 56%; padding: 0 11.6% 7.2%; } .couple .main:not(.mid) .env-front .coin { width: 22px; height: 22px; top: 8px; right: 8px; } }
+@media (max-width: 599px) { .couple .screen input:not([type="checkbox"], .code input, .amount input) { font-size: 1rem; } .couple .center .lead { text-wrap: balance; } }
+@media (max-height: 640px) and (max-width: 899px) { .couple #p1 .stagep .pst, .couple :is(#p2, #p3) .stagep .pst { width: 170px; } .couple .tilt { width: 70%; } .couple .main.mid { gap: var(--s-4); } .couple .low { padding-top: var(--s-3); } }
+@media (min-width: 500px) and (max-width: 899px) { .couple { background: var(--green-900); } }
+@media (min-width: 900px) {
+  .couple { background: var(--green-900); }
+  .couple-bar { display: flex; align-items: center; gap: var(--s-5); max-width: 1240px; min-height: 64px; margin: 0 auto; padding: 0 var(--s-5); color: var(--khadi-50); }
+  .couple-bar b { margin-right: auto; font: 400 var(--text-xl)/1.6 var(--font-display); color: var(--gold-300); } .couple-bar a { padding: 10px 0; color: var(--khadi-50); font-weight: 600; text-decoration: none; border-bottom: 2px solid transparent; } .couple-bar a:hover, .couple-bar a[aria-current] { border-color: var(--gold-400); } .couple-bar a:focus-visible { outline: 2px solid var(--gold-300); outline-offset: 4px; }
+  .couple .phone.setup { max-width: 1000px; height: min(700px, 100dvh - 100px); margin-top: 18px; padding: var(--s-6) 70px var(--s-5) 540px; border-radius: var(--radius-control); box-shadow: var(--shadow-envelope); }
+  .couple[data-app="setup"] .phone.setup { margin-top: max(40px, calc(50dvh - 350px)); }
+  .couple .phone.setup .main, .couple .phone.setup .low { padding-inline: 0; } .couple .setup .top { padding: 0; margin-left: -12px; }
+  .couple .phone.setup .main:not(.mid) { justify-content: center; } .couple .phone.setup .center { text-align: left; } .couple .phone.setup > .main > h2 { text-align: left; }
+  .couple .phone.setup :is(.env-front, .tilt, .stagep) { position: absolute; left: 60px; top: 50%; width: 400px; margin: 0; translate: 0 -50%; } .couple .phone.setup .env-front { padding: 0 84px 52px; } .couple .phone.setup .stagep .pst { width: min(340px, 100%); } .couple .phone.setup .own-stage .pst { width: min(340px, 420px * var(--ratio-n, .707)); }
+  .couple .phone.setup .wordmark { text-align: left; }
+  .couple .phone.setup > .sheet, .screen.over .sheet { left: 50%; right: auto; bottom: auto; top: 50%; translate: -50% -50%; width: 440px; border-radius: var(--radius-control); padding: var(--s-5); } .couple .phone.setup > .sheet .center { text-align: center; } .couple .grab { visibility: hidden; height: 0; }
+  .screen.over { position: fixed; z-index: 20; inset: 0; background: rgba(12, 34, 25, .6); } .couple .screen.over .phone { position: static; width: auto; max-width: none; height: auto; margin: 0; padding: 0; background: none; box-shadow: none; } .screen.over :is(.phone > :not(.sheet, [data-share]), .setup.fill, .scrim) { display: none; }
+  .couple .desk { width: min(1192px, 100% - 48px); margin: 0 auto 32px; } .couple .desk.ledger { height: calc(100dvh - 104px); min-height: 620px; } .couple .desk.ledger.share { height: auto; min-height: calc(100dvh - 104px); } .couple .pdesk { min-height: calc(100dvh - 104px); }
+  .couple .desk .side { min-height: 0; overflow-y: auto; }
+}
+@media print { .couple { background: #fff; } }

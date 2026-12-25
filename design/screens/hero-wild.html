@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving hero: Shubh Lifafa</title>
+<link rel="stylesheet" href="../system/components.css">
+<link rel="stylesheet" href="../system/hero-wild.css">
+</head>
+<body>
+<!-- One moving hero, picked with ?h=1..4. The chooser is hero-options-3.html. Every hero has a still version for people who turn motion off. -->
+<header class="nav">
+  <a class="logo" href="#top"><b lang="hi">शुभ लिफ़ाफ़ा</b><span>Shubh Lifafa</span></a>
+  <a class="enter" href="couple-setup.html#c6" target="_top">Sign in</a>
+</header>
+
+<main id="top">
+  <!-- 1. Break the seal -->
+  <section class="hero w1" data-h="1" hidden>
+    <div class="world">
+      <div class="lining"></div>
+      <div class="letter">
+        <h1>Every blessing, <br>with a name on it</h1>
+        <div class="row"><p>Put our QR at your wedding. Guests scan it, send shagun by UPI and write a blessing.</p><a class="btn btn-primary" href="couple-setup.html" target="_top">Make our envelope</a></div>
+      </div>
+      <img class="pocket" src="../art/looks/h-pocket.webp" width="1500" height="860" alt="">
+      <div class="flap"><img class="out" src="../art/looks/h-flap.webp" width="1500" height="540" alt=""></div>
+      <button class="wax" aria-label="Break the seal and open the envelope"><i></i><i></i><span>Press the seal</span></button>
+      <div class="grow"></div>
+      <div class="petals" aria-hidden="true"></div>
+    </div>
+    <button class="again" hidden>Seal it again</button>
+  </section>
+
+  <!-- 2. Walk into the pond -->
+  <section class="hero w2" data-h="2" hidden>
+    <div class="stage">
+      <img class="sun" src="../art/looks/h-gold.webp" width="900" height="900" alt="">
+      <h1><span>Every blessing,</span> <span>with a name on it</span></h1>
+      <div class="ask"><p>Put our QR at your wedding. Guests scan it, send shagun by UPI and write a blessing.</p><a class="btn btn-primary" href="couple-setup.html" target="_top">Make our envelope</a></div>
+      <div class="far"></div>
+      <div class="lif" aria-hidden="true">
+        <div class="back"></div>
+        <div class="card"><b>The Sharma family</b><span lang="hi">सदा सुखी रहो</span></div>
+        <img class="pocket" src="../art/looks/h-pocket.webp" width="1500" height="860" alt="">
+        <div class="flap"><img class="out" src="../art/looks/h-flap.webp" width="1500" height="540" alt=""><img class="in" src="../art/looks/h-flap-in.webp" width="1500" height="540" alt=""></div>
+        <img class="seal" src="../art/looks/h-seal.webp" width="520" height="520" alt="">
+      </div>
+      <div class="near l"></div><div class="near r"></div>
+    </div>
+    <div class="after"><h2>Why Shubh Lifafa?</h2><p>The next part of the page starts here, on the same paper.</p></div>
+  </section>
+
+  <!-- 3. Envelopes in orbit -->
+  <section class="hero w3" data-h="3" hidden>
+    <div class="space" tabindex="0" role="group" aria-label="A ring of guests' envelopes. Drag, or use the left and right arrow keys, to turn it.">
+      <div class="tilt"><h1>Every blessing, <br>with a name on it</h1><div class="ring"></div></div>
+    </div>
+    <div class="foot"><p>Put our QR at your wedding. Guests scan it, send shagun by UPI and write a blessing.</p><a class="btn btn-primary" href="couple-setup.html" target="_top">Make our envelope</a></div>
+    <button class="pause" aria-pressed="false">Pause</button>
+  </section>
+
+  <!-- 4. Living water -->
+  <section class="hero w4" data-h="4" hidden>
+    <canvas class="water" aria-hidden="true"></canvas>
+    <h1><span>Every blessing,</span> <span>with a name</span> <span>on it</span></h1>
+    <div class="foot"><p>Put our QR at your wedding. Guests scan it, send shagun by UPI and write a blessing.</p><a class="btn btn-primary" href="couple-setup.html" target="_top">Make our envelope</a></div>
+    <ul class="boats" aria-label="Examples of envelopes from guests"></ul>
+    <button class="pause" aria-pressed="false">Pause</button>
+  </section>
+</main>
+
+<script src="../system/hero-wild.js"></script>
+</body>
+</html>

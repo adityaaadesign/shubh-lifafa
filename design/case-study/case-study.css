@@ -1,0 +1,55 @@
+/* Shubh Lifafa case study, in the look of adybh.framer.website. Everything is under .sl-case so it can sit inside any site. */
+.sl-case { --page: #E8E1D0; --panel: #DDD4BF; --light: #F1ECDF; --ink: #332107; --soft: #665944; --line: rgb(51 33 7 / .16);
+  background: var(--page); color: var(--ink); font: 400 1.125rem/1.55 Switzer, system-ui, sans-serif; container-type: inline-size; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+.sl-case *, .sl-case *::before { box-sizing: border-box; }
+.sl-case :is(h1, h2, p, dl, dd, ol, figure) { margin: 0; padding: 0; } .sl-case ol { list-style: none; }
+.sl-case :is(img, video) { display: block; width: 100%; height: auto; }
+.sl-case .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+.sl-case > section { padding-top: clamp(88px, 11cqi, 152px); }
+.sl-case h1 { font-weight: 700; font-size: clamp(2.6rem, 7.4cqi, 5.6rem); line-height: .96; letter-spacing: -.055em; max-width: 14ch; text-wrap: balance; }
+.sl-case h2 { font-weight: 600; font-size: clamp(1.9rem, 3.8cqi, 3rem); line-height: 1.06; letter-spacing: -.04em; max-width: 21ch; margin-bottom: 28px; text-wrap: balance; }
+.sl-case section > p { max-width: 34em; font-size: 1.25rem; text-wrap: pretty; } .sl-case section > p + p { margin-top: 16px; }
+.sl-case a { color: inherit; text-underline-offset: 4px; }
+.sl-case :is(a, button, .flow):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.sl-case .top { padding-top: clamp(56px, 9cqi, 128px); }
+.sl-case .name { color: var(--soft); font-weight: 600; font-size: 1.5rem; letter-spacing: -.045em; margin-bottom: 12px; }
+.sl-case .facts { color: var(--soft); margin-top: 28px; font-size: 1.25rem; } .sl-case .facts a { color: var(--ink); font-weight: 500; }
+.sl-case .film { position: relative; margin-top: clamp(40px, 5cqi, 64px); } .sl-case .film video { aspect-ratio: 16 / 9; border-radius: 24px; border: 1px solid var(--line); background: var(--page); }
+.sl-case .bar { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+.sl-case :is(button, .go) { min-height: 48px; padding: 0 22px; border: 0; border-radius: 100px; background: var(--light); color: var(--ink); font: 500 1rem/1 Switzer, system-ui, sans-serif; cursor: pointer; display: inline-flex; align-items: center; text-decoration: none; }
+.sl-case :is(#sound, .go) { background: var(--ink); color: var(--page); } .sl-case button:active, .sl-case .go:active { transform: scale(.97); }
+@media (hover: hover) { .sl-case button:hover { background: #fff; } .sl-case :is(#sound, .go):hover { background: #4a3413; } }
+.sl-case .go { margin-top: 16px; }
+.sl-case dialog { width: min(1280px, 100vw - 32px); max-width: none; padding: 0; border: 0; background: none; } .sl-case dialog video { border-radius: 16px; max-height: 84vh; background: var(--page); } .sl-case dialog::backdrop { background: rgb(30 19 3 / .86); } .sl-case dialog button { margin-top: 12px; }
+
+/* tried | kept: one height per row, and a double line, as in a family's gift register, before the one that was kept */
+.sl-case .compare { --g: clamp(32px, 5cqi, 64px); display: flex; gap: var(--g); max-width: 1040px; margin-top: clamp(40px, 5cqi, 64px); }
+.sl-case .compare figure { flex: var(--r, 1) 1 0; min-width: 0; }
+.sl-case .compare img, .sl-case .flow img { border-radius: 11% / 5.2%; box-shadow: 0 0 0 1px var(--line); } .sl-case .compare img[src*="look-"] { border-radius: 8% / 4.3%; } .sl-case .compare img[src*="poster"] { border-radius: 4px; }
+.sl-case figcaption { margin-top: 14px; font-size: 1rem; line-height: 1.4; color: var(--soft); } .sl-case figure b { display: block; font-weight: 600; color: var(--ink); }
+.sl-case .kept { position: relative; } .sl-case .compare .kept::before { content: ""; position: absolute; left: calc(var(--g) / -2 - 3px); width: 6px; border: solid #A3333A; border-width: 0 1.5px; inset-block: 0; }
+.sl-case .flow { display: grid; grid-auto-flow: column; grid-auto-columns: min(58cqi, 172px); gap: 17px; overflow-x: auto; margin-top: clamp(56px, 7cqi, 88px); padding: 2px 2px 16px; scroll-snap-type: x proximity; }
+.sl-case .flow li { scroll-snap-align: start; } .sl-case .flow b { display: block; margin-top: 12px; font-weight: 600; }
+.sl-case .part { margin-top: clamp(104px, 13cqi, 176px); } .sl-case .part p { border-top: 1px solid var(--line); padding-top: 28px; color: var(--soft); font-weight: 600; font-size: 1.5rem; letter-spacing: -.045em; } .sl-case .part + section { padding-top: 40px; }
+.sl-case .full { border-radius: 24px; margin-top: clamp(40px, 5cqi, 64px); }
+
+.sl-case .route { display: grid; gap: 16px; max-width: 860px; margin-top: clamp(36px, 4.5cqi, 56px); }
+.sl-case .route > div { background: var(--panel); border-radius: 24px; padding: 24px 28px 28px; } .sl-case .route .kept { background: var(--ink); color: var(--page); } .sl-case .route .kept b { color: inherit; }
+.sl-case .route ol { display: flex; align-items: center; gap: 12px; margin-top: 16px; } .sl-case .route li { padding: 10px 18px; border-radius: 100px; background: var(--light); color: var(--ink); font-weight: 500; line-height: 1.3; } .sl-case .route li + li { position: relative; margin-left: 40px; }
+.sl-case .route li + li::before { content: ""; position: absolute; right: calc(100% + 6px); top: 50%; width: 40px; height: 2px; background: currentColor; } .sl-case .route .kept li + li::before { background: var(--page); } .sl-case .route .stop { background: #A3333A; color: #fff; } .sl-case .route .stop::before { background: var(--ink) !important; }
+
+.sl-case .learned { display: grid; gap: 16px; } .sl-case .learned > div { background: var(--panel); border-radius: 24px; padding: 28px; }
+.sl-case dt { font-weight: 600; font-size: 1.625rem; line-height: 1.12; letter-spacing: -.04em; text-wrap: balance; } .sl-case dd { margin-top: 12px; color: var(--soft); max-width: 32em; }
+.sl-case .end { margin-top: clamp(88px, 11cqi, 152px); padding-block: 28px 64px; border-top: 1px solid var(--line); color: var(--soft); font-size: 1rem; } .sl-case .end p { max-width: 70ch; }
+
+@container (min-width: 760px) { .sl-case .learned { grid-template-columns: 1fr 1fr; } }
+@container (min-width: 1168px) { .sl-case .flow { grid-auto-columns: minmax(0, 1fr); overflow: visible; } }
+@container (max-width: 699px) {
+  .sl-case section > p, .sl-case .facts { font-size: 1.125rem; }
+  .sl-case .film { margin-inline: -12px; } .sl-case .film video { border-radius: 16px; } .sl-case .bar { padding-right: 12px; }
+  .sl-case .compare { --g: 20px; display: grid; grid-template-columns: 1fr 1fr; row-gap: 36px; } .sl-case .compare .kept { grid-column: 1 / -1; padding-top: 36px; } .sl-case .compare .kept img { width: min(100%, 320px); }
+  .sl-case .compare .kept::before { inset: 0 0 auto; width: auto; height: 6px; border-width: 1.5px 0; }
+  .sl-case .full { width: min(100%, 320px); border-radius: 36px; }
+  .sl-case .route ol { flex-direction: column; align-items: flex-start; } .sl-case .route li + li { margin: 16px 0 0; } .sl-case .route li + li::before { right: auto; left: 24px; top: -28px; width: 2px; height: 28px; }
+}

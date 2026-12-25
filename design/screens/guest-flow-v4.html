@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shubh Lifafa guest flow board</title>
+<link rel="stylesheet" href="../system/components.css">
+<link rel="stylesheet" href="../system/poster.css">
+<style>
+  body { margin: 0; background: var(--green-950); color: var(--khadi-50); font-family: var(--font-ui); }
+  .board-head { max-width: 1240px; margin: 0; padding: 48px 64px 8px; }
+  .board-head h1 { font-family: var(--font-display); font-weight: 400; font-size: 40px; margin: 0 0 8px; line-height: 1.1; }
+  .board-head p { margin: 0; max-width: 70ch; color: var(--green-200); line-height: 1.55; }
+  .canvas { overflow-x: auto; padding: 24px 0 80px; }
+  .board { display: grid; grid-template-columns: repeat(7, 440px); column-gap: 120px; row-gap: 120px; align-items: start; width: max-content; padding: 48px 64px 0; }
+  .board > figure { position: relative; scroll-margin: 32px; }
+  #s0 { grid-area: 1 / 1; } #s1 { grid-area: 1 / 2; } #s2 { grid-area: 1 / 3; } #s3 { grid-area: 1 / 4; }
+  #s4 { grid-area: 1 / 5; } #s5 { grid-area: 1 / 6; } #s6 { grid-area: 1 / 7; }
+  #s4b { grid-area: 2 / 5; } #desk { grid-area: 2 / 1 / 3 / 4; }
+  .tag { position: absolute; top: -34px; left: 20px; margin: 0; font: 600 var(--text-xs)/1 var(--font-ui); color: var(--gold-300); }
+  .arrow { position: absolute; top: 330px; right: -120px; width: 120px; height: 0; border-top: 1.5px solid var(--gold-400); }
+  .arrow::after { content: ""; position: absolute; right: 2px; top: -6px; width: 10px; height: 10px; border-top: 1.5px solid var(--gold-400); border-right: 1.5px solid var(--gold-400); transform: rotate(45deg); }
+  .arrow span { position: absolute; bottom: 8px; left: 8px; right: 8px; text-align: center; font-size: var(--text-xs); line-height: 1.3; color: var(--green-200); }
+  .arrow.down { top: -120px; left: 50%; right: auto; width: 0; height: 104px; border-top: 0; border-left: 1.5px solid var(--gold-400); }
+  .arrow.down::after { right: auto; left: -6px; top: auto; bottom: 2px; transform: rotate(135deg); }
+  .arrow.down span { bottom: auto; top: 40px; left: 14px; right: auto; width: 80px; text-align: left; }
+  .progress { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2); padding: 0; margin: var(--space-group) 0 0; counter-reset: step; }
+  .progress li { counter-increment: step; padding: var(--s-1) var(--s-3); border-radius: var(--radius-pill); font-size: var(--text-xs); color: var(--green-200); box-shadow: inset 0 0 0 1px rgba(209,170,85,.35); }
+  .progress li::before { content: counter(step) ". "; }
+  .progress .done { color: var(--khadi-50); background: rgba(209,170,85,.16); }
+  .progress .now { color: var(--green-950); background: var(--gold-300); font-weight: 600; box-shadow: none; }
+  .flow { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin-top: var(--space-related); font-size: var(--text-xs); }
+  .flow a { color: var(--gold-300); }
+  .flow .branch { color: var(--green-200); }
+  .flow .branch a { margin-left: var(--s-2); }
+  figure { margin: 0; width: 440px; display: grid; justify-items: center; gap: 22px; align-content: start; }
+  figcaption { width: 380px; font-size: 15px; line-height: 1.55; color: var(--green-200); }
+  figcaption b { display: block; color: var(--gold-300); font-family: var(--font-display); font-weight: 400; font-size: 22px; margin-bottom: 2px; }
+
+  /* envelope parts */
+  .e-body { fill: var(--green-800); }
+  .e-flap { fill: #1C4634; }
+  .e-edge { fill: none; stroke: var(--foil); stroke-width: 1.25; }
+  .e-inset { fill: none; stroke: var(--foil); stroke-width: .8; opacity: .55; }
+  .seal-wax { fill: var(--seal); }
+  .seal-inner { fill: #6A1920; }
+  .seal-ring { fill: none; stroke: var(--gold-300); stroke-width: 1; opacity: .75; }
+  .art { color: var(--foil); }
+  .seal-motif { color: var(--gold-300); }
+  .petal { position: absolute; color: var(--lotus-300); }
+
+  .center { text-align: center; }
+  .stack { display: flex; flex-direction: column; }
+  .wordmark { font-family: var(--font-display); color: var(--text-gold); font-size: 30px; line-height: var(--leading-deva); text-align: center; margin-top: 6px; }
+  .pocket { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; filter: drop-shadow(0 -6px 10px rgba(42,36,28,.25)); }
+  .note { font-size: var(--text-xs); color: var(--text-muted); text-align: center; margin: 8px 0 0; line-height: 1.45; }
+  .private { display: flex; gap: var(--space-inline); align-items: flex-start; margin: 0; padding: var(--s-3); border-radius: var(--radius-inner);
+    background: rgba(23,61,45,.07); color: var(--green-800); font-size: var(--text-xs); line-height: 1.4; }
+  .private svg { flex: none; margin-top: 1px; }
+
+  /* dream goal */
+  .dream { display: flex; gap: 14px; align-items: center; text-align: left; background: var(--surface-card); border: var(--hairline) solid var(--rule);
+    border-radius: 12px; padding: 12px 14px; box-shadow: var(--shadow-paper); }
+  .window { width: 52px; height: 68px; flex: none; position: relative; border-radius: 26px 26px 6px 6px; overflow: hidden; background: var(--khadi-100); border: 1.25px solid var(--foil-hairline); }
+  .window .fill { position: absolute; left: 0; right: 0; bottom: 0; background: var(--green-800); }
+  .window .fill::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(209,170,85,.22) 6px 7px); }
+  .window .mine { position: absolute; left: 0; right: 0; height: 4px; background: var(--sindoor-500); }
+  .dream .d-t { font-family: var(--font-display); font-size: 18px; line-height: 1.2; margin: 0; color: var(--text); }
+  .dream .d-s { font-size: var(--text-xs); color: var(--text-muted); margin: 3px 0 0; }
+  .dream .d-s b { color: var(--green-800); }
+
+  /* 1 arrive */
+  .s1 .stage { flex: 1; display: grid; place-items: center; padding-top: 8px; }
+  .s1 .env-btn { background: none; border: 0; padding: 0; transform: rotate(-3deg); }
+  .s1 .names { font-size: 2.375rem; margin: 0; white-space: nowrap; }
+  .s1 .when { margin: 4px 0 0; font-family: var(--font-display); }
+  .s1 .low { padding: var(--space-section) var(--space-screen) var(--safe-bottom); }
+
+  /* card screens */
+  .cardscreen { display: flex; flex-direction: column; }
+  .cardscreen .card { margin-top: 6px; flex: 1; display: flex; flex-direction: column; }
+  .cardscreen .card .body { flex: 1; }
+  .cardscreen .card .body { padding-bottom: 92px; display: flex; flex-direction: column; }
+  .grp { display: flex; flex-direction: column; }
+  .body-s2 { gap: var(--space-section); }
+  .body-s3 { gap: var(--s-7); }
+  .grp.head { align-items: center; }
+  .grp.amount { gap: var(--space-inline); }
+  .grp.sum, .grp.name, .grp.blessing { gap: var(--space-related); }
+  .grp.pay { gap: var(--s-1); }
+  .grp.pay .change { align-self: center; }
+  .title-deva { font-size: var(--text-3xl); margin: -40px 0 0; text-align: center; }
+  .for { font-size: var(--text-lg); text-align: center; margin: 0; }
+
+  /* 2 amount */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .tile { height: 92px; border-radius: 44px 44px 10px 10px; border: var(--hairline) solid var(--border-control); background: var(--surface-card);
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 0 20px; font: 700 var(--text-lg) var(--font-ui); color: var(--text); }
+  .tile[aria-pressed="true"] { background: var(--green-800); border-color: var(--green-800); color: var(--khadi-50); box-shadow: inset 0 0 0 3px var(--green-800), inset 0 0 0 4px rgba(209,170,85,.7); }
+  .other { display: block; margin: 0 auto; }
+  .coin-row { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1.25px dashed var(--foil-hairline); background: rgba(247,241,229,.7); text-align: left; width: 100%; color: var(--text); font: inherit; }
+  .coin-row .coin { width: 46px; height: 46px; flex: none; }
+  .coin-row .t { font-weight: 600; font-size: var(--text-md); line-height: 1.25; }
+  .coin-row .s { display: block; font-weight: 400; font-size: var(--text-xs); color: var(--text-muted); }
+  .sw { margin-left: auto; width: 24px; height: 24px; border-radius: 6px; flex: none; display: grid; place-items: center; background: var(--green-800); }
+  .total { display: flex; justify-content: space-between; align-items: baseline; margin: 0; }
+  .total span { color: var(--text-muted); }
+  .total b { font: 700 28px/1 var(--font-ui); color: var(--text); }
+
+  /* 3 from */
+  .h-card { font-family: var(--font-display); font-weight: 400; font-size: var(--text-2xl); text-align: center; margin: -40px 0 0; line-height: 1.15; }
+  .grp.blessing .picks { margin: 0; gap: var(--space-inline); }
+  .sub { text-align: center; margin: 0 0 12px; font-size: var(--text-sm); }
+  .check { display: flex; align-items: center; gap: 10px; min-height: 42px; font-size: var(--text-sm); }
+  .check input { width: 22px; height: 22px; accent-color: var(--green-800); margin: 0; }
+  .lbl { font-size: var(--text-sm); font-weight: 600; }
+  .lbl small { font-weight: 400; color: var(--text-muted); }
+  .picks { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+  .pick { min-height: 44px; border-radius: 22px; border: var(--hairline) solid var(--border-control); background: var(--surface-card); padding: 0 12px; font: 500 15px var(--font-ui); color: var(--text); }
+  .pick.deva { font-family: var(--font-display); font-size: 16px; }
+  .pick[aria-pressed="true"] { background: var(--green-800); border-color: var(--green-800); color: var(--khadi-50); }
+  .summary { display: flex; justify-content: space-between; align-items: center; padding: 6px 0 10px; border-top: 1px solid var(--rule); }
+  .summary span { color: var(--text-muted); font-size: var(--text-sm); }
+  .summary b { font: 700 22px var(--font-ui); color: var(--text); margin-right: 6px; }
+  .summary .btn-text { min-height: 36px; width: auto; display: inline-flex; padding: 0; font-size: var(--text-sm); }
+
+  /* 4 pay: sheet over the envelope */
+  .s4 { position: relative; }
+  .s4 .stage { flex: 1; display: grid; place-items: center; padding-bottom: 200px; }
+  .s4 .stage .envelope { width: 300px; transform: rotate(-3deg); }
+  .scrim { position: absolute; inset: 0; background: rgba(42,36,28,.35); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface-card); border-radius: var(--radius-control) var(--radius-control) 0 0;
+    padding: var(--space-related) var(--space-group) var(--safe-bottom); display: flex; flex-direction: column; align-items: center; gap: var(--space-group);
+    box-shadow: 0 -10px 24px rgba(42,36,28,.18); }
+  .sheet .grab { width: 40px; height: 4px; border-radius: var(--radius-pill); background: var(--rule); }
+  .sheet .head { text-align: center; }
+  .sheet .amt { font: 700 var(--text-3xl)/1.1 var(--font-ui); margin: 0; color: var(--text); }
+  .sheet .to { margin: var(--s-1) 0 0; color: var(--text-muted); font-size: var(--text-md); }
+  .sheet .more { display: flex; justify-content: center; gap: var(--space-inline); margin-top: calc(-1 * var(--space-related)); }
+  .sheet .more .btn-text { width: auto; }
+  .sheet h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); margin: 0; line-height: 1.3; color: var(--text); }
+  .sheet .qr-sm { width: 172px; height: 172px; padding: 10px; background: var(--khadi-50); border-radius: var(--radius-paper); box-shadow: inset 0 0 0 1px var(--foil-hairline); }
+  .sheet .qr-sm svg, .desk .qr-sm svg { width: 100%; height: 100%; display: block; }
+  .sheet .vpa { margin: calc(-1 * var(--space-related)) 0 0; font-weight: 600; color: var(--text); }
+  .sheet .fine { margin: calc(-1 * var(--space-related)) 0 0; font-size: var(--text-xs); line-height: var(--leading-small); color: var(--text-muted); text-align: center; max-width: 30ch; }
+
+  /* desktop / iPad fallback */
+  figure.wide { width: 100%; max-width: 1000px; }
+  figure.wide figcaption { width: auto; max-width: 70ch; }
+  .desk { width: 960px; min-height: 600px; padding: var(--s-7) 0; box-sizing: border-box; border-radius: 12px; background: var(--surface-page); color: var(--text); overflow: hidden;
+    display: grid; place-items: center; box-shadow: var(--shadow-envelope); }
+  .desk .col { width: 380px; display: flex; flex-direction: column; align-items: center; gap: var(--space-group); text-align: center; }
+  .desk .wordmark { margin: 0; }
+  .desk .amt { font: 700 var(--text-3xl)/1.1 var(--font-ui); margin: 0; }
+  .desk .to { margin: var(--s-1) 0 0; color: var(--text-muted); }
+  .desk .to b { display: block; color: var(--text); }
+  .desk .qr-card { width: 100%; background: var(--surface-card); border-radius: var(--radius-paper); box-shadow: var(--shadow-paper); padding: var(--space-group);
+    display: flex; flex-direction: column; align-items: center; gap: var(--space-related); }
+  .desk .qr-sm { width: 184px; height: 184px; }
+  .desk .qr-card p { margin: 0; }
+  .desk .btn { width: 100%; }
+
+  /* 5 seal */
+  .s5 .stage { flex: 1; display: grid; place-items: center; align-content: center; gap: 22px; padding: 0 28px; }
+  .s5 h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-2xl); margin: 0; line-height: 1.15; color: var(--text); }
+  .s5 p { margin: 6px 0 0; }
+  .s5 .low { padding: 0 var(--space-screen) var(--safe-bottom); }
+  .s5 .low .btn-text { margin-top: 4px; }
+  .incard { position: absolute; left: 52px; right: 52px; top: 22px; text-align: center; color: var(--text); }
+  .incard b { display: block; font: 700 26px/1.1 var(--font-ui); }
+  .incard span { display: block; font-size: 13.5px; color: var(--text-muted); }
+  .incard .bl { font-family: var(--font-display); font-size: 15px; color: var(--sindoor-700); }
+
+  /* 6 sent */
+  .s6 .stage { flex: 1; display: grid; place-items: center; align-content: center; gap: var(--space-group); padding: 0 var(--space-screen) var(--space-section); }
+  .s6 .quote { margin: calc(-1 * var(--s-3)) 0 0; font-family: var(--font-blessing); font-style: italic; font-size: var(--text-lg); line-height: 1.45; color: var(--text); }
+  .s6 .quote span { display: block; font: 400 var(--text-xs) var(--font-ui); color: var(--text-muted); margin-top: var(--s-2); font-style: normal; }
+  .s6 .sent-env { transform: rotate(-7deg); }
+  .s6 h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-2xl); margin: 0; line-height: 1.15; color: var(--text); }
+  .thanks { display: flex; gap: 12px; text-align: left; background: var(--surface-card); border: var(--hairline) solid var(--rule); border-radius: 12px; padding: 14px; box-shadow: var(--shadow-paper); }
+  .thanks .ph { width: 52px; height: 52px; border-radius: 50%; flex: none; background: var(--green-700); box-shadow: inset 0 0 0 2px var(--khadi-50), 0 0 0 1.25px var(--foil-hairline); }
+  .thanks p { margin: 0; font-family: var(--font-blessing); font-style: italic; font-size: var(--text-md); line-height: 1.45; color: var(--text); }
+  .thanks span { display: block; font: 400 var(--text-xs) var(--font-ui); color: var(--text-muted); margin-top: 4px; font-style: normal; }
+  .handover { font-size: var(--text-xs); color: var(--text-muted); line-height: 1.45; margin: 0; text-align: center; }
+  .handover b { color: var(--text); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="lattice" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0H18M0 0V18" stroke="#D1AA55" stroke-width=".6" opacity=".16"/>
+      <circle cx="9" cy="9" r="1" fill="#D1AA55" opacity=".22"/>
+    </pattern>
+    <pattern id="lining" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="22" height="22" fill="#12301F"/>
+      <path d="M0 0H22M0 0V22" stroke="#D1AA55" stroke-width=".7" opacity=".55"/>
+      <circle cx="11" cy="11" r="5" fill="none" stroke="#D1AA55" stroke-width=".8" opacity=".8"/>
+      <circle cx="11" cy="11" r="1.6" fill="#D1AA55" opacity=".8"/>
+    </pattern>
+    <symbol id="seal" viewBox="0 0 60 60">
+      <path class="seal-wax" d="M30 2C38 1 45 6 50 9C57 15 59 22 58 30C60 38 55 45 50 51C44 57 37 59 30 58C22 60 15 55 10 50C3 44 1 37 2 30C0 22 5 15 10 9C16 3 23 3 30 2Z"/>
+      <circle class="seal-inner" cx="30" cy="30" r="20"/><circle class="seal-ring" cx="30" cy="30" r="17.5"/>
+    </symbol>
+    <symbol id="petal" viewBox="0 0 20 34">
+      <path d="M10 1C2 11 2 24 10 33C18 24 18 11 10 1Z" fill="currentColor" opacity=".9"/><path d="M10 6V29" stroke="#C98C86" stroke-width=".8"/>
+    </symbol>
+    <symbol id="coin" viewBox="0 0 56 56">
+      <circle cx="28" cy="28" r="26" fill="#E2C27A"/><circle cx="28" cy="28" r="26" fill="none" stroke="#9A7628" stroke-width="2"/>
+      <circle cx="28" cy="28" r="20.5" fill="none" stroke="#9A7628" stroke-width="1.3"/>
+      <path d="M12 20a17 17 0 0 1 10-8" stroke="#F3E2B4" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <text x="28" y="35" text-anchor="middle" font-family="Mukta" font-weight="700" font-size="19" fill="#5A4212">₹1</text>
+    </symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="tick" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="#F7F1E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="arch" viewBox="0 0 312 90">
+      <path d="M0 90V60C0 40 40 30 80 26C120 22 140 12 156 0C172 12 192 22 232 26C272 30 312 40 312 60V90Z" fill="#F7F1E5"/>
+      <path d="M8 90V62C8 46 44 37 82 33C120 29 142 20 156 9C170 20 192 29 230 33C268 37 304 46 304 62V90" fill="none" stroke="#9A7628" stroke-width="1.25"/>
+    </symbol>
+    <symbol id="pocket" viewBox="0 0 360 70">
+      <clipPath id="pocket-clip"><path d="M0 12C70 16 130 22 180 36C230 22 290 16 360 12V70H0Z"/></clipPath>
+      <image href="../art/looks/a-pocket.webp" y="2" width="360" height="70" preserveAspectRatio="xMidYMid slice" clip-path="url(#pocket-clip)"/>
+      <path class="e-edge" d="M0 12C70 16 130 22 180 36C230 22 290 16 360 12"/>
+    </symbol>
+    <symbol id="env-closed" viewBox="0 0 300 150">
+      <clipPath id="env-clip"><rect width="300" height="150" rx="5"/></clipPath>
+      <g clip-path="url(#env-clip)"><image href="../art/looks/a-envelope.webp" width="300" height="150"/>
+      <path d="M0 0H300V14C282 32 236 50 190 58C171 61 160 80 150 100C140 80 129 61 110 58C64 50 18 32 0 14Z" transform="translate(0 3)" fill="#08170F" opacity=".35"/>
+      <path class="e-flap" d="M0 0H300V14C282 32 236 50 190 58C171 61 160 80 150 100C140 80 129 61 110 58C64 50 18 32 0 14Z"/><path d="M0 0H300V14C282 32 236 50 190 58C171 61 160 80 150 100C140 80 129 61 110 58C64 50 18 32 0 14Z" fill="url(#lattice)"/></g>
+      <path class="e-edge" d="M0 14C18 32 64 50 110 58C129 61 140 80 150 100C160 80 171 61 190 58C236 50 282 32 300 14"/>
+      <use href="#seal" x="126" y="76" width="48" height="48"/>
+      <image href="../art/looks/a-seal.webp" x="136.5" y="86.5" width="27" height="27"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="board-head">
+  <h1>Shubh Lifafa guest flow</h1>
+  <p>Every guest screen in order, with what the guest taps between them. Scroll sideways. Turn on the annotation toolbar (bottom right), click anything, and write what to change; then copy the notes and paste them to Claude.</p>
+  <ol class="progress" aria-label="Project progress">
+    <li class="done">Research</li><li class="done">Design system v0</li><li class="done">Guest side v1</li><li class="done">Couple setup</li><li class="done">Poster maker</li>
+    <li class="done">Ledger</li><li class="done">Trusted person, export</li><li class="now">Landing page</li><li>Build</li><li>Case study</li>
+  </ol>
+  <nav class="flow" aria-label="Guest steps">
+    <a href="#s0">Poster</a><a href="#s1">Arrive</a><a href="#s2">Amount</a><a href="#s3">From</a><a href="#s4">Pay</a><a href="#s5">Seal</a><a href="#s6">Sealed</a>
+    <span class="branch">Branches: <a href="#s4b">Show QR</a> <a href="#desk">Computer or iPad</a></span>
+    <a href="guest-live.html">Working guest page</a> <a href="landing.html">Landing page</a> <a href="couple-setup.html">Open the couple setup</a> <a href="ledger.html">Open the ledger</a> <a href="share-and-save.html">Trusted person and Excel</a>
+  </nav>
+</header>
+
+<main class="canvas"><div class="board">
+
+  <!-- 0 POSTER -->
+  <figure id="s0">
+    <p class="tag">S0 Poster</p>
+    <div class="arrow" aria-hidden="true"><span>Scans the QR</span></div>
+    <div class="pst pond" id="s0-poster" style="width:400px; box-shadow:var(--shadow-envelope)"></div>
+    <figcaption><b>0. The poster</b>Lotus pond, one of four designs the couple can pick. The QR rests on a lotus leaf, not in a white box. Stands at the shagun table and beside the couple.</figcaption>
+  </figure>
+
+  <!-- 1 ARRIVE -->
+  <figure id="s1">
+    <p class="tag">S1 Arrive</p>
+    <div class="arrow" aria-hidden="true"><span>Give shagun</span></div>
+    <div class="phone s1 stack">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="wordmark" lang="hi">शुभ लिफ़ाफ़ा</div>
+      <div class="stage">
+        <button class="env-btn" aria-label="Open the envelope from Ananya and Rohan">
+          <svg class="envelope" viewBox="0 0 300 150" aria-hidden="true"><use href="#env-closed"/></svg>
+        </button>
+      </div>
+      <div class="center" style="padding: 0 24px">
+        <h2 class="t-display names">Ananya &amp; Rohan</h2>
+        <p class="when t-muted">14 February 2027, Jaipur</p>
+      </div>
+      <div class="low">
+        <button class="btn btn-primary">Give shagun</button>
+        <p class="note">No app to download, no sign-up.</p>
+      </div>
+    </div>
+    <figcaption><b>1. Arrive</b>Just the couple's envelope, their names and one button. Our name sits on top. The goal moved to the last screen.</figcaption>
+  </figure>
+
+  <!-- 2 AMOUNT -->
+  <figure id="s2">
+    <p class="tag">S2 Amount</p>
+    <div class="arrow" aria-hidden="true"><span>Next</span></div>
+    <div class="phone cardscreen on-dark-bottom">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="card">
+        <svg class="arch" viewBox="0 0 312 90" aria-hidden="true"><use href="#arch"/></svg>
+        <div class="body body-s2">
+          <div class="grp head"><h2 class="t-display t-deva title-deva" lang="hi">शगुन</h2>
+          <p class="for t-blessing">for Ananya &amp; Rohan</p>
+          </div>
+          <div class="grp amount"><div class="tiles" role="group" aria-label="Choose an amount">
+            <button class="tile" aria-pressed="false">₹100</button>
+            <button class="tile" aria-pressed="true">₹500</button>
+            <button class="tile" aria-pressed="false">₹1,000</button>
+          </div>
+          <button class="btn btn-text other">Type another amount</button></div>
+          <button class="coin-row" aria-pressed="true">
+            <svg class="coin"><use href="#coin"/></svg>
+            <span><span class="t">Add the ₹1 coin</span><span class="s">So the blessing never ends at zero.</span></span>
+            <span class="sw"><svg width="14" height="14"><use href="#tick"/></svg></span>
+          </button>
+          <div class="grp sum"><div class="total"><span>Your shagun</span><b>₹501</b></div>
+          <p class="private"><svg width="16" height="16"><use href="#lock"/></svg>Only Ananya &amp; Rohan see the amount.</p>
+          </div>
+          <button class="btn btn-primary">Next</button>
+        </div>
+      </div>
+      <svg class="pocket" viewBox="0 0 360 70" aria-hidden="true"><use href="#pocket"/></svg>
+    </div>
+    <figcaption><b>2. Choose the amount</b>The card rises out of the pocket. The locked picker: round amounts, the ₹1 coin on by default, any amount allowed, nothing pre-picked high.</figcaption>
+  </figure>
+
+  <!-- 3 FROM -->
+  <figure id="s3">
+    <p class="tag">S3 From</p>
+    <div class="arrow" aria-hidden="true"><span>Pay ₹501 by UPI</span></div>
+    <div class="phone cardscreen on-dark-bottom">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="card">
+        <svg class="arch" viewBox="0 0 312 90" aria-hidden="true"><use href="#arch"/></svg>
+        <div class="body body-s3">
+          <h2 class="h-card">Who is it from?</h2>
+          <div class="grp name">
+          <div class="field">
+            <label for="nm">Your name <small>(or your family's)</small></label>
+            <input id="nm" value="The Sharma family">
+          </div>
+          </div>
+          <div class="grp blessing"><span class="lbl">Add a blessing <small>(optional)</small></span>
+          <div class="picks">
+            <button class="pick deva" aria-pressed="true" lang="hi">सदा सुखी रहो</button>
+            <button class="pick" aria-pressed="false">Happy married life</button>
+            <button class="pick" aria-pressed="false">My own words</button>
+          </div>
+          </div>
+          <div class="grp pay"><button class="btn btn-primary">Pay ₹501 by UPI</button>
+          <button class="btn btn-text change">Change amount</button></div>
+        </div>
+      </div>
+      <svg class="pocket" viewBox="0 0 360 70" aria-hidden="true"><use href="#pocket"/></svg>
+    </div>
+    <figcaption><b>3. Name and blessing</b>Two things only: name and blessing. The amount lives in the button. More air between groups.</figcaption>
+  </figure>
+
+  <!-- 4 PAY -->
+  <figure id="s4">
+    <p class="tag">S4 Pay</p>
+    <div class="arrow" aria-hidden="true"><span>Pays in the UPI app, comes back</span></div>
+    <div class="phone s4 stack">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="stage"><svg class="envelope" viewBox="0 0 300 150" aria-hidden="true"><use href="#env-closed"/></svg></div>
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="sheet" role="dialog" aria-labelledby="pay-amt">
+        <span class="grab" aria-hidden="true"></span>
+        <div class="head"><p class="amt" id="pay-amt">₹501</p><p class="to">to Ananya &amp; Rohan</p></div>
+        <button class="btn btn-primary">Pay with UPI</button>
+        <div class="more"><button class="btn btn-text btn-small">Copy ID</button><button class="btn btn-text btn-small">Show QR</button></div>
+      </div>
+    </div>
+    <figcaption><b>4. Pay</b>A short sheet rises over the couple's envelope: the amount, who it goes to, one button. Pay with UPI hands over to the phone's own UPI app picker, so we never list apps the guest may not have. Two quiet links: copy the UPI ID, or show a QR for someone else to pay.</figcaption>
+  </figure>
+
+  <!-- 4b SHOW QR -->
+  <figure id="s4b">
+    <p class="tag">S4b Show QR</p>
+    <div class="arrow down" aria-hidden="true"><span>Show QR</span></div>
+    <div class="phone s4 stack">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="stage"><svg class="envelope" viewBox="0 0 300 150" aria-hidden="true"><use href="#env-closed"/></svg></div>
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="sheet" role="dialog" aria-labelledby="qr-h">
+        <span class="grab" aria-hidden="true"></span>
+        <h2 id="qr-h">Scan to pay ₹501</h2>
+        <div class="qr-sm" data-pay-qr></div>
+        <p class="vpa">ananyarohan@okhdfc</p>
+        <p class="fine">Their UPI app opens with ₹501 filled in. The blessing still goes from you.</p>
+        <button class="btn btn-secondary">They've paid, seal my envelope</button>
+        <div class="more"><button class="btn btn-text btn-small">Back</button></div>
+      </div>
+    </div>
+    <figcaption><b>4b. Show QR</b>For elders who don't use UPI. A son, daughter or friend scans this with their own phone and pays; the guest seals the envelope here. Placeholder QR.</figcaption>
+  </figure>
+
+  <!-- 5 SEAL -->
+  <figure id="s5">
+    <p class="tag">S5 Seal</p>
+    <div class="arrow" aria-hidden="true"><span>Seal it</span></div>
+    <div class="phone s5 stack">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="stage center">
+        <div style="position:relative; width:300px">
+          <svg class="envelope" viewBox="0 -110 300 260" aria-hidden="true" style="width:300px">
+            <g transform="scale(1,-0.55)">
+              <path d="M0 0H300V14C282 32 236 50 190 58C171 61 160 80 150 100C140 80 129 61 110 58C64 50 18 32 0 14Z" fill="url(#lining)"/>
+              <path class="e-edge" d="M0 14C18 32 64 50 110 58C129 61 140 80 150 100C160 80 171 61 190 58C236 50 282 32 300 14"/>
+            </g>
+            <rect x="34" y="-100" width="232" height="120" rx="4" fill="var(--surface-card)" stroke="var(--foil-hairline)" stroke-width="1"/>
+            <clipPath id="open-clip"><rect y="10" width="300" height="140" rx="5"/></clipPath>
+            <image href="../art/looks/a-envelope.webp" y="0" width="300" height="150" clip-path="url(#open-clip)"/>
+            <path d="M5 10H295" stroke="#D1AA55" stroke-width="1.25"/>
+          </svg>
+          <div class="incard"><b>₹501</b><span>from The Sharma family</span><span class="bl" lang="hi">सदा सुखी रहो</span></div>
+        </div>
+        <div>
+          <h2>Paid? Seal your envelope.</h2>
+          <p class="t-muted">Your blessing goes in with the ₹1 coin.</p>
+        </div>
+      </div>
+      <div class="low">
+        <button class="btn btn-primary">Seal it</button>
+        <button class="btn btn-text">Payment didn't go through? Pay again</button>
+      </div>
+    </div>
+    <figcaption><b>5. Seal</b>Where the guest lands back from the UPI app. We trust them: one tap presses the wax seal on. The couple checks against their bank later.</figcaption>
+  </figure>
+
+  <!-- 6 SENT -->
+  <figure id="s6">
+    <p class="tag">S6 Sealed</p>
+    <div class="phone s6 stack" style="position:relative">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <svg class="petal" style="left:52px;top:96px;width:12px;transform:rotate(-30deg)" viewBox="0 0 20 34" aria-hidden="true"><use href="#petal"/></svg>
+      <svg class="petal" style="right:58px;top:70px;width:15px;transform:rotate(24deg)" viewBox="0 0 20 34" aria-hidden="true"><use href="#petal"/></svg>
+      <svg class="petal" style="right:96px;top:236px;width:10px;transform:rotate(70deg)" viewBox="0 0 20 34" aria-hidden="true"><use href="#petal"/></svg>
+      <div class="stage center">
+        <svg class="envelope sent-env" viewBox="0 0 300 150" aria-hidden="true" style="width:200px"><use href="#env-closed"/></svg>
+        <h2>Sealed with love</h2>
+        <p class="quote">"Thank you for being here, and for blessing our first home."<span>Ananya &amp; Rohan</span></p>
+        <div class="dream" style="width:100%">
+          <div class="window" aria-hidden="true"><div class="fill" style="height:62%"></div><div class="mine" style="bottom:62%"></div></div>
+        <!-- unslop-anything-ignore invented-stat -->
+          <div><p class="d-t">Toward our first home</p><p class="d-s"><b>63%</b> there, with your shagun</p></div>
+        </div>
+        <p class="handover">Want something to hand over on stage? <b>Pick up a lifafa at the shagun table.</b></p>
+      </div>
+    </div>
+    <figcaption><b>6. Sealed</b>We can't see the bank, so the heading says what the guest did (sealed it), not "sent". Fewer boxes: the couple's thank-you as plain words, then the goal (moved here from screen 1), then the lifafa handover line.</figcaption>
+  </figure>
+
+  <!-- DESKTOP -->
+  <figure id="desk" class="wide">
+    <p class="tag">Computer or iPad</p>
+    <div class="desk">
+      <div class="col">
+        <div class="wordmark" lang="hi">शुभ लिफ़ाफ़ा</div>
+        <div><p class="amt">₹501</p><p class="to">to Ananya &amp; Rohan<b>ananyarohan@okhdfc</b></p></div>
+        <div class="qr-card">
+          <div class="qr-sm" data-pay-qr></div>
+          <p>Scan with your phone's UPI app. ₹501 is already filled in.</p>
+          <button class="btn btn-text btn-small">Copy ID</button>
+        </div>
+        <button class="btn btn-secondary">I've paid, seal my envelope</button>
+      </div>
+    </div>
+    <figcaption><b>Computer or iPad</b>UPI apps only open on a phone. On a bigger screen the guest flow stays one phone-width column, and the pay step shows a QR with the amount filled in. Couple screens will get real desktop layouts later.</figcaption>
+  </figure>
+</div></main>
+<script src="../system/poster-art.js"></script>
+<script>document.getElementById("s0-poster").innerHTML = ShagunPoster.draw("pond", ShagunPoster.sample); document.querySelectorAll("[data-pay-qr]").forEach(e => { e.innerHTML = ShagunPoster.qr("pond"); });</script>
+<script type="module">
+  // Agentation annotation toolbar, copy mode: notes stay in this browser until copied.
+  import React from "https://esm.sh/react@18.3.1";
+  import { createRoot } from "https://esm.sh/react-dom@18.3.1/client";
+  import { Agentation } from "https://esm.sh/agentation@3.1.2?deps=react@18.3.1,react-dom@18.3.1";
+  const host = document.createElement("div");
+  document.body.append(host);
+  createRoot(host).render(React.createElement(Agentation));
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+/* Shagun venue posters. A poster is A4 shaped and every size inside is in cqw (1cqw = 1% of the poster's
+   width = 2.1 mm on A4), so the same markup draws the thumbnail, the preview and the printed page. */
+
+.pst { position: relative; container-type: inline-size; width: 100%; aspect-ratio: 210 / 297; overflow: hidden; flex: none;
+  color: var(--p-text); background: var(--p-ground); font-family: var(--font-ui); text-align: center;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pst p { margin: 0; }
+.pst .bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pst .in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; }
+.pst .names { font-family: var(--font-display); line-height: 1.1; white-space: nowrap; }
+.pst .date { color: var(--p-muted); font-size: 4.2cqw; line-height: 1.4; }
+.pst .ask { font-size: 4.6cqw; line-height: 1.4; overflow-wrap: anywhere; }
+.pst .ask span { display: block; text-wrap: balance; }
+.pst .fine { font-size: 3.1cqw; line-height: 1.45; color: var(--p-muted); text-wrap: balance; }
+
+/* Each look brings its own ground, so there is no colour to choose. */
+.pst { --p-ground: var(--green-800); --p-text: var(--khadi-50); --p-muted: var(--khadi-100); --p-hindi: var(--gold-300); }
+.pst .bg { object-fit: cover; }
+.pst :is(.names, .hin, .deva, .date) { font-family: var(--font-display); font-style: normal; } /* Rozha One for names, dates and all Hindi */
+.pst .hin { line-height: 1.4; color: var(--p-hindi); }
+.pst .ask .deva { font-size: 1.09em; line-height: 1.5; }
+.pst .txt { position: absolute; left: 6cqw; right: 6cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.pst .txt .ask { margin-top: 2.6cqw; }
+.pst .spot { position: absolute; left: 50%; transform: translateX(-50%); }
+.pst .spot > img { display: block; width: 100%; height: auto; }
+
+/* The QR has no white box. It rests on something from its own painting, always pale under dark marks,
+   and the code itself is at least 62 mm wide on A4 without its margin. */
+.qrp { display: block; flex: none; }
+.qrp svg { display: block; width: 100%; height: auto; }
+.pst .spot .qrp { position: absolute; }
+
+/* 1. Lotus pond: the QR rests on a lotus leaf */
+.pst.pond .txt { top: 5cqw; height: 51cqw; }
+.pst.pond .spot { top: 53.4cqw; width: 56cqw; height: 56cqw; }
+.pst.pond .qrp { width: 38.6cqw; left: 8.7cqw; top: 8.7cqw; }
+.pst.pond .spot img { transform: scale(1.1); } /* the code needs an empty margin: with a smaller leaf its corners meet the dark edge and long names stop scanning (tests/scan.mjs) */
+.pst.pond > .fine { position: absolute; left: 29cqw; right: 29cqw; top: 108.4cqw; }
+
+/* 2. Royal garden: a garden window, with the branch growing over its foot */
+.pst.garden { --p-ground: var(--sindoor-700); }
+.pst.garden .txt { top: 28.5cqw; height: 41.5cqw; }
+.pst.garden .txt .ask { margin-top: 1.8cqw; }
+.pst.garden .spot { top: 69cqw; width: 55cqw; height: 65.4cqw; }
+.pst.garden .qrp { width: 38cqw; left: 8.5cqw; top: 8.6cqw; }
+.pst.garden > .fine { position: absolute; left: 30cqw; right: 30cqw; top: 115.6cqw; color: #4A0F15; font-size: 2.8cqw; }
+
+/* 3. Little arches: the tallest arch is the QR's door */
+.pst.arches { --p-ground: var(--khadi-50); --p-text: var(--green-800); --p-muted: var(--ink-600); --p-hindi: var(--gold-ink); }
+.pst.arches .txt { top: 7cqw; height: 44cqw; left: 23cqw; right: 23cqw; }
+.pst.arches .door { position: absolute; left: 32cqw; width: 36cqw; top: 68cqw; bottom: 5.4cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.pst.arches .ask { font-size: 3.7cqw; }
+.pst.arches .ask .deva { font-size: 1em; margin-top: .6cqw; }
+.pst.arches .qrp { width: 36.4cqw; }
+.pst.arches .fine { font-size: 2.6cqw; }
+
+/* 4. Gold lotus: the QR is the heart of the flower */
+.pst.gold { --p-ground: var(--green-900); }
+.pst.gold .txt { top: 3.4cqw; height: 32cqw; }
+.pst.gold .spot { top: 51cqw; width: 52cqw; height: 52cqw; }
+.pst.gold .qrp { width: 38.6cqw; left: 6.7cqw; top: 6.7cqw; }
+.pst.gold .heart { position: absolute; inset: 0; border-radius: 50%; background: var(--green-900); }
+.pst.gold .low2 { position: absolute; left: 6cqw; right: 6cqw; top: 118.5cqw; height: 18.5cqw; display: flex; flex-direction: column; justify-content: center; }
+.pst.gold .ask { font-size: 4.2cqw; line-height: 1.3; }
+.pst.gold .fine { font-size: 2.8cqw; }
+
+/* Their own poster: any picture, our QR on top */
+.pst.own { aspect-ratio: var(--ratio, 210 / 297); background: var(--khadi-0); }
+.pst.own .pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.pst.own .qrp { position: absolute; }
+
+/* Printing: only the poster, edge to edge */
+.print-only { display: none; }
+@page { size: A4; margin: 0; } /* the maker overrides this for A3 or a landscape upload */
+@media print {
+  body > *:not(.print-only) { display: none !important; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: none !important; }
+  .print-only { display: grid; place-items: center; position: fixed; inset: 0; overflow: hidden; break-inside: avoid; }
+  .print-only .pst.own { width: min(100vw, 100vh * var(--ratio-n, .707)); }
+}

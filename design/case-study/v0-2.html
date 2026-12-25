@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Making a UPI payment feel like a wedding envelope: Shubh Lifafa case study</title>
+<!-- To place this in a portfolio: keep these two links and copy the <article>. Every style sits under .sl-case, so nothing else on the site changes.
+     Every claim here comes from the facts table in docs/06-case-study-facts.md. Rules: case-study-kit/1-case-study-writing/01-rules-on-one-page.md -->
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="v0-2.css">
+<style>body { margin: 0 }</style>
+</head>
+<body>
+<article class="sl-case" lang="en">
+
+  <header class="top">
+    <div class="wrap">
+      <p class="logo"><span lang="hi">शुभ लिफ़ाफ़ा</span><span>Shubh Lifafa</span></p>
+      <h1>Making a UPI payment feel like a wedding envelope</h1>
+      <p class="lead">Guests scan a poster at the venue, seal a gift of money with a blessing, and the couple keeps one list of who gave what.</p>
+      <p class="facts">Product and UX design, self-started. 11 days, December 2026.</p>
+      <p><a class="go" href="https://shubh-lifafa.vercel.app/guest">Try it as a guest</a></p>
+    </div>
+    <div class="lifafa">
+      <div class="phones">
+        <img src="img/couple-list.webp" width="640" height="1391" alt="The couple's list of gifts, with names, blessings and amounts">
+        <img src="img/guest-1-open.webp" width="640" height="1391" alt="The guest's first screen: a green and gold envelope with a wax seal, for Ananya and Rohan" fetchpriority="high">
+        <img src="img/guest-2-amount.webp" width="640" height="1391" alt="The amount screen: 100, 500 or 1,000 rupees, plus a one rupee coin">
+      </div>
+      <div class="edge"></div><div class="pocket"></div>
+    </div>
+  </header>
+
+  <section class="wrap words" data-section="Opening">
+    <h2>An envelope is easy to give, and easy to lose track of</h2>
+    <p>You’re at a wedding with ₹501 in an envelope. It joins a pile, and if your name isn’t on it, nobody knows it was you.</p>
+    <p>UPI would keep your name. But asking for it can feel like begging, a small amount can feel judged, and a payment can fail.</p>
+  </section>
+
+  <section class="paper" data-section="Context">
+    <div class="wrap words">
+      <h2>The phone became the envelope, with no app and no login</h2>
+      <p>Guests include grandparents, so I used steps they already knew: open, fill, seal.</p>
+      <p>The money goes straight to the couple’s UPI ID, so we never hold it. But that also means we can’t see whether a payment arrived.</p>
+    </div>
+    <ol class="flow" tabindex="0" aria-label="The guest's six screens">
+      <li><img src="img/guest-1-open.webp" width="640" height="1391" loading="lazy" alt="Sealed envelope with the couple's names and a Give shagun button"><b>Open</b></li>
+      <li><img src="img/guest-2-amount.webp" width="640" height="1391" loading="lazy" alt="Choosing 500 rupees and the one rupee coin"><b>Choose</b></li>
+      <li><img src="img/guest-3-name.webp" width="640" height="1391" loading="lazy" alt="Writing a name and picking a blessing"><b>Bless</b></li>
+      <li><img src="img/guest-4-pay.webp" width="640" height="1391" loading="lazy" alt="Paying with Google Pay, PhonePe, Paytm or BHIM"><b>Pay</b></li>
+      <li><img src="img/guest-5-paid.webp" width="640" height="1391" loading="lazy" alt="Paid? Seal my envelope"><b>Seal</b></li>
+      <li><img src="img/guest-6-sealed.webp" width="640" height="1391" loading="lazy" alt="Sealed with love, for Ananya and Rohan"><b>Thanked</b></li>
+    </ol>
+  </section>
+
+  <section class="wrap" data-section="Poster">
+    <div class="words">
+      <h2>I put the QR on a venue poster, so nobody is asked for money</h2>
+      <p>My first version was a link in the WhatsApp invite, which read as “pay us”. A poster asks nobody: guests who want to give, scan.</p>
+      <p>The cost: every gift now depends on that QR scanning, so I tested each design on 72 simulated photos.</p>
+    </div>
+    <div class="compare">
+      <figure style="--r:.46"><img src="img/old-link.webp" width="603" height="1311" loading="lazy" alt="Early guest page, opened from a WhatsApp link"><figcaption><b>Tried: a WhatsApp link</b> It landed with the invite, before anyone chose to give.</figcaption></figure>
+      <figure style="--r:.707"><img src="img/poster-pond-light.webp" width="640" height="905" loading="lazy" alt="Poster with a pale QR code directly on dark green"><figcaption><b>Tried: a pale QR on green</b> It blended in best, but scanned 0 times out of 72.</figcaption></figure>
+      <figure class="kept" style="--r:.707"><img src="img/poster-pond.webp" width="640" height="905" loading="lazy" alt="Poster with a dark QR code resting on a pale lotus leaf"><figcaption><b>Kept: a dark QR on a lotus leaf</b> It scanned 56 times. Plain black on white managed 57.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap" data-section="Amount">
+    <div class="words">
+      <h2>Guests can’t see each other’s amounts, and no button goes above ₹1,000</h2>
+      <p>An early version offered ₹2,100 and listed everyone who had blessed the couple. Even without amounts, that list invited comparison.</p>
+      <p>So I removed both, and picked no amount in advance. The ₹1 coin stayed, because shagun, a gift of money, traditionally ends in one.</p>
+    </div>
+    <div class="compare">
+      <figure style="--r:.46"><img src="img/old-amounts.webp" width="603" height="1311" loading="lazy" alt="Early amount screen going up to 2,100 rupees"><figcaption><b>Tried: buttons up to ₹2,100</b> The top one read as a hint to give more.</figcaption></figure>
+      <figure style="--r:.46"><img src="img/old-wall.webp" width="603" height="1311" loading="lazy" alt="Early screen listing everyone who has blessed the couple"><figcaption><b>Tried: a list of who gave</b> Names and wishes only, but still a comparison.</figcaption></figure>
+      <figure class="kept" style="--r:.46"><img src="img/guest-2-amount.webp" width="640" height="1391" loading="lazy" alt="Final amount screen with three amounts and a one rupee coin"><figcaption><b>Kept: three amounts and a coin</b> “Hidden from other guests” sits under the total.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap" data-section="Payment">
+    <div class="words">
+      <h2>My single pay button opened WhatsApp on an iPhone, so the app logos came back</h2>
+      <p>I had cut a list of UPI apps down to one button. Android asks which app to use, but the iPhone chose for you.</p>
+      <p>So iPhones got four logos, and a UPI ID to copy if none open. I haven’t confirmed this on a real iPhone yet.</p>
+    </div>
+    <div class="compare">
+      <figure style="--r:.46"><img src="img/old-apps.webp" width="603" height="1311" loading="lazy" alt="A long list of UPI apps with letter icons"><figcaption><b>Tried: a list of apps</b> Four rows to read before you could pay.</figcaption></figure>
+      <figure style="--r:.46"><img src="img/old-one-button.webp" width="603" height="1311" loading="lazy" alt="One Pay with UPI button"><figcaption><b>Tried: one button</b> Simple to look at, but it opened the wrong app.</figcaption></figure>
+      <figure class="kept" style="--r:.46"><img src="img/guest-4-pay.webp" width="640" height="1391" loading="lazy" alt="Four UPI logos and a UPI ID to copy"><figcaption><b>Kept: logos and an ID to copy</b> You look for your app’s logo instead of reading.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="green" data-section="List">
+    <div class="wrap">
+      <div class="words">
+        <h2>I put cash in the same list, so the couple gets one record</h2>
+        <p>I wasn’t sure a UPI product should accept cash. But a list with half the gifts is no use to a family, so someone they trust can add envelopes too.</p>
+        <p>UPI gifts say “to check” until the couple finds them in their bank.</p>
+      </div>
+      <picture>
+        <source media="(max-width: 699px)" srcset="img/couple-list.webp" width="640" height="1391">
+        <img class="full" src="img/couple-list-laptop.webp" width="2000" height="1250" loading="lazy" alt="The couple's list on a laptop: each gift is marked cash or UPI, with a form beside it to add a cash gift">
+      </picture>
+    </div>
+  </section>
+
+  <section class="wrap words" data-section="Reflection">
+    <h2>Fewer choices looked simpler, until I tried a real phone</h2>
+    <p>The app list I removed was doing a job, and only an iPhone showed me.</p>
+    <p>No wedding has used this yet, and gifts don’t reach the couple’s list. Next, I’d test payments on five phones, then run one wedding and measure how much shagun came by UPI.</p>
+  </section>
+
+  <footer class="end">
+    <div class="wrap">
+      <p><a class="go" href="https://shubh-lifafa.vercel.app">Open the test version</a></p>
+      <p class="small">Names and gifts shown are samples. The art is made from paintings in the Cleveland Museum of Art’s open collection (CC0).</p>
+    </div>
+  </footer>
+</article>
+</body>
+</html>

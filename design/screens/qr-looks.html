@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shagun: QR ideas for each look</title>
+<link rel="stylesheet" href="../system/components.css">
+<link rel="stylesheet" href="../system/poster.css">
+<style>
+  body { margin: 0; background: var(--khadi-100); color: var(--ink-900); font-family: var(--font-ui); }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 48px var(--s-6) 96px; }
+  h1, h2 { font-family: var(--font-display); font-weight: 400; color: var(--green-800); line-height: 1.15; margin: 0; }
+  h1 { font-size: var(--text-3xl); } h2 { font-size: var(--text-2xl); }
+  .lead { max-width: 68ch; line-height: 1.55; margin: var(--s-2) 0 0; color: var(--ink-600); }
+  .look { padding-top: 56px; }
+  .set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); margin-top: var(--s-5); }
+  figure { margin: 0; } .set .pst { box-shadow: 0 18px 40px rgba(18,48,31,.28); }
+  figcaption { margin-top: var(--s-3); line-height: 1.5; } figcaption b { display: block; font-size: var(--text-lg); } figcaption span { color: var(--ink-600); font-size: var(--text-xs); }
+  .none { border: 1.25px dashed var(--border-control); display: grid; place-items: center; aspect-ratio: 210 / 297; padding: var(--s-5); text-align: center; color: var(--ink-600); box-sizing: border-box; }
+  @media (max-width: 760px) { .set { grid-template-columns: minmax(0, 1fr); } .wrap { padding-left: var(--s-4); padding-right: var(--s-4); } }
+</style>
+</head>
+<body><div class="wrap">
+<h1>QR ideas for each look</h1>
+<p class="lead">No white box. In 1 and 2 the QR rests on something from its own painting: a lotus leaf, a garden window, an arch, the heart of the gold flower. In 3 it sits straight on the poster.</p>
+<main id="out"></main></div>
+<script src="../system/poster-art.js"></script>
+<script>
+  const P = window.ShagunPoster, KINDS = [["plain", "1. Resting in the art", "Safest to scan"], ["flower", "2. With a painted centre", "Most our own"], ["open", "3. Straight on the poster", "Blends most, but some phone scanners can't read light on dark"]];
+  document.getElementById("out").innerHTML = Object.entries(P.names).map(([k, n]) => `<section class="look" id="${k}"><h2>${n}</h2><div class="set">${KINDS.map(([m, t, w]) => `<figure>${k === "arches" && m === "open" ? `<div class="none">This look already has a pale ground, so 1 is the same thing.</div>` : `<div class="pst ${k}" data-kind="${k}-${m}">${P.draw(k, { ...P.sample, qrMode: m })}</div>`}<figcaption><b>${t}</b><span>${w}</span></figcaption></figure>`).join("")}</div></section>`).join("");
+</script>
+</body></html>

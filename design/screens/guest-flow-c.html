@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shagun: Option C, Gulabi</title>
+<link rel="stylesheet" href="../system/fonts-v2/fonts.css">
+<style>
+  :root {
+    --page: #EDF0E6; --ivory: #FBF6EE; --sage: #A8B49A; --sage-deep: #4E5D43; --blush: #EBB7B3; --blush-50: #F7E3E0;
+    --rose: #9E3B4E; --gold: #B8923F; --gold-ink: #7A5C1E; --ink: #2E2A22; --muted: #615A4C; --border: #7E8B6E;
+    --f-display: "Bodoni Moda", "Noto Serif Devanagari", serif;
+    --f-deva: "Noto Serif Devanagari", serif;
+    --f-ui: "Baloo 2", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #DCE2D2; color: var(--ink); font-family: var(--f-ui); }
+  .board-head { max-width: 1240px; margin: 0 auto; padding: 48px 32px 8px; }
+  .board-head h1 { font-family: var(--f-display); font-weight: 500; font-size: 42px; margin: 0 0 6px; line-height: 1.05; }
+  .board-head p { margin: 0; max-width: 66ch; color: var(--muted); line-height: 1.6; font-size: 17px; }
+  .board { display: flex; flex-wrap: wrap; gap: 56px 44px; justify-content: center; max-width: 1240px; margin: 0 auto; padding: 40px 32px 80px; }
+  figure { margin: 0; width: 380px; display: grid; justify-items: center; gap: 22px; }
+  figcaption { width: 340px; font-size: 16px; line-height: 1.55; color: var(--muted); }
+  figcaption b { display: block; color: var(--ink); font-family: var(--f-display); font-weight: 500; font-size: 22px; margin-bottom: 2px; }
+
+  .phone { position: relative; width: 360px; height: 760px; border-radius: 40px; overflow: hidden; flex: none; background: var(--page);
+    font-size: 17px; line-height: 1.45; display: flex; flex-direction: column;
+    box-shadow: 0 0 0 10px #2E3528, 0 30px 60px -24px rgba(46,53,40,.6); }
+  .status { height: 36px; flex: none; display: flex; justify-content: space-between; align-items: center; padding: 0 26px; font-size: 13px; font-weight: 600; position: relative; z-index: 2; }
+
+  /* the arches print from the inspo, used as a window strip */
+  .arches { flex: none; background: url(../assets/inspo-crops/arches.jpg) center top / cover, #F7F1E5; position: relative; }
+  .arches::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--gold); opacity: .8; }
+  .arches.top { margin-top: -36px; }
+
+  .btn { min-height: 56px; width: 100%; border-radius: 999px; border: 0; font: 600 19px var(--f-ui); display: flex; align-items: center; justify-content: center; }
+  .btn-sage { background: var(--sage-deep); color: var(--ivory); }
+  .btn-line { background: transparent; color: var(--ink); border: 1.5px solid var(--border); }
+  .link { background: none; border: 0; min-height: 44px; font: 600 16px var(--f-ui); color: var(--gold-ink); text-decoration: underline; text-underline-offset: 4px; }
+  button:focus-visible, input:focus-visible { outline: 2.5px solid var(--rose); outline-offset: 3px; }
+  .center { text-align: center; }
+
+  /* 1 */
+  .s1 .arches { height: 372px; }
+  .s1 .env { width: 304px; margin: -96px auto 0; display: block; position: relative; filter: drop-shadow(0 16px 20px rgba(46,53,40,.3)); }
+  .s1 .names { font-family: var(--f-display); font-weight: 500; font-size: 40px; line-height: 1.05; margin: 26px 0 0; }
+  .s1 .names span { font-style: italic; }
+  .s1 .when { color: var(--muted); margin: 8px 0 0; }
+  .s1 .bottom { margin-top: auto; padding: 0 24px 26px; }
+  .s1 .count { font-size: 15px; color: var(--muted); margin: 14px 0 0; line-height: 1.4; } .s1 .count b { color: var(--ink); font-weight: 600; }
+  .s1 .link { min-height: 36px; font-size: 15px; }
+
+  /* 2 */
+  .s2 .arches { height: 92px; background-position: center 0; }
+  .s2 .body { padding: 14px 22px 0; }
+  .s2 .shagun { font-family: var(--f-deva); font-weight: 700; font-size: 30px; line-height: 1.4; color: var(--rose); margin: 0; }
+  .s2 .for { font-family: var(--f-display); font-style: italic; font-size: 18px; color: var(--muted); margin: -2px 0 0; }
+  .s2 .ease { color: var(--gold-ink); font-size: 16px; margin: 0 0 12px; }
+  .private { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--blush-50); color: var(--rose); font-size: 15px; line-height: 1.4; }
+  .private svg { flex: none; margin-top: 1px; }
+  .check { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 15px; font-weight: 500; }
+  .field .check input { display: inline-block; width: 22px; height: 22px; min-height: 0; padding: 0; border-radius: 4px; accent-color: var(--sage-deep); margin: 0; flex: none; }
+  .arch-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .arch-tile { height: 92px; border-radius: 40px 40px 10px 10px; border: 1.5px solid var(--border); background: var(--ivory);
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 0 14px; gap: 6px; color: var(--ink); }
+  .arch-tile .amt { font: 600 19px var(--f-ui); letter-spacing: -.01em; }
+  .arch-tile .dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--border); }
+  .arch-tile[aria-pressed="true"] { background: var(--sage-deep); border-color: var(--sage-deep); color: var(--ivory); }
+  .arch-tile[aria-pressed="true"] .dot { background: var(--blush); border-color: var(--blush); }
+  .field { display: grid; gap: 4px; margin-top: 12px; }
+  .field label { font-size: 15px; font-weight: 600; }
+  .field label small { font-weight: 400; color: var(--muted); font-size: 15px; }
+  .field input { display: block; width: 100%; min-height: 50px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--ivory);
+    padding: 0 16px; font: 500 18px var(--f-ui); color: var(--ink); }
+  .picks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+  .pick { flex: none; min-height: 44px; border-radius: 22px; border: 1.5px solid var(--border); background: transparent; padding: 0 11px; font: 500 15px var(--f-ui); color: var(--ink); }
+  .pick.deva { font-family: var(--f-deva); font-size: 15px; }
+  .pick[aria-pressed="true"] { background: var(--blush); border-color: var(--rose); }
+  .s2 .btn { margin-top: 12px; }
+  .note { font-size: 14px; color: var(--muted); text-align: center; margin: 8px 0 0; }
+
+  /* 3 */
+  .s3 .arches { height: 210px; }
+  .s3 .card { margin: -60px 18px 0; position: relative; background: var(--ivory); border-radius: 160px 160px 18px 18px / 90px 90px 18px 18px;
+    border: 1.5px solid var(--gold); padding: 56px 22px 18px; box-shadow: 0 14px 30px -18px rgba(46,53,40,.5); }
+  .s3 .amt { font: 600 44px/1 var(--f-ui); margin: 0; letter-spacing: -.01em; }
+  .s3 .to { color: var(--muted); margin: 4px 0 14px; }
+  .s3 h2 { font-family: var(--f-display); font-weight: 500; font-style: italic; font-size: 30px; margin: 0 0 6px; color: var(--rose); line-height: 1.15; }
+  .s3 .why { color: var(--muted); margin: 0 0 18px; }
+  .s3 .btn + .btn { margin-top: 10px; }
+
+  /* 4/5 */
+  .stage { flex: 1; display: grid; place-items: center; align-content: center; gap: 22px; padding: 0 24px 34px; text-align: center; }
+  .s4 .line { font-family: var(--f-display); font-style: italic; font-size: 24px; color: var(--rose); margin: 0; }
+  .s5 .stage { gap: 16px; align-content: start; padding-top: 24px; }
+  .s5 h2 { text-wrap: balance; font-family: var(--f-display); font-weight: 500; font-size: 32px; line-height: 1.1; margin: 0; }
+  .wall-arch { width: 230px; margin: 0 auto; background: var(--ivory); border: 1.5px solid var(--gold); border-radius: 115px 115px 14px 14px;
+    padding: 64px 18px 18px; position: relative; box-shadow: 0 14px 30px -18px rgba(46,53,40,.5); }
+  .wall-arch::before { content: ""; position: absolute; inset: 7px; border: 1px dashed rgba(184,146,63,.7); border-radius: 108px 108px 9px 9px; }
+  .wall-arch .who { font-weight: 600; font-size: 17px; }
+  .wall-arch .bl { font-family: var(--f-deva); font-size: 19px; line-height: 1.6; margin: 4px 0 8px; }
+  .wall-arch .priv { font-size: 14px; color: var(--muted); line-height: 1.35; }
+  .wall-arch .flower { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); }
+  .thanks { font-family: var(--f-display); font-style: italic; font-size: 19px; line-height: 1.45; margin: 0; }
+  .thanks span { display: block; font: 400 15px var(--f-ui); color: var(--muted); font-style: normal; margin-top: 2px; }
+  .wall-head { padding: 8px 22px 12px; }
+  .wall-head h2 { font-family: var(--f-display); font-weight: 500; font-size: 26px; line-height: 1.15; margin: 0; text-wrap: balance; }
+  .wall-head p { margin: 6px 0 0; color: var(--muted); font-size: 15px; line-height: 1.4; }
+  .arch-wall { list-style: none; margin: 0; padding: 4px 16px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex: 1; overflow: hidden; align-content: start; }
+  .arch-wall li { background: var(--ivory); border: 1.5px solid #D9C49A; border-radius: 70px 70px 12px 12px / 46px 46px 12px 12px; padding: 30px 12px 12px; text-align: center; min-height: 140px; }
+  .arch-wall .nm { font-weight: 600; font-size: 16px; line-height: 1.25; }
+  .arch-wall .rel { font-size: 13px; color: var(--muted); }
+  .arch-wall .bl { font-family: var(--f-display); font-style: italic; font-size: 15px; line-height: 1.35; margin-top: 6px; color: var(--ink); }
+  .arch-wall .bl[lang="hi"] { font-family: var(--f-deva); font-style: normal; font-size: 15px; line-height: 1.6; }
+  .arch-wall .bl.none { font-family: var(--f-ui); font-style: normal; color: var(--muted); font-size: 14px; }
+  .wall-cta { padding: 12px 22px 24px; background: linear-gradient(rgba(237,240,230,0), var(--page) 35%); margin-top: -40px; position: relative; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="env" viewBox="0 0 300 150">
+      <rect width="300" height="150" rx="4" fill="#A8B49A"/>
+      <rect x="7" y="7" width="286" height="136" rx="2" fill="none" stroke="#B8923F" stroke-width=".9" opacity=".6"/>
+      <path d="M0 0H300V42C266 52 232 60 198 70C176 78 160 92 150 114C140 92 124 78 102 70C68 60 34 52 0 42Z" fill="#EBB7B3"/>
+      <path d="M0 42C34 52 68 60 102 70C124 78 140 92 150 114C160 92 176 78 198 70C232 60 266 52 300 42" fill="none" stroke="#B8923F" stroke-width="2"/>
+    </symbol>
+    <symbol id="seal" viewBox="0 0 60 60">
+      <path d="M30 2C38 1 45 6 50 9C57 15 59 22 58 30C60 38 55 45 50 51C44 57 37 59 30 58C22 60 15 55 10 50C3 44 1 37 2 30C0 22 5 15 10 9C16 3 23 3 30 2Z" fill="#C46B74"/>
+      <circle cx="30" cy="30" r="20" fill="#B65E67"/><circle cx="30" cy="30" r="17" fill="none" stroke="#F7E3E0" stroke-width=".8" opacity=".7"/>
+    </symbol>
+    <symbol id="blossom" viewBox="0 0 24 24">
+      <g fill="none" stroke="#FBF6EE" stroke-width="1.3" opacity=".9">
+        <path d="M12 12C9 9 9 4 12 2C15 4 15 9 12 12Z"/><path d="M12 12C15 9 20 9 22 12C20 15 15 15 12 12Z"/>
+        <path d="M12 12C15 15 15 20 12 22C9 20 9 15 12 12Z"/><path d="M12 12C9 15 4 15 2 12C4 9 9 9 12 12Z"/>
+      </g><circle cx="12" cy="12" r="1.8" fill="#FBF6EE"/>
+    </symbol>
+    <symbol id="flower" viewBox="0 0 40 52">
+      <g fill="#C9617A"><circle cx="20" cy="12" r="7"/><circle cx="12" cy="18" r="6"/><circle cx="28" cy="18" r="6"/></g>
+      <circle cx="20" cy="16" r="4" fill="#E9A8B4"/>
+      <path d="M20 22V52M20 36C14 32 10 33 8 36C12 39 16 38 20 36M20 42C26 38 30 39 32 42C28 45 24 44 20 42" stroke="#5E7A44" stroke-width="2" fill="#7E9A5E"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="board-head">
+  <h1>Option C: Gulabi, v0.2</h1>
+  <p>The sage-and-rose lifafa from your inspo, with the Mughal arches print as a window at the top. Light and soft, closer to a garden mehendi than a night baraat. Amounts sit inside arches, and quick blessing picks spare elders from typing. The arches print is a placeholder crop from the inspo.</p>
+</header>
+
+<main class="board">
+
+  <figure>
+    <div class="phone s1">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="arches top"></div>
+      <svg class="env" viewBox="0 0 300 150" aria-hidden="true"><use href="#env"/><use href="#seal" x="126" y="88" width="48" height="48"/><use href="#blossom" x="138" y="100" width="24" height="24"/></svg>
+      <div class="center" style="padding:0 20px">
+        <h2 class="names">Ananya <span>&amp;</span> Rohan</h2>
+        <p class="when">14 February 2027, Jaipur</p>
+      </div>
+      <div class="bottom center">
+        <button class="btn btn-sage">Open the envelope</button>
+        <p class="count">Blessed by <b>Dadi &amp; Dadu</b>, <b>the Sharma family</b>, <b>Priya &amp; Karan</b> and 125 others</p>
+        <button class="link">See all blessings</button>
+      </div>
+    </div>
+    <figcaption><b>1. Arrive</b>The arches print is a doorway into the wedding, and the envelope rests in front of it. Calm and bright: it reads well outdoors on a cheap phone in sunlight.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="phone wall">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="wall-head center">
+        <h2>Blessings for Ananya &amp; Rohan</h2>
+        <p>128 so far. Names and wishes only; amounts stay with the couple.</p>
+      </div>
+      <ul class="arch-wall">
+          <li><div class="nm">Dadi &amp; Dadu</div><div class="rel">Jaipur</div><div class="bl" lang="hi">सदा सुहागन रहो</div></li>
+          <li><div class="nm">The Sharma family</div><div class="rel">Delhi</div><div class="bl">Wishing you a lifetime of laughter.</div></li>
+          <li><div class="nm">Priya &amp; Karan</div><div class="rel">College friends</div><div class="bl">Kyoto better have good ramen!</div></li>
+          <li><div class="nm">Nanaji</div><div class="rel">Udaipur</div><div class="bl" lang="hi">ढेर सारा आशीर्वाद</div></li>
+          <li><div class="nm">The Kapoor parivaar</div><div class="rel">Neighbours</div><div class="bl none">Sent shagun</div></li>
+          <li><div class="nm">A guest</div><div class="rel">Stayed private</div><div class="bl">Many happy years together.</div></li>
+      </ul>
+      <div class="wall-cta"><button class="btn btn-sage">Give your shagun</button></div>
+    </div>
+    <figcaption><b>1b. Who has blessed</b>The couple's wall as a row of arches, one per blessing. No amounts and no ranking, so no one feels judged. A guest who chose privacy shows as "A guest".</figcaption>
+  </figure>
+
+  <figure>
+    <div class="phone s2">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="arches top" style="height:96px"></div>
+      <div class="body">
+        <div class="center">
+          <p class="shagun" lang="hi">शगुन</p>
+          <p class="for">for Ananya &amp; Rohan</p>
+          <p class="ease">Whatever you give is a blessing.</p>
+        </div>
+        <div class="arch-tiles" role="group" aria-label="Choose an amount">
+          <button class="arch-tile" aria-pressed="true"><i class="dot"></i><span class="amt">₹101</span></button>
+          <button class="arch-tile" aria-pressed="false"><i class="dot"></i><span class="amt">₹501</span></button>
+          <button class="arch-tile" aria-pressed="false"><i class="dot"></i><span class="amt">₹1,100</span></button>
+          <button class="arch-tile" aria-pressed="false"><i class="dot"></i><span class="amt">₹2,100</span></button>
+        </div>
+        <div class="center"><button class="link">Type another amount</button></div>
+        <p class="private"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Only Ananya &amp; Rohan see the amount. Other guests see your name and blessing.</span></p>
+        <div class="field" style="margin-top:2px">
+          <label for="c-nm">Your name</label>
+          <input id="c-nm" value="Meera Joshi">
+          <label class="check"><input type="checkbox" checked> Show my name to other guests</label>
+        </div>
+        <div class="field">
+          <label id="c-bl">Add a blessing <small>(optional)</small></label>
+          <div class="picks" role="group" aria-labelledby="c-bl">
+            <button class="pick deva" aria-pressed="true" lang="hi">सदा सुखी रहो</button>
+            <button class="pick" aria-pressed="false">Happy married life</button>
+            <button class="pick" aria-pressed="false">My own words</button>
+          </div>
+        </div>
+        <button class="btn btn-sage">Send ₹101 shagun</button>
+      </div>
+    </div>
+    <figcaption><b>2. Choose</b>Each amount sits in its own arch, a nod to the print above. Blessings can be one tap: common wishes in Hindi and English, or "Write my own". Fonts: Bodoni Moda for names, Noto Serif Devanagari for Hindi, Baloo 2 for everything you tap.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="phone s3">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="arches top" style="height:246px"></div>
+      <div class="card center">
+        <p class="amt">₹101</p>
+        <p class="to">for Ananya &amp; Rohan</p>
+        <h2>Did it go through?</h2>
+        <p class="why">Check your UPI app. We never see your bank, so we take your word for it.</p>
+        <button class="btn btn-sage">Yes, it went through</button>
+        <button class="btn btn-line">No, try again</button>
+        <button class="link" style="width:100%">Scan a QR code instead</button>
+      </div>
+    </div>
+    <figcaption><b>3. Back from UPI</b>The question sits inside an arch-topped card. Same honest step as A and B, in a softer voice.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="phone s4">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="stage">
+        <svg viewBox="0 -60 300 210" width="290" aria-hidden="true" style="filter:drop-shadow(0 16px 20px rgba(46,53,40,.3));overflow:visible">
+          <g transform="scale(1,-.5)">
+            <path d="M0 0H300V42C266 52 232 60 198 70C176 78 160 92 150 114C140 92 124 78 102 70C68 60 34 52 0 42Z" fill="#F7E3E0"/>
+            <path d="M0 42C34 52 68 60 102 70C124 78 140 92 150 114C160 92 176 78 198 70C232 60 266 52 300 42" fill="none" stroke="#B8923F" stroke-width="2"/>
+          </g>
+          <rect x="26" y="-22" width="248" height="36" rx="2" fill="#FBF6EE"/>
+          <rect width="300" height="150" rx="4" fill="#A8B49A"/>
+          <rect x="7" y="7" width="286" height="136" rx="2" fill="none" stroke="#B8923F" stroke-width=".9" opacity=".6"/>
+        </svg>
+        <svg width="74" height="74" viewBox="0 0 60 60" aria-hidden="true" style="margin-top:-150px;transform:rotate(-12deg) scale(1.1)"><use href="#seal"/><use href="#blossom" x="17" y="17" width="26" height="26"/></svg>
+        <p class="line" style="margin-top:60px">Sealing with your initials</p>
+      </div>
+    </div>
+    <figcaption><b>4. Seal</b>The rose flap folds down and a rose wax seal with the guest's initials presses on. The same beat as A and B, in pastel.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="phone s5">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="stage">
+        <svg viewBox="0 0 300 150" width="170" aria-hidden="true" style="transform:rotate(-6deg);filter:drop-shadow(0 12px 14px rgba(46,53,40,.3))"><use href="#env"/><use href="#seal" x="130" y="92" width="40" height="40"/><use href="#blossom" x="140" y="102" width="20" height="20"/></svg>
+        <h2>Your shagun is on its way</h2>
+        <div class="wall-arch center">
+          <svg class="flower" width="30" height="40" viewBox="0 0 40 52" aria-hidden="true"><use href="#flower"/></svg>
+          <div class="who">Meera Joshi</div>
+          <div class="bl" lang="hi">सदा सुखी रहो</div>
+          <div class="priv">Your arch on their blessings wall. No amount shown.</div>
+        </div>
+        <p class="thanks">“Thank you for blessing us. It goes toward our first home.”<span>Ananya &amp; Rohan</span></p>
+        <button class="btn btn-line">See all 129 blessings</button>
+      </div>
+    </div>
+    <figcaption><b>5. Sent</b>Every blessing gets its own arch, so the couple's wall becomes a row of arches like the print. The guest sees theirs first.</figcaption>
+  </figure>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "enabledPlugins": {
+    "impeccable@impeccable": true,
+    "emil@emilkowalski": true,
+    "genjutsu@genjutsu": true,
+    "hallmark@hallmark": true,
+    "unslop-anything@unslop-anything": true,
+    "pstack@cursor-plugins": true,
+    "mattpocock-skills@claude-plugins-official": true
+  }
+}

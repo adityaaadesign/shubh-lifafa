@@ -1,0 +1,77 @@
+/* Four hero ideas for the landing page, to choose from. Colours are held to green, pink lotus, gold and cream. */
+html, body { margin: 0; overflow-x: clip; }
+[hidden] { display: none !important; }
+
+/* ── The chooser ── */
+.chooser, .chooser body { height: 100%; }
+.choose { height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--khadi-300); }
+#view { border: 0; width: 100%; height: 100%; background: var(--green-800); }
+#view.narrow { width: 390px; max-width: 100%; justify-self: center; box-shadow: var(--shadow-envelope); }
+.tray { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); padding: var(--s-2) var(--s-4); background: var(--khadi-0); border-top: 1px solid var(--rule); }
+.tray fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1); border: 0; margin: 0; padding: 0; min-width: 0; } .tray fieldset:disabled { opacity: .45; }
+.tray legend { float: left; padding: 0 var(--s-2) 0 0; font: 600 var(--text-xs)/1.6 var(--font-ui); color: var(--text-muted); }
+.tray label { position: relative; } .tray input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.tray span { display: block; padding: 7px 12px; border-radius: var(--radius-inner); font: 600 var(--text-xs)/1.6 var(--font-ui); color: var(--text); }
+.tray :checked + span { background: var(--green-800); color: var(--khadi-50); } .tray :focus-visible + span { outline: var(--focus-width) solid var(--focus); outline-offset: 2px; }
+
+/* ── Shared by all four ── */
+.h { position: relative; min-height: clamp(600px, 100svh, 1000px); display: grid; grid-template-rows: auto 1fr; overflow: clip; background: var(--green-800); color: var(--khadi-50); font-family: var(--font-ui); }
+.nav, .h main { width: min(1240px, 100% - 2 * var(--space-screen)); margin-inline: auto; position: relative; }
+.nav { z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 88px; }
+.enter { display: grid; place-items: center; min-height: var(--tap-min); padding: 0 var(--s-5); border: var(--hairline) solid var(--gold-400); border-radius: var(--radius-control); color: inherit; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.h h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.125rem, 1.2rem + 4vw, 4.5rem); line-height: 1.08; text-wrap: balance; }
+.text { position: relative; z-index: 2; } .text p { margin: var(--s-5) 0 0; max-width: 44ch; font-size: var(--text-lg); line-height: 1.5; color: var(--khadi-100); text-wrap: pretty; }
+.text .btn { margin-top: var(--s-6); max-width: 320px; text-decoration: none; }
+.h:not(.h2) .btn { background: var(--khadi-50); color: var(--green-800); box-shadow: inset 0 0 0 4px var(--khadi-50), inset 0 0 0 5px var(--gold-600); }
+.h:not(.h2) :focus-visible { outline: var(--focus-width) solid var(--focus-on-dark); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .h:not(.h2) .btn:hover { background: var(--khadi-0); } .enter:hover { background: rgba(209,170,85,.14); } }
+.env, .phone, .giant, .grove { display: none; }
+.grove { position: absolute; inset: auto 0 0; background: bottom center / 100% auto no-repeat; pointer-events: none; }
+
+/* ── Logos ── */
+.logo { display: flex; align-items: center; color: var(--gold-300); font-family: var(--font-display); text-decoration: none; white-space: nowrap; line-height: 1.5; }
+.logo > * { display: none; }
+.logo b, .logo span { font-weight: 400; font-size: 1.875rem; }
+.la b, .lb .logo span, .lc .logo b, .lc .logo span, .ld .logo span, .la .logo b { display: block; }
+.lc .logo b, .lc .logo span { font-size: clamp(1.1875rem, .95rem + 1vw, 1.625rem); } .lc .logo span { margin-left: var(--s-4); padding-left: var(--s-4); border-left: var(--hairline) solid var(--gold-400); line-height: 1.2; }
+@media (max-width: 400px) { .lc .logo span { margin-left: var(--s-2); padding-left: var(--s-2); } .h .enter { padding-inline: var(--s-4); } }
+.ld .flower { display: block; width: 40px; height: 40px; margin-right: var(--s-2); } .ld .logo span { font-size: 1.625rem; color: var(--khadi-50); }
+.h2 .logo, .h2.ld .logo span { color: var(--green-800); }
+
+/* 1. Lotus pond: no card at all. The painting is the first screen, the words sit in its open middle. */
+.h1 .text { display: grid; justify-items: center; text-align: center; padding-top: clamp(20px, 5.5svh, 72px); } .h1 h1 { max-width: 12em; }
+.h1 .grove { display: block; left: 50%; right: auto; width: max(100%, 1240px); aspect-ratio: 2800 / 1240; transform: translateX(-50%); background-image: url("../art/looks/h-pond.webp"); }
+
+/* 2. Big envelope: cream paper, and one closed lifafa you want to open. */
+.h2 { background: var(--khadi-100); color: var(--text); } .h2 .text p { color: var(--text-muted); }
+.h2 main { display: grid; align-items: center; align-content: center; gap: var(--s-6); padding-bottom: var(--s-7); }
+.h2 .env { display: block; width: 100%; height: auto; border-radius: var(--radius-paper); box-shadow: 0 34px 60px -22px rgba(8,23,15,.55), 0 4px 10px rgba(8,23,15,.18); }
+
+/* 3. Phone in the pond: what a guest really sees, standing among the lotuses. */
+.h3 main { display: grid; }
+.h3 .phone { display: block; position: relative; z-index: 2; justify-self: center; width: min(250px, 64vw); margin-bottom: 44px; height: auto; border-radius: 13.6% / 6.3%; box-shadow: 0 0 0 6px var(--green-950), 0 0 0 7px var(--gold-600), 0 30px 50px -10px rgba(4,14,9,.7); }
+.h3 .grove { display: block; z-index: 0; left: 50%; right: auto; width: max(100%, 1100px); aspect-ratio: 2800 / 560; transform: translateX(-50%); background-image: url("../art/looks/h-pond-low.webp"); }
+
+/* 4. Big Hindi name: the name is the picture, and the pond grows up in front of it. */
+.h4 .logo { visibility: hidden; }
+.h4 main { width: 100%; display: grid; align-content: start; justify-items: center; }
+.h4 .text { display: grid; justify-items: center; text-align: center; padding-inline: var(--space-screen); }
+.h4 h1 { font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3.25rem); } .h4 .text p { margin-top: var(--s-4); max-width: 52ch; } .h4 .text .btn { margin-top: var(--s-5); }
+.h4 .giant { --pond: max(20vw, 220px); display: block; position: absolute; left: 50%; bottom: calc(var(--pond) - .56em); transform: translateX(-50%); margin: 0; font-family: var(--font-display); font-size: min(18vw, 19.5rem, 27svh); line-height: 1.3; white-space: nowrap; color: var(--gold-300); }
+.h4 .grove { display: block; left: 50%; right: auto; width: max(100%, 1100px); aspect-ratio: 2800 / 560; transform: translateX(-50%); background-image: url("../art/looks/h-pond-low.webp"); }
+
+@media (min-width: 900px) {
+  .h2 main { grid-template-columns: minmax(0, .78fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); } .h2 h1 { font-size: clamp(2.125rem, 4.1vw, 3.75rem); }
+  .h3 main { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: var(--s-7); align-items: start; }
+  .h3 .text { padding-top: clamp(16px, 7svh, 90px); } .h3 .phone { width: clamp(230px, (100svh - 150px) / 2.174, 350px); margin-top: var(--s-2); } /* the whole phone fits the screen */
+}
+@media (max-width: 899px) {
+  .h:is(.h2, .h3) .text { display: grid; justify-items: center; text-align: center; padding-top: var(--s-4); }
+  .h3 main { align-content: start; gap: var(--s-6); } 
+}
+@media (max-width: 700px) {
+  .text p { margin-top: var(--s-4); } .text .btn { margin-top: var(--s-5); }
+  .h1 .grove { width: 100%; min-width: 390px; aspect-ratio: 1000 / 760; background-image: url("../art/looks/h-pond-phone.webp"); }
+  .h3 .grove, .h4 .grove { width: 900px; }
+  .h4 .giant { --pond: 180px; }
+}

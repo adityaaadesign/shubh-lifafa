@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shagun: amount picker options (Gulabi)</title>
+<link rel="stylesheet" href="../system/fonts-v2/fonts.css">
+<style>
+  :root {
+    --page: #EDF0E6; --ivory: #FBF6EE; --sage: #A8B49A; --sage-deep: #4E5D43; --blush: #EBB7B3; --blush-50: #F7E3E0;
+    --rose: #9E3B4E; --gold: #B8923F; --gold-ink: #7A5C1E; --ink: #2E2A22; --muted: #615A4C; --border: #7E8B6E;
+    --f-display: "Bodoni Moda", "Noto Serif Devanagari", serif;
+    --f-deva: "Noto Serif Devanagari", serif;
+    --f-ui: "Baloo 2", system-ui, sans-serif;
+    --ease: cubic-bezier(.22,.8,.24,1); --press: cubic-bezier(.34,1.4,.5,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #DCE2D2; color: var(--ink); font-family: var(--f-ui); }
+  .board-head { max-width: 1240px; margin: 0 auto; padding: 48px 32px 8px; }
+  .board-head h1 { font-family: var(--f-display); font-weight: 500; font-size: 42px; margin: 0 0 6px; line-height: 1.05; }
+  .board-head p { margin: 0; max-width: 70ch; color: var(--muted); line-height: 1.6; font-size: 17px; }
+  .board { display: flex; flex-wrap: wrap; gap: 56px 44px; justify-content: center; max-width: 1240px; margin: 0 auto; padding: 40px 32px 80px; }
+  figure { margin: 0; width: 380px; display: grid; justify-items: center; gap: 22px; }
+  figcaption { width: 340px; font-size: 16px; line-height: 1.55; color: var(--muted); }
+  figcaption b { display: block; color: var(--ink); font-family: var(--f-display); font-weight: 500; font-size: 22px; margin-bottom: 2px; }
+
+  .phone { position: relative; width: 360px; height: 760px; border-radius: 40px; overflow: hidden; flex: none; background: var(--page);
+    font-size: 17px; line-height: 1.45; display: flex; flex-direction: column;
+    box-shadow: 0 0 0 10px #2E3528, 0 30px 60px -24px rgba(46,53,40,.6); }
+  .status { height: 36px; flex: none; display: flex; justify-content: space-between; align-items: center; padding: 0 26px; font-size: 13px; font-weight: 600; position: relative; z-index: 2; }
+  .arches { flex: none; height: 84px; margin-top: -36px; background: url(../assets/inspo-crops/arches.jpg) center 0 / cover, #F7F1E5; position: relative; }
+  .arches::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--gold); opacity: .8; }
+  .arches.thin { height: 56px; }
+  .body { padding: 14px 22px 0; display: flex; flex-direction: column; flex: 1; }
+  .shagun { font-family: var(--f-deva); font-weight: 700; font-size: 28px; line-height: 1.4; color: var(--rose); margin: 0; }
+  .for { font-family: var(--f-display); font-style: italic; font-size: 18px; color: var(--muted); margin: -4px 0 14px; }
+  .foot { margin-top: auto; padding: 12px 0 24px; display: grid; gap: 10px; }
+  .private { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 9px 12px; border-radius: 12px; background: var(--blush-50); color: var(--rose); font-size: 14.5px; line-height: 1.4; }
+  .private svg { flex: none; margin-top: 2px; }
+  .btn { min-height: 56px; width: 100%; border-radius: 999px; border: 0; font: 600 19px var(--f-ui); display: flex; align-items: center; justify-content: center; background: var(--sage-deep); color: var(--ivory); cursor: pointer; }
+  .btn:disabled { background: #B9C1AE; color: #F3F1EA; cursor: default; }
+  .link { background: none; border: 0; min-height: 44px; font: 600 16px var(--f-ui); color: var(--gold-ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 0; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 2.5px solid var(--rose); outline-offset: 3px; }
+  .other-input { display: none; width: 100%; min-height: 52px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--ivory); padding: 0 16px; font: 600 20px var(--f-ui); color: var(--ink); margin-top: 8px; }
+  .other-input.show { display: block; }
+
+  /* ---------- 1. Pick a lifafa ---------- */
+  .lifafas { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 14px; margin-top: 4px; }
+  .lf { position: relative; border: 0; background: none; padding: 0; height: 124px; display: block; transition: transform .32s var(--press); }
+  .lf svg.e { width: 100%; height: 100px; display: block; position: absolute; left: 0; bottom: 0; filter: drop-shadow(0 8px 10px rgba(46,53,40,.22)); transition: filter .3s var(--ease); }
+  .lf .v { position: absolute; left: 0; right: 0; top: 36px; font: 700 22px/1 var(--f-ui); color: var(--ink); text-align: center; letter-spacing: -.01em; }
+  .lf .seal { position: absolute; left: 50%; top: 82px; width: 34px; height: 34px; margin-left: -17px; transform: scale(0); transition: transform .3s var(--press); }
+  .lf[aria-pressed="true"] { transform: translateY(-12px); }
+  .lf[aria-pressed="true"] svg.e { filter: drop-shadow(0 18px 14px rgba(46,53,40,.32)); }
+  .lf[aria-pressed="true"] .seal { transform: scale(1); }
+  .lf.own svg.e { filter: none; }
+  .lf.own .v { color: var(--sage-deep); font-size: 17px; font-weight: 600; top: auto; bottom: 26px; }
+  .lf-note { color: var(--gold-ink); font-size: 15px; margin: 18px 0 0; text-align: center; }
+
+  /* ---------- 2. Write on the envelope ---------- */
+  .big-env { position: relative; height: 150px; margin: 0 -4px; }
+  .big-env svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 12px 14px rgba(46,53,40,.25)); }
+  .big-env .written { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 700 40px/1 var(--f-ui); color: var(--ink); letter-spacing: -.01em; }
+  .big-env .written .caret { display: inline-block; width: 2px; height: 32px; background: var(--ink); margin-left: 3px; vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+  .big-env .written.empty { color: #3F4A37; font-size: 22px; font-weight: 500; bottom: 22px; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hints { display: flex; gap: 8px; justify-content: center; margin: 14px 0 10px; }
+  .hint { min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1.5px solid var(--border); background: transparent; font: 600 16px var(--f-ui); color: var(--ink); }
+  .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .key { height: 50px; border: 0; border-radius: 14px; background: var(--ivory); font: 600 24px var(--f-ui); color: var(--ink); box-shadow: inset 0 0 0 1px #D8D2C0; transition: transform .12s var(--ease), background .12s; }
+  .key:active { transform: scale(.95); background: var(--blush-50); }
+  .key.fn { background: transparent; box-shadow: none; font-size: 18px; color: var(--muted); }
+  .o2 .foot { padding-top: 10px; }
+
+  /* ---------- 3. Round amount + the ₹1 coin ---------- */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tile { height: 104px; border-radius: 52px 52px 12px 12px; border: 1.5px solid var(--border); background: var(--ivory);
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 0 16px; gap: 6px; font: 600 22px var(--f-ui); color: var(--ink); transition: background .2s, color .2s; }
+  .tile .dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--border); }
+  .tile[aria-pressed="true"] { background: var(--sage-deep); border-color: var(--sage-deep); color: var(--ivory); }
+  .tile[aria-pressed="true"] .dot { background: var(--blush); border-color: var(--blush); }
+  .coin-row { display: flex; gap: 14px; align-items: center; margin-top: 18px; padding: 14px; border-radius: 16px; border: 1.5px dashed var(--gold); background: rgba(251,246,238,.6); text-align: left; width: 100%; color: var(--ink); font: inherit; }
+  .coin { width: 56px; height: 56px; flex: none; transition: transform .45s var(--press), opacity .3s; }
+  .coin-row[aria-pressed="false"] .coin { transform: translateY(6px) rotate(-30deg) scale(.8); opacity: .45; }
+  .coin-row .t { font-weight: 600; font-size: 17px; line-height: 1.25; }
+  .coin-row .s { display: block; font-weight: 400; font-size: 14.5px; color: var(--muted); margin-top: 2px; }
+  .coin-row .sw { margin-left: auto; width: 26px; height: 26px; border-radius: 7px; border: 1.5px solid var(--border); flex: none; display: grid; place-items: center; background: var(--ivory); }
+  .coin-row[aria-pressed="true"] .sw { background: var(--sage-deep); border-color: var(--sage-deep); }
+  .coin-row[aria-pressed="false"] .sw svg { display: none; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; padding-top: 12px; border-top: 1px solid #CFC7B1; }
+  .total span { color: var(--muted); font-size: 16px; }
+  .total b { font: 700 30px/1 var(--f-ui); }
+
+  /* ---------- 4. Toward their dream ---------- */
+  .dream { display: flex; gap: 14px; align-items: flex-end; background: var(--ivory); border: 1.5px solid #D9C49A; border-radius: 18px; padding: 14px; }
+  .window { width: 92px; height: 120px; flex: none; position: relative; border-radius: 46px 46px 8px 8px; overflow: hidden; background: #E4E7DB; border: 1.5px solid var(--gold); }
+  .window .fill { position: absolute; left: 0; right: 0; bottom: 0; background: var(--sage); transition: height .6s var(--ease); }
+  .window .mine { position: absolute; left: 0; right: 0; background: var(--rose); transition: height .5s var(--press), bottom .6s var(--ease); }
+  .window svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .dream .d-t { font-family: var(--f-display); font-weight: 500; font-size: 21px; line-height: 1.15; margin: 0; }
+  .dream .d-s { font-size: 14.5px; color: var(--muted); margin: 4px 0 0; line-height: 1.4; }
+  .dream .pct { font: 700 26px/1 var(--f-ui); color: var(--sage-deep); margin: 10px 0 0; }
+  .dream .pct small { font: 500 14px var(--f-ui); color: var(--muted); }
+  .pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+  .pill { min-height: 54px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--ivory); font: 600 20px var(--f-ui); color: var(--ink); }
+  .pill[aria-pressed="true"] { background: var(--sage-deep); border-color: var(--sage-deep); color: var(--ivory); }
+  .yours { display: flex; align-items: center; gap: 8px; font-size: 14.5px; color: var(--muted); margin: 12px 0 0; }
+  .yours i { width: 12px; height: 12px; border-radius: 3px; background: var(--rose); flex: none; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="env" viewBox="0 0 300 150">
+      <rect width="300" height="150" rx="5" fill="#A8B49A"/>
+      <rect x="7" y="7" width="286" height="136" rx="3" fill="none" stroke="#B8923F" stroke-width="1" opacity=".6"/>
+      <path d="M0 0H300V42C266 52 232 60 198 70C176 78 160 92 150 114C140 92 124 78 102 70C68 60 34 52 0 42Z" fill="#EBB7B3"/>
+      <path d="M0 42C34 52 68 60 102 70C124 78 140 92 150 114C160 92 176 78 198 70C232 60 266 52 300 42" fill="none" stroke="#B8923F" stroke-width="2.4"/>
+    </symbol>
+    <symbol id="env-blank" viewBox="0 0 300 150">
+      <rect x="1.5" y="1.5" width="297" height="147" rx="5" fill="#FBF6EE" stroke="#7E8B6E" stroke-width="2.5" stroke-dasharray="9 7"/>
+      <path d="M2 42C34 52 68 60 102 70C124 78 140 92 150 114C160 92 176 78 198 70C232 60 266 52 298 42" fill="none" stroke="#7E8B6E" stroke-width="2" stroke-dasharray="9 7"/>
+    </symbol>
+    <symbol id="seal" viewBox="0 0 60 60">
+      <path d="M30 2C38 1 45 6 50 9C57 15 59 22 58 30C60 38 55 45 50 51C44 57 37 59 30 58C22 60 15 55 10 50C3 44 1 37 2 30C0 22 5 15 10 9C16 3 23 3 30 2Z" fill="#C46B74"/>
+      <circle cx="30" cy="30" r="20" fill="#B65E67"/>
+      <g transform="translate(18 18)" fill="none" stroke="#FBF6EE" stroke-width="1.3" opacity=".9">
+        <path d="M12 12C9 9 9 4 12 2C15 4 15 9 12 12Z"/><path d="M12 12C15 9 20 9 22 12C20 15 15 15 12 12Z"/>
+        <path d="M12 12C15 15 15 20 12 22C9 20 9 15 12 12Z"/><path d="M12 12C9 15 4 15 2 12C4 9 9 9 12 12Z"/>
+      </g>
+    </symbol>
+    <symbol id="lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.3 7V5a2.7 2.7 0 0 1 5.4 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  </defs>
+</svg>
+
+<header class="board-head">
+  <h1>Choosing the amount: four ways</h1>
+  <p>Same Gulabi world, same rules: ₹101 is as welcome as ₹1,101, only the couple sees the amount, nothing is pre-filled high. Each phone is tappable. Pick one (or a mix) and I'll carry it into the full flow and the Rive animation.</p>
+</header>
+
+<main class="board">
+
+  <!-- 1 -->
+  <figure>
+    <div class="phone o1">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="arches"></div>
+      <div class="body">
+        <p class="shagun" lang="hi">शगुन</p>
+        <p class="for">for Ananya &amp; Rohan</p>
+        <div class="lifafas" role="group" aria-label="Choose an envelope">
+          <button class="lf" data-v="101" aria-pressed="true"><svg class="e" viewBox="0 0 300 150" preserveAspectRatio="none"><use href="#env"/></svg><svg class="seal"><use href="#seal"/></svg><span class="v">₹101</span></button>
+          <button class="lf" data-v="501" aria-pressed="false"><svg class="e" viewBox="0 0 300 150" preserveAspectRatio="none"><use href="#env"/></svg><svg class="seal"><use href="#seal"/></svg><span class="v">₹501</span></button>
+          <button class="lf" data-v="1101" aria-pressed="false"><svg class="e" viewBox="0 0 300 150" preserveAspectRatio="none"><use href="#env"/></svg><svg class="seal"><use href="#seal"/></svg><span class="v">₹1,101</span></button>
+          <button class="lf own" data-v="own" aria-pressed="false"><svg class="e" viewBox="0 0 300 150" preserveAspectRatio="none"><use href="#env-blank"/></svg><span class="v">Write your own</span></button>
+        </div>
+        <input class="other-input" inputmode="numeric" placeholder="₹ amount" aria-label="Your amount">
+        <p class="lf-note">Pick up an envelope. Every one is a blessing.</p>
+        <div class="foot">
+          <p class="private"><svg width="16" height="16"><use href="#lock"/></svg>Only Ananya &amp; Rohan see the amount.</p>
+          <button class="btn">Send ₹101 shagun</button>
+        </div>
+      </div>
+    </div>
+    <figcaption><b>1. Pick a lifafa</b>Three filled envelopes and one blank. You lift the one you want; it rises and the seal presses on. Closest to buying a lifafa at the shop counter. Best match for a Rive moment per tap.</figcaption>
+  </figure>
+
+  <!-- 2 -->
+  <figure>
+    <div class="phone o2">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="arches thin"></div>
+      <div class="body">
+        <p class="shagun" lang="hi">शगुन</p>
+        <p class="for">for Ananya &amp; Rohan</p>
+        <div class="big-env"><svg viewBox="0 0 300 150" preserveAspectRatio="none"><use href="#env"/></svg><div class="written empty">Write any amount</div></div>
+        <div class="hints" role="group" aria-label="Quick amounts">
+          <button class="hint" data-v="101">101</button><button class="hint" data-v="501">501</button><button class="hint" data-v="1101">1,101</button>
+        </div>
+        <div class="keypad">
+          <button class="key">1</button><button class="key">2</button><button class="key">3</button>
+          <button class="key">4</button><button class="key">5</button><button class="key">6</button>
+          <button class="key">7</button><button class="key">8</button><button class="key">9</button>
+          <button class="key fn" data-fn="clear">Clear</button><button class="key">0</button><button class="key fn" data-fn="back" aria-label="Delete">⌫</button>
+        </div>
+        <div class="foot">
+          <button class="btn" disabled>Seal the envelope</button>
+        </div>
+      </div>
+    </div>
+    <figcaption><b>2. Write it on the envelope</b>No buttons pushing a number first. You write the amount on the lifafa, as you would with a pen; quick amounts sit small underneath. Most private-feeling. The lock line moves to the next screen to save room.</figcaption>
+  </figure>
+
+  <!-- 3 -->
+  <figure>
+    <div class="phone o3">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="arches"></div>
+      <div class="body">
+        <p class="shagun" lang="hi">शगुन</p>
+        <p class="for">for Ananya &amp; Rohan</p>
+        <div class="tiles" role="group" aria-label="Choose an amount">
+          <button class="tile" data-v="100" aria-pressed="false">₹100<span class="dot"></span></button>
+          <button class="tile" data-v="500" aria-pressed="true">₹500<span class="dot"></span></button>
+          <button class="tile" data-v="1000" aria-pressed="false">₹1,000<span class="dot"></span></button>
+        </div>
+        <button class="link other-link" style="align-self:center">Type another amount</button>
+        <input class="other-input" inputmode="numeric" placeholder="₹ amount" aria-label="Your amount">
+        <button class="coin-row" aria-pressed="true">
+          <svg class="coin" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#D7B565"/><circle cx="28" cy="28" r="21" fill="none" stroke="#9C7A2E" stroke-width="1.5"/><text x="28" y="35" text-anchor="middle" font-family="Baloo 2" font-weight="700" font-size="20" fill="#6E521A">₹1</text></svg>
+          <span><span class="t">Add the ₹1 coin</span><span class="s">So the blessing never ends at zero.</span></span>
+          <span class="sw"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="#FBF6EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <div class="total"><span>Your shagun</span><b>₹501</b></div>
+        <div class="foot">
+          <p class="private"><svg width="16" height="16"><use href="#lock"/></svg>Only Ananya &amp; Rohan see the amount.</p>
+          <button class="btn">Send ₹501 shagun</button>
+        </div>
+      </div>
+    </div>
+    <figcaption><b>3. Round amount + the ₹1 coin</b>Plain ₹100 / ₹500 / ₹1,000, then the tradition made visible: the extra ₹1 coin drops in. Teaches the ritual to younger guests and makes every amount feel complete.</figcaption>
+  </figure>
+
+  <!-- 4 -->
+  <figure>
+    <div class="phone o4">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="arches"></div>
+      <div class="body">
+        <p class="shagun" lang="hi">शगुन</p>
+        <p class="for">for Ananya &amp; Rohan</p>
+        <div class="dream">
+          <div class="window" aria-hidden="true">
+            <div class="fill" style="height:62%"></div><div class="mine" style="bottom:62%;height:4px"></div>
+            <svg viewBox="0 0 92 120"><path d="M14 120V70M78 120V70" stroke="#FBF6EE" stroke-width="1.4" opacity=".7"/><circle cx="62" cy="30" r="7" fill="#FBF6EE" opacity=".8"/></svg>
+          </div>
+          <div>
+            <p class="d-t">Their first trip together: Kerala</p>
+            <p class="d-s">Shagun here goes toward it.</p>
+            <p class="pct"><span class="pct-n">62%</span> <small>there</small></p>
+          </div>
+        </div>
+        <div class="pills" role="group" aria-label="Choose an amount">
+          <button class="pill" data-v="101" aria-pressed="false">₹101</button>
+          <button class="pill" data-v="501" aria-pressed="true">₹501</button>
+          <button class="pill" data-v="1101" aria-pressed="false">₹1,101</button>
+        </div>
+        <button class="link other-link" style="align-self:center">Type another amount</button>
+        <input class="other-input" inputmode="numeric" placeholder="₹ amount" aria-label="Your amount">
+        <p class="yours"><i></i>The rose line is your shagun joining in.</p>
+        <div class="foot">
+          <p class="private"><svg width="16" height="16"><use href="#lock"/></svg>Only Ananya &amp; Rohan see the amount.</p>
+          <button class="btn">Send ₹501 shagun</button>
+        </div>
+      </div>
+    </div>
+    <figcaption><b>4. Toward their dream</b>The goal you asked for. Guests see a percentage filling, never rupee totals. Your pick shows as a rose sliver on top; it never shrinks to nothing, so ₹101 still visibly counts.</figcaption>
+  </figure>
+
+</main>
+
+<script>
+const fmt = n => '₹' + Number(n).toLocaleString('en-IN');
+// 1
+(() => {
+  const p = document.querySelector('.o1'), btn = p.querySelector('.btn'), inp = p.querySelector('.other-input');
+  p.querySelectorAll('.lf').forEach(b => b.onclick = () => {
+    p.querySelectorAll('.lf').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const own = b.dataset.v === 'own';
+    inp.classList.toggle('show', own); p.querySelector('.lf-note').style.display = own ? 'none' : '';
+    if (own) { inp.focus(); btn.textContent = inp.value ? `Send ${fmt(inp.value)} shagun` : 'Send shagun'; }
+    else btn.textContent = `Send ${fmt(b.dataset.v)} shagun`;
+  });
+  inp.oninput = () => { inp.value = inp.value.replace(/\D/g,'').slice(0,6); btn.textContent = inp.value ? `Send ${fmt(inp.value)} shagun` : 'Send shagun'; };
+})();
+// 2
+(() => {
+  const p = document.querySelector('.o2'), w = p.querySelector('.written'), btn = p.querySelector('.btn'); let v = '';
+  const draw = () => {
+    w.classList.toggle('empty', !v);
+    w.innerHTML = v ? fmt(v) + '<span class="caret"></span>' : 'Write any amount';
+    btn.disabled = !v; btn.textContent = v ? `Seal ${fmt(v)} in the envelope` : 'Seal the envelope';
+  };
+  p.querySelectorAll('.key').forEach(k => k.onclick = () => {
+    if (k.dataset.fn === 'clear') v = ''; else if (k.dataset.fn === 'back') v = v.slice(0,-1);
+    else if (v.length < 6 && !(v === '' && k.textContent === '0')) v += k.textContent;
+    draw();
+  });
+  p.querySelectorAll('.hint').forEach(h => h.onclick = () => { v = h.dataset.v; draw(); });
+})();
+// 3
+(() => {
+  const p = document.querySelector('.o3'), coin = p.querySelector('.coin-row'), inp = p.querySelector('.other-input');
+  let base = 500;
+  const draw = () => {
+    const add = coin.getAttribute('aria-pressed') === 'true' && base ? 1 : 0, t = base + add;
+    p.querySelector('.total b').textContent = base ? fmt(t) : '₹0';
+    p.querySelector('.btn').textContent = base ? `Send ${fmt(t)} shagun` : 'Send shagun';
+  };
+  p.querySelectorAll('.tile').forEach(b => b.onclick = () => {
+    p.querySelectorAll('.tile').forEach(x => x.setAttribute('aria-pressed', x === b)); inp.classList.remove('show'); base = +b.dataset.v; draw();
+  });
+  p.querySelector('.other-link').onclick = () => { p.querySelectorAll('.tile').forEach(x => x.setAttribute('aria-pressed', false)); inp.classList.add('show'); inp.focus(); base = +inp.value || 0; draw(); };
+  inp.oninput = () => { inp.value = inp.value.replace(/\D/g,'').slice(0,6); base = +inp.value || 0; draw(); };
+  coin.onclick = () => { coin.setAttribute('aria-pressed', coin.getAttribute('aria-pressed') !== 'true'); draw(); };
+})();
+// 4
+(() => {
+  const p = document.querySelector('.o4'), mine = p.querySelector('.mine'), inp = p.querySelector('.other-input');
+  const GOAL = 150000, RAISED = 0.62;
+  const draw = v => {
+    const h = Math.max(4, Math.round(v / GOAL * 118 * 6)); // exaggerated ×6 so small gifts still read; min 4px
+    mine.style.height = h + 'px';
+    p.querySelector('.btn').textContent = v ? `Send ${fmt(v)} shagun` : 'Send shagun';
+  };
+  p.querySelectorAll('.pill').forEach(b => b.onclick = () => {
+    p.querySelectorAll('.pill').forEach(x => x.setAttribute('aria-pressed', x === b)); inp.classList.remove('show'); draw(+b.dataset.v);
+  });
+  p.querySelector('.other-link').onclick = () => { p.querySelectorAll('.pill').forEach(x => x.setAttribute('aria-pressed', false)); inp.classList.add('show'); inp.focus(); draw(+inp.value || 0); };
+  inp.oninput = () => { inp.value = inp.value.replace(/\D/g,'').slice(0,6); draw(+inp.value || 0); };
+  draw(501);
+})();
+</script>
+</body>
+</html>

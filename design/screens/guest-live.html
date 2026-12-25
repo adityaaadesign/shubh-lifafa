@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest flow, live screens: Shubh Lifafa</title>
+<link rel="stylesheet" href="../system/tokens.css">
+<style>
+  body { margin: 0; padding: 48px 0 96px; background: var(--green-950); color: var(--khadi-50); font: var(--text-md)/1.55 var(--font-ui); }
+  h1, h2 { font: 400 var(--text-2xl)/1.3 var(--font-display); margin: 0; } h2 { font-size: var(--text-xl); }
+  .top, .row > h2, .row > p { margin-inline: 48px; } .top p, .row > p { margin-top: 4px; margin-bottom: 0; max-width: 64ch; color: var(--green-200); } .top p { margin-left: 0; } a { color: var(--gold-300); }
+  .row { margin-top: 56px; } ol { list-style: none; display: flex; gap: 40px; margin: 0; padding: 24px 48px; overflow-x: auto; }
+  li { flex: none; width: 282px; } li b { display: block; font-weight: 600; color: var(--gold-300); margin-top: 14px; } li p { margin: 2px 0 0; font-size: var(--text-xs); line-height: 1.55; color: var(--green-200); }
+  .ph { width: 282px; height: 546px; border-radius: 26px; overflow: hidden; background: var(--khadi-100); } iframe { width: 402px; height: 780px; border: 0; transform: scale(.7); transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<header class="top"><h1>Guest flow, live screens</h1><p>These are the real page, not pictures. To go through it yourself, open <a href="guest.html?on=phone">the guest page</a>.</p></header>
+<section class="row"><h2>The way through</h2><p>What each tap leads to. The phone's Back button goes one step back, until the envelope is sealed.</p><ol id="flow"></ol></section>
+<section class="row"><h2>When things don't go to plan</h2><p>Each of these is built and can be opened.</p><ol id="cases"></ol></section>
+<script>
+const add = (id, list) => { document.getElementById(id).innerHTML = list.map(([u, t, d]) => `<li><div class="ph"><iframe loading="lazy" title="${t}" src="guest.html?on=${u.includes("desk") ? "desk" : "phone"}&${u}"></iframe></div><b>${t}</b><p>${d}</p></li>`).join(""); };
+add("flow", [["show=open", "1. Arrive", "Tap the envelope or Give shagun. The seal lifts, the flap opens, the card comes out."], ["show=amount", "2. Amount", "Three amounts, any other amount, and the ₹1 coin."], ["show=from", "3. Name and blessing", "The name is needed, the blessing is optional."], ["show=pay", "4. Pay", "Opens the phone's own UPI app with the amount filled in."], ["show=qr", "4b. Show QR", "For someone else's phone to pay. On a computer or iPad this comes straight after step 3."], ["show=seal", "5. Seal", "Where they land when they come back from the UPI app."], ["show=done", "6. Sealed", "The gift drops in while the envelope rises, the flap folds, the wax lands. Then the couple's thank-you."]]);
+add("cases", [["to=nobody", "Wrong or damaged QR", "Says what to do next, not an error code."], ["to=ended", "Couple has closed it", "No way to pay by mistake."], ["net=off", "No internet", "A button to try again."], ["to=long&show=open", "Very long names", "They shrink and wrap, never cut."], ["to=hindi&show=open", "Hindi names", "Names, date and goal in Hindi."], ["to=bare&show=done", "Couple filled in very little", "Missing parts leave no holes."], ["to=full&show=done", "Goal already reached", "The guest's gift still counts."]]);
+</script>
+</body>
+</html>

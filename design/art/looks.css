@@ -1,0 +1,34 @@
+/* Four painted looks to choose from. Posters use system/poster.css; sizes inside a poster or envelope are in cqw. */
+html { scroll-behavior: smooth; } @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--khadi-100); color: var(--ink-900); font-family: var(--font-ui); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; margin: 0; line-height: 1.15; }
+.top, .look, .gal { max-width: 1360px; margin: 0 auto; padding: 0 var(--s-6); }
+.top { padding-top: 48px; } h1 { font-size: var(--text-3xl); color: var(--green-800); }
+.top p, .look header p, .gal > p { max-width: 68ch; line-height: 1.55; margin: var(--s-2) 0 0; color: var(--ink-600); }
+nav { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); margin-top: var(--s-3); } nav a { color: var(--green-800); min-height: 48px; display: inline-flex; align-items: center; }
+.look { padding-top: 64px; padding-bottom: 32px; } .look h2, .gal h2 { font-size: var(--text-2xl); color: var(--green-800); }
+.look h2 b { font-weight: 400; color: var(--gold-ink); margin-right: .45em; }
+.row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .62fr); gap: 40px; margin-top: var(--s-5); align-items: start; }
+figure { margin: 0; } figcaption { font-size: var(--text-xs); color: var(--ink-600); margin-top: var(--s-3); }
+.look .pst { box-shadow: 0 18px 40px rgba(18,48,31,.28); } .side { display: grid; gap: 32px; }
+.from h3 { font-size: var(--text-lg); color: var(--green-800); } .from p { font-size: var(--text-xs); line-height: 1.55; color: var(--ink-600); }
+.from ul, .gal ul { list-style: none; margin: var(--s-3) 0; padding: 0; display: grid; gap: var(--s-4); }
+.from ul:has(li:nth-child(3)) { grid-template-columns: 1fr 1fr; }
+.from img, .gal img { width: 100%; height: auto; display: block; } li a { color: var(--ink-900); font-size: var(--text-xs); line-height: 1.4; text-decoration: none; display: block; } li a:hover span { text-decoration: underline; } li span { display: block; margin-top: var(--s-2); }
+.gal { padding-top: 64px; padding-bottom: 96px; } .gal ul { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--s-6) var(--s-5); align-items: end; margin-top: var(--s-5); }
+
+/* Hindi is always Rozha One */
+.hi { font-family: var(--font-display) !important; font-style: normal; }
+
+/* envelopes */
+.envl { position: relative; container-type: inline-size; aspect-ratio: 2 / 1; overflow: hidden; border-radius: var(--radius-envelope); box-shadow: 0 10px 26px rgba(18,48,31,.3); color: var(--khadi-50); text-align: center; }
+.envl .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .envl p { margin: 0; }
+.etxt { position: absolute; left: 22cqw; right: 22cqw; top: 4.6cqw; } .envl .word { font-size: 8cqw; line-height: 1.35; color: var(--gold-300); } .envl .names { font-family: var(--font-display); font-size: 6.4cqw; line-height: 1.15; } .envl .date { font-family: var(--font-display); font-size: 3.4cqw; line-height: 1.5; }
+.look-c.envl { color: var(--green-800); } .look-c.envl .word { color: var(--gold-ink); } .look-c .etxt { left: 31cqw; right: 31cqw; top: 9cqw; } .look-c.envl .names { font-size: 6.2cqw; }
+.look-d .etxt { left: 6cqw; right: 38cqw; top: 13cqw; } .look-b .etxt { top: 3.6cqw; }
+
+/* the guest's first screen, half scale */
+.ph { width: 250px; box-sizing: border-box; aspect-ratio: 402 / 760; background: var(--khadi-100); border-radius: 34px; border: 7px solid var(--green-950); padding: 90px 16px 24px; display: flex; flex-direction: column; text-align: center; background: #F3EBDB; }
+.ph p { margin: 0; } .pn { font-family: var(--font-display); font-size: 24px; margin-top: 28px !important; color: var(--green-800); } .pw { font-family: var(--font-display); font-size: 14px; color: var(--ink-600); margin-top: 4px !important; } .ph .btn { margin-top: auto; }
+@media (max-width: 1100px) { .row { grid-template-columns: 1fr 1fr; } .from { grid-column: 1 / -1; } .from ul { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important; } }
+@media (max-width: 700px) { .row { grid-template-columns: minmax(0, 1fr); } .top, .look, .gal { padding-left: var(--s-4); padding-right: var(--s-4); } }

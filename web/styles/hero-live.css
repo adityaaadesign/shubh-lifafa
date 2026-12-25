@@ -1,0 +1,27 @@
+/* The landing hero: words over a live flower rangoli (hero-live.js). Loads after components.css. */
+.hero { --edge: clamp(20px, 4vw, 56px); --low: 0px; position: relative; isolation: isolate; height: calc(100svh - var(--low)); min-height: calc(560px - var(--low)); overflow: clip; color: var(--khadi-50); background: radial-gradient(circle at 50% 35%, #1F6456, #164A3E 55%, #0E3129); }
+.hero::before { content: ""; position: absolute; z-index: -3; left: 50%; top: 50%; width: 135vmin; aspect-ratio: 1; translate: -50% -50%; background: url("/art/looks/n-gold.webp") center / contain no-repeat; opacity: .13; }
+.hero[hidden] { display: none; }
+.nav { position: absolute; z-index: 10; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 76px; padding-inline: clamp(20px, 4vw, 56px); }
+.logo { display: flex; align-items: center; min-height: 44px; color: var(--gold-300); font-family: var(--font-display); text-decoration: none; white-space: nowrap; font-size: clamp(1.0625rem, .9rem + 1vw, 1.625rem); } .logo b { font-weight: 400; line-height: 1.5; }
+.logo span { margin-left: clamp(8px, 1.2vw, 16px); padding-left: clamp(8px, 1.2vw, 16px); border-left: var(--hairline) solid var(--gold-400); line-height: 1.2; }
+.enter { display: grid; place-items: center; min-height: var(--tap-min); padding: 0 var(--s-4); border-radius: var(--radius-control); background: rgba(12, 34, 25, .62); color: var(--gold-300); font-weight: 600; text-decoration: none; white-space: nowrap; transition: transform var(--dur-tap) var(--ease-paper), background var(--dur-tap); }
+.enter:active { transform: scale(var(--press-scale)); } @media (hover: hover) and (pointer: fine) { .enter:hover { background: var(--green-950); } }
+.hero :focus-visible { outline: var(--focus-width) solid var(--gold-300); outline-offset: 4px; }
+
+.hero .in { position: absolute; inset: 76px var(--edge) max(20px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: var(--s-3); pointer-events: none; } .hero .in > * { pointer-events: auto; }
+.hero .tell { margin: 0; max-width: 34ch; font-size: var(--text-lg); line-height: 1.45; text-wrap: pretty; }
+.hero .btn { text-decoration: none; background: var(--khadi-50); color: var(--green-800); box-shadow: inset 0 0 0 4px var(--khadi-50), inset 0 0 0 5px var(--gold-600); } @media (hover: hover) and (pointer: fine) { .hero .btn:hover { background: var(--khadi-0) !important; } }
+.hero .in > .btn { margin-top: auto; flex: none; position: relative; z-index: 5; }
+
+.hero canvas { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms; } .hero.live canvas { opacity: 1; }
+.hero { touch-action: pan-y; } .hero.live::before { opacity: .1; } .hero .in { padding-top: 2svh; } .hero .in > :not(.btn) { pointer-events: none; }
+.hero h1 { margin: 0; width: max-content; font: 400 clamp(2.4rem, min(11.6vw, 7.2svh), 3.6rem)/1.05 var(--font-display); letter-spacing: -.01em; } .hero h1 span { display: block; white-space: nowrap; }
+.hero .tell { max-width: 30ch; } .hero .in > .btn { margin-top: var(--s-3); white-space: nowrap; }
+@media (max-height: 640px) and (max-width: 899px) { .hero .tell { font-size: var(--text-md); } }
+@media (min-width: 600px) { .hero .in > .btn { align-self: flex-start; width: max-content; padding-inline: 48px; } }
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) { .hero h1 { font-size: min(10vw, 7.4svh); } .hero .tell { font-size: 1.375rem; } }
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) { .hero h1 { font-size: min(5.6vw, 12svh); } .hero .in { justify-content: center; gap: var(--s-4); padding-bottom: 4svh; } }
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) { .hero .in { inset: 76px var(--edge) clamp(24px, 5svh, 48px); } }
+@media (max-width: 360px) { .logo { font-size: .9375rem; } .enter { padding: 0 var(--s-3); } }
+@media (prefers-reduced-motion: reduce) { .hero *, .hero *::before, .hero *::after { transition: none !important; } }

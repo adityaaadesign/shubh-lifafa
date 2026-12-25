@@ -1,0 +1,39 @@
+/* Someone to help, and the Excel file. Sits on top of ledger.css. */
+.setup.fill { flex: 1; min-height: 0; padding-top: var(--safe-top, 62px); }
+.led .menu { width: 100%; }
+.menu button { width: 100%; min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-2) 0; border: 0; border-bottom: 1px solid var(--rule); background: none; font: inherit; color: var(--text); text-align: left; }
+.menu button:first-child { border-top: 1px solid var(--rule); }
+.menu span { min-width: 0; } .menu svg { flex: none; color: var(--text-gold); }
+.menu b { display: block; font-weight: 600; } .menu i { display: block; font-style: normal; font-size: var(--text-xs); line-height: var(--leading-small); color: var(--text-muted); overflow-wrap: anywhere; }
+.menu button:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: 2px; }
+
+.can { display: grid; gap: var(--s-2); padding-top: var(--s-4); border-top: 1px solid var(--rule); }
+.can p { margin: 0; font-size: var(--text-sm); color: var(--text-muted); text-wrap: pretty; } .can b { font-weight: 600; color: var(--text); }
+.quiet { margin: 0; font-size: var(--text-xs); line-height: var(--leading-small); color: var(--text-muted); } .quiet:empty, .low .under:empty { display: none; }
+.low .under { margin: 0 0 var(--s-2); }
+
+.people { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.people li { padding: var(--s-4) 0; border-bottom: 1px solid var(--rule); }
+.people .line { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); }
+.people .line b { font-weight: 600; overflow-wrap: anywhere; } .people .line span { flex: none; font-size: var(--text-xs); color: var(--text-muted); }
+.people p { margin: 0; font-size: var(--text-xs); line-height: var(--leading-small); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.people .does { display: flex; gap: var(--s-5); margin-bottom: calc(-1 * var(--s-3)); } .people .does .btn { width: auto; padding: 0; }
+
+.who { margin: 0 0 var(--s-2); font-size: var(--text-sm); font-weight: 600; color: var(--text-muted); } .people + .who { margin-top: var(--s-5); }
+.people .fix { margin-top: var(--s-3); }
+
+.rm { width: 100%; text-align: center; display: grid; gap: var(--s-4); } .rm h2 { overflow-wrap: anywhere; } .rm .lead { margin: 0; overflow-wrap: anywhere; }
+.grp { display: grid; gap: var(--s-4); } .grp .lead { margin: 0; }
+
+/* The first rows of the file */
+.peek { border-radius: var(--radius-inner); overflow: hidden; background: #fff; box-shadow: var(--shadow-card, 0 6px 18px rgba(42,36,28,.14)); }
+.peek table { width: 100%; border-collapse: collapse; table-layout: fixed; font: var(--text-xs)/1.4 Arial, sans-serif; color: #1c1c1c; }
+.peek th { background: var(--green-800); color: var(--khadi-50); text-align: left; font-weight: 700; } .peek :is(th, td) { padding: 7px 10px; } .peek td { border-bottom: 1px solid #e6e0d2; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.peek :is(th, td):nth-child(2) { width: 88px; text-align: right; } .peek :is(th, td):nth-child(3) { width: 60px; }
+
+.desk.ledger.share { height: auto; min-height: 820px; }
+.desk.ledger.share .cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-7); padding: var(--s-6); overflow-y: auto; align-content: start; }
+.share .cols section { display: grid; gap: var(--s-4); align-content: start; min-width: 0; }
+.share .cols h2 { font-size: var(--text-xl); } .share .cols h3 { margin: var(--s-3) 0 0; font-family: var(--font-display); font-weight: 400; font-size: var(--text-lg); line-height: var(--leading-heading); }
+.share .side [data-pond] { flex: 1; display: flex; } .share .side .pond { flex: 1; background: var(--green-800); }
+.share .side .pond::after { content: ""; position: absolute; inset: auto 0 0; height: 320px; background: url("../art/looks/a-band.webp") bottom right / cover; -webkit-mask: linear-gradient(transparent, #000 30%); mask: linear-gradient(transparent, #000 30%); }

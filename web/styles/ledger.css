@@ -1,0 +1,118 @@
+/* The couple's ledger. A paper register inside the Lotus pond envelope: the double red rule before the
+   amounts is the one from Indian account books. */
+
+.led { display: flex; flex-direction: column; }
+.led .scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.led .status { position: absolute; inset: 0 0 auto; z-index: 3; }
+.led.on-pond .status { color: var(--khadi-50); }
+.led .low { background: var(--surface-page); padding-top: var(--space-related); box-shadow: 0 -1px 0 var(--rule); }
+
+/* Header: the total, on the pond */
+.pond:not(.pst) { position: relative; background: var(--green-800) url("/art/looks/a-band.webp") bottom center / cover; color: var(--khadi-50); min-height: 300px; padding: 62px var(--space-screen) 84px; }
+.pond:not(.pst) h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); line-height: var(--leading-heading); margin: 0; color: var(--gold-300); max-width: 205px; overflow-wrap: anywhere; }
+.pond:not(.pst) .sum { display: flex; align-items: center; gap: var(--s-1); margin: 0; }
+.pond:not(.pst) .sum b { font: 700 var(--text-3xl)/1.25 var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pond:not(.pst) .sum.big b { font-size: 2.125rem; } /* a crore needs ten characters */
+.pond:not(.pst) p { margin: 0; font-size: var(--text-xs); line-height: var(--leading-small); color: var(--khadi-100); }
+.pond:not(.pst) p b { font-weight: 600; color: var(--khadi-50); font-variant-numeric: tabular-nums; }
+.eye { width: var(--tap-min); height: var(--tap-min); display: grid; place-items: center; flex: none; padding: 0; border: 0; background: none; color: var(--khadi-50); border-radius: var(--radius-control); }
+.eye:focus-visible { outline: var(--focus-width) solid var(--focus-on-dark); outline-offset: -3px; }
+
+/* Find and filter */
+.tools { display: grid; gap: var(--space-related); padding: var(--s-4) var(--space-screen) var(--s-2); }
+.tools[hidden] { display: none; }
+.find { position: relative; }
+.find svg { position: absolute; left: 13px; top: 13px; color: var(--text-muted); pointer-events: none; }
+.find input { width: 100%; min-height: var(--tap-min); border-radius: var(--radius-field); border: var(--hairline) solid var(--border-control); background: var(--surface-field); padding: 0 var(--s-3) 0 44px; font: inherit; color: var(--text); }
+.find input::placeholder { color: var(--text-placeholder); opacity: 1; }
+.find input:focus-visible, .gift:focus-visible, .back:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: -2px; }
+.tools .picks { flex-wrap: nowrap; }
+.tools .pick { padding: 0 var(--s-3); white-space: nowrap; }
+.tools .pick b { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* The register */
+.day { margin: 0; padding: var(--s-3) var(--space-screen) var(--s-1); font-family: var(--font-display); font-weight: 400; font-size: var(--text-md); color: var(--text-gold); }
+.gifts { list-style: none; margin: 0; padding: 0; }
+.gifts li { content-visibility: auto; contain-intrinsic-size: auto 69px; border-bottom: 1px solid var(--rule); }
+.gift { width: 100%; min-height: 68px; display: grid; grid-template-columns: minmax(0, 1fr) 118px; padding: 0 var(--space-screen); border: 0; background: none; font: inherit; color: var(--text); text-align: left; }
+.gift > span { padding: var(--s-2) 0; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.gift .who { padding-right: var(--s-3); }
+.gift .who b { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.gift .who i { font-style: normal; font-size: var(--text-xs); line-height: 1.5; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gift [lang="hi"], .slip [lang="hi"], .tbl [lang="hi"] { font-family: var(--font-display) !important; }
+.gift .who i[lang="hi"], .tbl .w[lang="hi"] { font-size: 1rem; line-height: 1.5; }
+.gift .amt { align-items: flex-end; border-left: 4px double rgba(163,51,58,.7); }
+.gift .amt b { font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gift .amt i { font-style: normal; font-size: var(--text-xs); line-height: 1.5; color: var(--text-muted); white-space: nowrap; }
+.gift .amt i.todo { color: var(--text-gold); font-weight: 600; }
+.is-out .amt b { text-decoration: line-through; color: var(--text-muted); font-weight: 500; }
+@media (hover: hover) and (pointer: fine) { .gift:hover { background: var(--khadi-50); } }
+.more { padding: var(--s-2) var(--space-screen) var(--s-5); }
+.nobody { padding: var(--s-6) var(--space-screen); text-align: center; color: var(--text-muted); }
+.nobody b { display: block; font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); color: var(--text); line-height: var(--leading-heading); margin-bottom: var(--s-2); }
+
+/* Checking UPI gifts against the bank */
+.ask-bank { margin: 0; padding: var(--s-2) var(--space-screen) var(--s-3); color: var(--text-muted); font-size: var(--text-xs); line-height: var(--leading-small); }
+.tocheck { padding: var(--s-3) var(--space-screen) var(--s-4); }
+.tocheck .line { display: flex; justify-content: space-between; gap: var(--s-3); align-items: baseline; }
+.tocheck .line b { font-weight: 600; overflow-wrap: anywhere; } .tocheck .line b:last-child { font-weight: 700; font-size: var(--text-lg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tocheck .at { font-size: var(--text-xs); color: var(--text-muted); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-inline); margin-top: var(--s-2); }
+.pair .btn { min-height: var(--tap-min); font-size: var(--text-md); }
+
+/* One line that says what just happened, with the way back */
+.said { display: flex; align-items: center; gap: var(--s-2); margin: 0; padding: 0 var(--s-1) 0 var(--s-3); min-height: var(--tap-min); border-radius: var(--radius-inner); background: var(--surface-note); color: var(--green-800); font-size: var(--text-xs); line-height: 1.4; }
+.said:empty { display: none; }
+.said span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.said button { flex: none; min-height: var(--tap-min); padding: 0 var(--s-2); border: 0; background: none; font: 600 var(--text-xs) var(--font-ui); color: var(--green-800); text-decoration: underline; text-underline-offset: 3px; }
+.low .said { margin-bottom: var(--s-2); }
+
+.pairlow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-inline); } .pairlow .btn-secondary { padding-inline: var(--s-5); }
+
+/* Adding cash */
+.add { width: 100%; display: grid; gap: var(--s-4); }
+.add .field { gap: var(--s-1); }
+.quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-inline); margin-top: var(--s-2); }
+.quick button { min-height: var(--tap-min); border-radius: var(--radius-control); border: var(--hairline) solid var(--border-control); background: var(--surface-card); font: 600 var(--text-md) var(--font-ui); font-variant-numeric: tabular-nums; color: var(--text); padding: 0; }
+.quick button[aria-pressed="true"] { background: var(--selected-bg); border-color: var(--selected-bg); color: var(--khadi-50); }
+.quick button:focus-visible, .said button:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: 2px; }
+.led .sheet .said { width: 100%; }
+.led .sheet { gap: var(--s-4); z-index: 4; }
+.led .sheet h2 { font-family: var(--font-display); font-weight: 400; line-height: var(--leading-heading); margin: 0; } .led .scrim { z-index: 3; }
+
+/* One gift: the card, still half in its envelope */
+.slip { padding: 62px 0 0; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.slip .card { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.slip .card .body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--s-4); text-align: center; padding-bottom: 120px; }
+.slip .card .body::before { bottom: 0; }
+.slip h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-2xl); line-height: var(--leading-tight); margin: 0; overflow-wrap: anywhere; text-wrap: balance; }
+.slip .big { margin: 0; font: 700 var(--text-3xl)/1.1 var(--font-ui); font-variant-numeric: tabular-nums; }
+.slip .wish { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.45; color: var(--sindoor-700); text-wrap: balance; overflow-wrap: anywhere; }
+.slip .facts { margin: 0; color: var(--text-muted); font-size: var(--text-md); }
+.slip .bank { border-top: 1px solid var(--rule); padding-top: var(--s-4); }
+.slip .bank p { margin: 0; font-weight: 600; }
+.slip .bank small { display: block; font-weight: 400; font-size: var(--text-xs); line-height: var(--leading-small); color: var(--text-muted); }
+.slip .back { margin: 0 0 0 var(--s-3); flex: none; }
+.slip .pocket { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; filter: drop-shadow(0 -6px 10px rgba(42,36,28,.25)); }
+
+/* Computer and iPad: the summary and the add form stay on the left, the register on the right */
+.desk.ledger { width: 1160px; grid-template-columns: 360px minmax(0, 1fr); align-items: stretch; height: 820px; }
+.desk .side { background: var(--khadi-50); display: flex; flex-direction: column; box-shadow: 1px 0 0 var(--rule); }
+.desk .pond:not(.pst) { padding-top: var(--s-5); min-height: 270px; }
+.desk .side .add { padding: var(--s-5); gap: var(--s-3); }
+.desk .side h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); line-height: var(--leading-heading); }
+.desk .reg { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.desk .tools { grid-template-columns: minmax(0, 1fr) auto; padding: var(--s-5) var(--s-5) var(--s-3); }
+.desk .wrap { flex: 1; min-height: 0; overflow-y: auto; }
+.desk .foot { padding: 0 var(--s-5); } .desk .foot .said { margin: var(--s-2) 0; }
+.tbl { width: 100%; border-collapse: collapse; font-size: var(--text-md); }
+.tbl th { position: sticky; top: 0; z-index: 1; background: var(--surface-page); text-align: left; font-weight: 600; font-size: var(--text-xs); color: var(--text-muted); padding: var(--s-2) var(--s-3); box-shadow: inset 0 -1px 0 var(--rule); }
+.tbl td { padding: var(--s-3); border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.45; }
+.tbl :is(th, td):first-child { padding-left: var(--s-5); } .tbl :is(th, td):last-child { padding-right: var(--s-5); }
+.tbl .n { font-weight: 600; overflow-wrap: anywhere; min-width: 150px; } .tbl .w { color: var(--text-muted); font-size: var(--text-xs); }
+.tbl .t { white-space: nowrap; font-size: var(--text-xs); color: var(--text-muted); }
+.tbl .a { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; border-left: 4px double rgba(163,51,58,.5); }
+.tbl .is-out .a { text-decoration: line-through; font-weight: 500; color: var(--text-muted); }
+.tbl .acts2 { display: flex; gap: var(--s-1); margin-top: var(--s-1); }
+.tbl .acts2 button { min-height: 36px; padding: 0 var(--s-3); border-radius: var(--radius-inner); border: var(--hairline) solid var(--border-control); background: var(--surface-card); font: 600 var(--text-xs) var(--font-ui); color: var(--text); white-space: nowrap; }
+.tbl .acts2 button:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: 2px; }

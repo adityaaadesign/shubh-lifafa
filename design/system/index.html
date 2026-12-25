@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shubh Lifafa design system v0</title>
+<link rel="stylesheet" href="components.css">
+<style>
+  body { margin: 0; background: var(--surface-page); color: var(--text); font-family: var(--font-ui); font-size: var(--text-md); line-height: var(--leading-body); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+  header.top { background: var(--surface-envelope); color: var(--text-on-envelope); position: relative; overflow: hidden; }
+  header.top .wrap { padding-top: 56px; padding-bottom: 64px; position: relative; }
+  header.top .word { font-family: var(--font-display); color: var(--gold-300); font-size: 88px; line-height: 1.4; margin: 0 0 -8px; }
+  header.top h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-2xl); line-height: 1.15; margin: 0 0 12px; }
+  header.top p { max-width: 62ch; margin: 0; color: var(--green-200); font-size: var(--text-lg); }
+  header.top::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--foil); opacity: .7; }
+  header.top .bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  nav.toc { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 22px 0 0; font-size: var(--text-sm); }
+  nav.toc a { color: var(--text-gold); text-underline-offset: 4px; }
+  section { padding: 64px 0 8px; }
+  h2.sec { font-family: var(--font-display); font-weight: 400; font-size: var(--text-2xl); margin: 0 0 6px; line-height: 1.15; }
+  .lede { margin: 0 0 28px; max-width: 64ch; color: var(--text-muted); }
+  .prov { display: inline-block; font-size: var(--text-xs); font-weight: 600; color: var(--sindoor-700); border: 1px solid currentColor; border-radius: var(--radius-pill); padding: 0 10px; margin-left: 10px; vertical-align: middle; font-family: var(--font-ui); }
+  h3 { font-size: var(--text-lg); font-weight: 600; margin: 32px 0 12px; }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+  .sw { background: var(--surface-card); border-radius: var(--radius-paper); overflow: hidden; box-shadow: var(--shadow-paper); }
+  .sw i { display: block; height: 76px; }
+  .sw div { padding: 10px 12px 12px; font-size: var(--text-sm); line-height: 1.35; }
+  .sw code { font-size: 13px; color: var(--text-muted); }
+  table { border-collapse: collapse; width: 100%; max-width: 860px; font-size: var(--text-sm); }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 600; color: var(--text-muted); }
+  .pair { display: inline-block; padding: 2px 10px; border-radius: 6px; font-weight: 600; }
+
+  .spec { display: grid; grid-template-columns: 240px 1fr; gap: 8px 32px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+  .spec .meta { font-size: var(--text-sm); color: var(--text-muted); }
+  .spec .meta b { display: block; color: var(--text); font-size: var(--text-md); }
+  .scale div { display: grid; grid-template-columns: 70px 1fr; align-items: baseline; gap: 20px; padding: 6px 0; }
+  .scale code { color: var(--text-muted); font-size: 13px; }
+
+  .space-row { display: grid; grid-template-columns: 150px 60px 1fr; gap: 16px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: var(--text-sm); }
+  .space-row i { display: block; height: 14px; background: var(--green-800); border-radius: 2px; }
+  .space-row span:last-child { color: var(--text-muted); }
+  .shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
+  .shape { background: var(--surface-card); border-radius: var(--radius-paper); box-shadow: var(--shadow-paper); padding: 18px; font-size: var(--text-sm); }
+  .shape .demo { height: 90px; display: grid; place-items: center; }
+  .shape .demo span { width: 120px; height: 56px; border: 1.25px solid var(--border-control); background: var(--khadi-50); }
+  .shape p { margin: 10px 0 0; color: var(--text-muted); }
+  .shape b { color: var(--text); }
+
+  .parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+  .part { background: var(--surface-envelope); color: var(--text-on-envelope); border-radius: var(--radius-paper); padding: 18px; }
+  .part.light { background: var(--surface-card); color: var(--text); box-shadow: var(--shadow-paper); }
+  .part .demo { height: 130px; display: grid; place-items: center; }
+  .part p { margin: 10px 0 0; font-size: var(--text-sm); color: var(--green-200); }
+  .part.light p { color: var(--text-muted); }
+  .e-body { fill: var(--green-800); } .e-flap { fill: #1C4634; }
+  .e-edge { fill: none; stroke: var(--foil); stroke-width: 1.25; } .e-inset { fill: none; stroke: var(--foil); stroke-width: .8; opacity: .55; }
+  .seal-wax { fill: var(--seal); } .seal-inner { fill: #6A1920; } .seal-ring { fill: none; stroke: var(--gold-300); stroke-width: 1; opacity: .75; }
+  .art { color: var(--foil); } .seal-motif { color: var(--gold-300); }
+
+  .comp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px 32px; }
+  .comp .lbl { font-size: var(--text-sm); color: var(--text-muted); margin-top: 10px; }
+  .comp .lbl b { color: var(--text); }
+
+  .say td:first-child { color: var(--green-800); font-weight: 600; }
+  .say td:nth-child(2) { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--danger); }
+  .later { columns: 2 260px; padding-left: 20px; color: var(--text-muted); }
+  .later li { margin-bottom: 6px; } .later b { color: var(--text); }
+  footer { padding: 72px 0 56px; color: var(--text-muted); font-size: var(--text-sm); }
+  @media (max-width: 640px) { .spec { grid-template-columns: 1fr; } .space-row { grid-template-columns: 120px 44px 1fr; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="lattice" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0H18M0 0V18" stroke="#D1AA55" stroke-width=".6" opacity=".16"/><circle cx="9" cy="9" r="1" fill="#D1AA55" opacity=".22"/>
+    </pattern>
+    <pattern id="lining" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="22" height="22" fill="#12301F"/><path d="M0 0H22M0 0V22" stroke="#D1AA55" stroke-width=".7" opacity=".55"/>
+      <circle cx="11" cy="11" r="5" fill="none" stroke="#D1AA55" stroke-width=".8" opacity=".8"/><circle cx="11" cy="11" r="1.6" fill="#D1AA55" opacity=".8"/>
+    </pattern>
+    <symbol id="lotus" viewBox="0 0 120 110"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M60 86C36 85 18 71 10 55C30 55 48 67 60 86Z"/><path d="M60 86C84 85 102 71 110 55C90 55 72 67 60 86Z"/>
+      <path d="M60 86C42 76 31 56 34 33C47 44 57 62 60 86Z"/><path d="M60 86C78 76 89 56 86 33C73 44 63 62 60 86Z"/>
+      <path d="M60 86C48 66 49 40 60 18C71 40 72 66 60 86Z"/><path d="M60 80V30M46 74C42 64 40 52 40 44M74 74C78 64 80 52 80 44" opacity=".7"/>
+      <path d="M60 86C60 94 58 102 55 110"/></g></symbol>
+    <symbol id="leaf" viewBox="0 0 100 60"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 34L45 8C22 9 4 19 4 32C4 46 25 56 50 56C75 56 96 46 96 32C96 19 78 9 55 8Z"/></g></symbol>
+    <symbol id="seal" viewBox="0 0 60 60">
+      <path class="seal-wax" d="M30 2C38 1 45 6 50 9C57 15 59 22 58 30C60 38 55 45 50 51C44 57 37 59 30 58C22 60 15 55 10 50C3 44 1 37 2 30C0 22 5 15 10 9C16 3 23 3 30 2Z"/>
+      <circle class="seal-inner" cx="30" cy="30" r="20"/><circle class="seal-ring" cx="30" cy="30" r="17.5"/></symbol>
+    <symbol id="coin" viewBox="0 0 56 56">
+      <circle cx="28" cy="28" r="26" fill="#E2C27A"/><circle cx="28" cy="28" r="26" fill="none" stroke="#9A7628" stroke-width="2"/>
+      <circle cx="28" cy="28" r="20.5" fill="none" stroke="#9A7628" stroke-width="1.3"/>
+      <text x="28" y="35" text-anchor="middle" font-family="Mukta" font-weight="700" font-size="19" fill="#5A4212">₹1</text></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="tick" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="#F7F1E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <svg class="bg" aria-hidden="true"><rect width="100%" height="100%" fill="url(#lattice)"/></svg>
+  <div class="wrap">
+    <p class="word" lang="hi">शगुन</p>
+    <h1>Design system v0, Lifafa garden</h1>
+    <p>Built from the shagun envelopes families already buy: bottle-green paper, gold-foil line, a khadi card inside, a wax seal. This is a first pass; everything here will change.</p>
+  </div>
+</header>
+
+<main class="wrap">
+<nav class="toc" aria-label="Sections">
+  <a href="#colour">Colour</a><a href="#type">Type</a><a href="#space">Spacing, corners, shadows</a><a href="#envelope">Envelope parts</a><a href="#components">Components</a><a href="#states">States</a><a href="#voice">Voice</a><a href="#never">Never</a><a href="#later">Later</a>
+</nav>
+
+<section id="colour">
+  <h2 class="sec">Colour</h2>
+  <p class="lede">Green carries the brand, khadi carries the reading, gold and sindoor are accents. On a screen, roughly 60% khadi, 30% green, the rest gold and wax.</p>
+  <h3>Envelope greens</h3>
+  <div class="swatches">
+    <div class="sw"><i style="background:#173D2D"></i><div><b>green-800</b><br><code>#173D2D</code><br>Envelope, primary button, selected</div></div>
+    <div class="sw"><i style="background:#12301F"></i><div><b>green-900</b><br><code>#12301F</code><br>Inside lining</div></div>
+    <div class="sw"><i style="background:#0C2219"></i><div><b>green-950</b><br><code>#0C2219</code><br>Pressed, deep shade</div></div>
+    <div class="sw"><i style="background:#C9D5C4"></i><div><b>green-200</b><br><code>#C9D5C4</code><br>Soft text on green</div></div>
+  </div>
+  <h3>Foil</h3>
+  <div class="swatches">
+    <div class="sw"><i style="background:#E2C27A"></i><div><b>gold-300</b><br><code>#E2C27A</code><br>Gold text on green</div></div>
+    <div class="sw"><i style="background:#D1AA55"></i><div><b>gold-400</b><br><code>#D1AA55</code><br>Line art on green</div></div>
+    <div class="sw"><i style="background:#9A7628"></i><div><b>gold-600</b><br><code>#9A7628</code><br>Borders on paper</div></div>
+    <div class="sw"><i style="background:#74561A"></i><div><b>gold-ink</b><br><code>#74561A</code><br>Links, शगुन on paper</div></div>
+  </div>
+  <h3>Paper, wax, ink</h3>
+  <div class="swatches">
+    <div class="sw"><i style="background:#F7F1E5"></i><div><b>khadi-50</b><br><code>#F7F1E5</code><br>Card</div></div>
+    <div class="sw"><i style="background:#EEE5D3"></i><div><b>khadi-100</b><br><code>#EEE5D3</code><br>Linen page</div></div>
+    <div class="sw"><i style="background:#D8CAAE"></i><div><b>khadi-300</b><br><code>#D8CAAE</code><br>Dividers only</div></div>
+    <div class="sw"><i style="background:#7C1F26"></i><div><b>sindoor-700</b><br><code>#7C1F26</code><br>Wax seal, focus ring, errors</div></div>
+    <div class="sw"><i style="background:#EDB4AE"></i><div><b>lotus-300</b><br><code>#EDB4AE</code><br>Petals only</div></div>
+    <div class="sw"><i style="background:#2A241C"></i><div><b>ink-900</b><br><code>#2A241C</code><br>Text</div></div>
+    <div class="sw"><i style="background:#5C5243"></i><div><b>ink-600</b><br><code>#5C5243</code><br>Secondary text</div></div>
+  </div>
+  <h3>Roles</h3>
+  <table>
+    <tr><th>Token</th><th>Uses</th><th>For</th></tr>
+    <tr><td><code>--surface-page</code></td><td>khadi-100</td><td>Screen background (linen)</td></tr>
+    <tr><td><code>--surface-card</code></td><td>khadi-50</td><td>Cards, fields, tiles</td></tr>
+    <tr><td><code>--action-bg</code></td><td>green-800</td><td>Primary button, selected tile and pick</td></tr>
+    <tr><td><code>--border-control</code></td><td>gold-600</td><td>Every control outline (meets 3 : 1)</td></tr>
+    <tr><td><code>--text</code> / <code>--text-muted</code></td><td>ink-900 / ink-600</td><td>All reading text</td></tr>
+    <tr><td><code>--text-gold</code></td><td>gold-ink</td><td>Text buttons, the शगुन mark on paper</td></tr>
+    <tr><td><code>--seal</code> / <code>--focus</code></td><td>sindoor-700</td><td>Wax seal; keyboard focus ring</td></tr>
+  </table>
+  <h3>Pairs, measured against WCAG 2.1 AA</h3>
+  <p class="lede" style="margin-bottom:12px">Text needs 4.5 : 1, large text (24 px, or 19 px bold) and control edges need 3 : 1. Each pair is checked on both the card (khadi-50) and the page (khadi-100); the lower number is shown.</p>
+  <table>
+    <tr><th>Pair</th><th>Ratio</th><th>Use</th></tr>
+    <tr><td><span class="pair" style="background:#EEE5D3;color:#2A241C">ink-900 on khadi</span></td><td>12.3 : 1</td><td>All body text</td></tr>
+    <tr><td><span class="pair" style="background:#173D2D;color:#F7F1E5">khadi on green</span></td><td>10.7 : 1</td><td>Primary button, poster</td></tr>
+    <tr><td><span class="pair" style="background:#EEE5D3;color:#173D2D">green-800 on khadi</span></td><td>9.6 : 1</td><td>Focus ring, privacy note</td></tr>
+    <tr><td><span class="pair" style="background:#173D2D;color:#E2C27A">gold-300 on green</span></td><td>7.0 : 1</td><td>Gold text on green, focus ring on green</td></tr>
+    <tr><td><span class="pair" style="background:#EEE5D3;color:#5C5243">ink-600 on khadi</span></td><td>6.1 : 1</td><td>Secondary text</td></tr>
+    <tr><td><span class="pair" style="background:#EEE5D3;color:#74561A">gold-ink on khadi</span></td><td>5.4 : 1</td><td>Links, शगुन</td></tr>
+    <tr><td><span class="pair" style="background:#EEE5D3;color:#A3333A">sindoor-500 on khadi</span></td><td>5.4 : 1</td><td>Errors</td></tr>
+    <tr><td><span class="pair" style="background:#FFFCF6;color:#7E7361">ink-500 on field</span></td><td>4.5 : 1</td><td>Placeholder text (was 4.1, fixed)</td></tr>
+    <tr><td><span class="pair" style="background:#EEE5D3;color:#2A241C;border:1.25px solid #9A7628">gold-600 edge</span></td><td>3.4 : 1</td><td>Control outlines (needs 3 : 1)</td></tr>
+    <tr><td><span class="pair" style="background:#173D2D;color:#D1AA55">gold-400 on green</span></td><td>5.5 : 1</td><td>Line art; large gold text only</td></tr>
+  </table>
+  <p class="t-muted" style="font-size:var(--text-xs);margin-top:12px">Not for text or edges: khadi-300 (1.4 : 1, decorative rules only) and sindoor on green (1.2 : 1, which is why focus on green is gold).</p>
+</section>
+
+<section id="type">
+  <h2 class="sec">Type</h2>
+  <p class="lede">Three families, one job each. All cover Devanagari. The शगुन lettering in Rozha One is our signature: use it wherever the word shagun is the hero.</p>
+  <div class="spec">
+    <div class="meta"><b>Rozha One: the शगुन mark</b>The word शगुन on the arrive screen, the poster, the amount card, this page</div>
+    <div><div class="t-display" lang="hi" style="font-size:88px;line-height:1.4;color:var(--text-gold)">शगुन</div></div>
+  </div>
+  <div class="spec">
+    <div class="meta"><b>Rozha One: display</b>Couple names, screen questions</div>
+    <div><div class="t-display" style="font-size:var(--text-4xl)">Ananya &amp; Rohan</div><div class="t-display" style="font-size:var(--text-2xl);line-height:var(--leading-heading);margin-top:6px">Who is it from?</div></div>
+  </div>
+  <div class="spec">
+    <div class="meta"><b>Tiro Devanagari Hindi</b>Blessings and the couple's own words; italic for English</div>
+    <div><div class="t-blessing" style="font-size:var(--text-2xl);line-height:1.3">Thank you for being here.</div><div lang="hi" style="font-family:var(--font-display);font-size:var(--text-2xl);line-height:var(--leading-deva)">सदा सुखी रहो, सदा साथ रहो।</div></div>
+  </div>
+  <div class="spec">
+    <div class="meta"><b>Mukta 400 / 600 / 700</b>Everything you operate, and every amount</div>
+    <div><div style="font:700 48px/1 var(--font-ui)">₹1,501</div><div style="font-size:var(--text-lg);margin-top:10px">Your name (or your family's)<br><span lang="hi">आपका नाम</span></div></div>
+  </div>
+  <h3>Rules</h3>
+  <table>
+    <tr><td><b>Amounts are always Mukta 700.</b></td><td>Display serifs blur commas and ones (₹1,100 read as ₹I.IOO in tests).</td></tr>
+    <tr><td><b>The couple's names are the largest text on a screen</b></td><td>except where शगुन is the hero; then names drop to italic Tiro beneath it.</td></tr>
+    <tr><td><b>Never below 14 px.</b> Base is 17 px, labels included.</td><td>Elders read at arm's length. Sizes are in rem, so the phone's own text-size setting enlarges everything.</td></tr>
+    <tr><td><b>One ratio: ×1.2 (minor third) from 17.</b></td><td>Every size is a step on that scale. The old 16 px label size sat one pixel from body and is merged into 17.</td></tr>
+    <tr><td><b>Line height falls as size rises.</b></td><td>1.6 at 14, 1.55 for body, 1.3 for headings, 1.2 at 42 and up. Devanagari: 1.7 for body, 1.4 for the शगुन mark.</td></tr>
+  </table>
+  <h3>Scale (mobile)</h3>
+  <div class="scale">
+    <div><code>61</code><span class="t-display" style="font-size:var(--text-4xl);line-height:var(--leading-tight)">Names</span></div>
+    <div><code>42</code><span class="t-display" lang="hi" style="font-size:var(--text-3xl);line-height:var(--leading-deva-display)">शगुन</span></div>
+    <div><code>29</code><span class="t-display" style="font-size:var(--text-2xl);line-height:var(--leading-heading)">Screen question</span></div>
+    <div><code>24</code><span class="t-display" style="font-size:var(--text-xl);line-height:var(--leading-heading)">Card heading</span></div>
+    <div><code>20</code><span style="font-size:var(--text-lg);font-weight:600">Button, amount tile</span></div>
+    <div><code>17</code><span style="font-size:var(--text-md)">Body and labels, the default</span></div>
+    <div><code>14</code><span style="font-size:var(--text-xs)">Fine print, the floor</span></div>
+  </div>
+</section>
+
+<section id="space">
+  <h2 class="sec">Spacing, corners, shadows</h2>
+  <p class="lede">One 4-step scale, five named roles. Screens use the roles, never raw numbers, so "who is it from" and every other screen breathe the same way.</p>
+  <div class="space-row"><b>--space-inline</b><span>8</span><span><i style="width:8px"></i>Between tiles, picks, icon and label</span></div>
+  <div class="space-row"><b>--space-related</b><span>12</span><span><i style="width:12px"></i>Label to field, field to its helper</span></div>
+  <div class="space-row"><b>--space-group</b><span>24</span><span><i style="width:24px"></i>Between form groups (name, blessing)</span></div>
+  <div class="space-row"><b>--space-section</b><span>32</span><span><i style="width:32px"></i>Between sections; above the main button</span></div>
+  <div class="space-row"><b>--space-screen</b><span>24</span><span><i style="width:24px"></i>Left and right edge of every screen</span></div>
+  <h3>Corners: paper is nearly square, controls are soft</h3>
+  <div class="shapes">
+    <div class="shape"><div class="demo"><span style="border-radius:4px"></span></div><p><b>Paper, 4</b>. Envelope, card, poster and slip, because cut paper has crisp corners.</p></div>
+    <div class="shape"><div class="demo"><span style="border-radius:12px"></span></div><p><b>Control, 12</b>. Buttons, fields, app rows. One radius for all of them.</p></div>
+    <div class="shape"><div class="demo"><span style="border-radius:8px;width:56px;height:56px"></span></div><p><b>Inner, 8</b>. Things inside a control: icons, the coin tick, segments. Smaller than the outer corner so the curves stay concentric.</p></div>
+    <div class="shape"><div class="demo"><span style="border-radius:44px 44px 12px 12px;width:80px;height:84px"></span></div><p><b>Arch</b>. Amount tiles only: the mehrab shape in miniature.</p></div>
+    <div class="shape"><div class="demo"><span style="border-radius:999px;height:44px"></span></div><p><b>Pill</b>. Blessing picks only.</p></div>
+  </div>
+  <h3>Shadows: two, both like paper lying on linen</h3>
+  <p class="lede" style="margin-bottom:16px">Everything else is flat (<code>--shadow-none</code>). SVG shapes use the same two as <code>--drop-paper</code> and <code>--drop-envelope</code>. A third level for bottom sheets comes only if the sheet direction for the UPI page is chosen.</p>
+  <div class="shapes">
+    <div class="shape" style="box-shadow:none;background:transparent;padding:0"><div class="demo" style="height:120px;background:var(--khadi-100)"><span style="box-shadow:var(--shadow-paper);border:0;border-radius:4px"></span></div><p><b>--shadow-paper</b>. A card lying on linen. Cards, goal, slip.</p></div>
+    <div class="shape" style="box-shadow:none;background:transparent;padding:0"><div class="demo" style="height:120px;background:var(--khadi-100)"><span style="box-shadow:var(--shadow-envelope);border:0;border-radius:4px;background:var(--green-800)"></span></div><p><b>--shadow-envelope</b>. Heavier: the envelope and the poster.</p></div>
+    <div class="shape" style="box-shadow:none;background:transparent;padding:0"><div class="demo" style="height:120px"><button class="btn btn-primary" style="width:160px">Press me</button></div><p><b>Press</b>. Every pressable shrinks to 0.97 while held. No hover glow, no coloured shadows.</p></div>
+  </div>
+</section>
+
+<section id="envelope">
+  <h2 class="sec">Envelope parts </h2>
+  <p class="lede">The envelope is the interface: opening, filling and sealing are the steps. These are the reusable parts. The art is Lotus pond, painted from museum paintings (see art/sources.md).</p>
+  <div class="parts">
+    <div class="part"><div class="demo"><img src="../art/looks/a-envelope.webp" width="220" height="110" alt="" style="border-radius:4px"></div>
+      <p><b style="color:var(--khadi-50)">Body.</b> Green paper, foil rule, painted lotuses rising from a pond.</p></div>
+    <div class="part"><div class="demo"><svg width="220" height="90" viewBox="0 0 300 110" aria-hidden="true">
+      <path class="e-flap" d="M0 0H300V14C282 32 236 50 190 58C171 61 160 80 150 100C140 80 129 61 110 58C64 50 18 32 0 14Z"/>
+      <path class="e-edge" d="M0 14C18 32 64 50 110 58C129 61 140 80 150 100C160 80 171 61 190 58C236 50 282 32 300 14"/></svg></div>
+      <p><b style="color:var(--khadi-50)">Ogee flap.</b> Its point is where the seal lands.</p></div>
+    <div class="part"><div class="demo"><svg width="200" height="100" aria-hidden="true"><rect width="200" height="100" rx="4" fill="url(#lining)"/></svg></div>
+      <p><b style="color:var(--khadi-50)">Lining.</b> Seen only when the flap is open.</p></div>
+    <div class="part light"><div class="demo"><svg width="90" height="90" viewBox="0 0 60 60" aria-hidden="true"><use href="#seal"/><image href="../art/looks/a-seal.webp" x="13" y="13" width="34" height="34"/></svg></div>
+      <p><b style="color:var(--text)">Wax seal.</b> Sindoor wax pressed with a gold flower. Never initials.</p></div>
+    <div class="part light"><div class="demo"><svg width="200" height="70" viewBox="0 0 312 90" aria-hidden="true">
+      <path d="M0 90V60C0 40 40 30 80 26C120 22 140 12 156 0C172 12 192 22 232 26C272 30 312 40 312 60V90Z" fill="#F7F1E5"/>
+      <path d="M8 90V62C8 46 44 37 82 33C120 29 142 20 156 9C170 20 192 29 230 33C268 37 304 46 304 62V90" fill="none" stroke="#9A7628" stroke-width="1.25"/></svg></div>
+      <p><b style="color:var(--text)">Mehrab card.</b> The khadi card that rises out; forms live on it.</p></div>
+    <div class="part"><div class="demo"><svg width="220" height="60" viewBox="0 0 360 70" aria-hidden="true">
+      <clipPath id="pk"><path d="M0 12C70 16 130 22 180 36C230 22 290 16 360 12V70H0Z"/></clipPath><image href="../art/looks/a-pocket.webp" y="2" width="360" height="70" preserveAspectRatio="xMidYMid slice" clip-path="url(#pk)"/>
+      <path class="e-edge" d="M0 12C70 16 130 22 180 36C230 22 290 16 360 12"/></svg></div>
+      <p><b style="color:var(--khadi-50)">Pocket.</b> The envelope's front edge at the bottom of card screens.</p></div>
+  </div>
+</section>
+
+<section id="components">
+  <h2 class="sec">Components <span class="prov">Provisional, add or remove freely</span></h2>
+  <p class="lede">Live, from <code>components.css</code>. Tap them.</p>
+  <div class="comp-grid">
+    <div class="comp" style="display:grid;gap:10px">
+      <button class="btn btn-primary">Give shagun</button>
+      <button class="btn btn-secondary">They've paid, seal my envelope</button>
+      <button class="btn btn-text">Type another amount</button>
+      <div class="lbl"><b>Buttons.</b> Primary (one per screen, double foil rule), secondary, text.</div>
+    </div>
+    <div class="comp">
+      <div class="amount-tiles" data-group>
+        <button class="amount-tile" aria-pressed="false">₹100</button>
+        <button class="amount-tile" aria-pressed="true">₹500</button>
+        <button class="amount-tile" aria-pressed="false">₹1,000</button>
+      </div>
+      <div class="lbl"><b>Amount tiles.</b> Arch-topped. Round amounts; nothing pre-picked high. Selected is shown by the green fill alone, no dot.</div>
+    </div>
+    <div class="comp">
+      <button class="coin-row" aria-pressed="true" data-toggle>
+        <svg class="coin"><use href="#coin"/></svg>
+        <span><span class="t">Add the ₹1 coin</span><span class="s">So the blessing never ends at zero.</span></span>
+        <span class="sw"><svg width="14" height="14"><use href="#tick"/></svg></span>
+      </button>
+      <div class="lbl"><b>₹1 coin row.</b> On by default; tap to remove.</div>
+    </div>
+    <div class="comp">
+      <div class="field"><label for="n2">Your name <small>(or your family's)</small></label><input id="n2" placeholder="e.g. The Sharma family"></div>
+      <label class="check"><input type="checkbox" checked> Show my name to other guests</label>
+      <div class="lbl"><b>Field and checkbox.</b> The label says who will see the answer.</div>
+    </div>
+    <div class="comp">
+      <div class="picks" data-group>
+        <button class="pick" lang="hi" aria-pressed="true">सदा सुखी रहो</button>
+        <button class="pick" aria-pressed="false">Happy married life</button>
+        <button class="pick" aria-pressed="false">My own words</button>
+      </div>
+      <div class="lbl"><b>Blessing picks.</b> One tap; optional.</div>
+    </div>
+    <div class="comp">
+      <p class="private"><svg width="16" height="16"><use href="#lock"/></svg>Only Ananya &amp; Rohan see the amount.</p>
+      <div class="lbl"><b>Privacy note.</b> Sits right under the amount, where the worry happens.</div>
+    </div>
+    <div class="comp">
+      <div class="goal">
+        <div class="window" aria-hidden="true"><div class="fill" style="height:62%"></div><div class="mine" style="bottom:62%"></div></div>
+        <!-- unslop-anything-ignore invented-stat -->
+        <div><p class="g-t">Toward our first home</p><p class="g-s"><b>63%</b> there, with your shagun</p></div>
+      </div>
+      <div class="lbl"><b>Goal card.</b> Percent only, never rupees. Shown after giving, not before.</div>
+    </div>
+    <div class="comp">
+      <p class="payee" style="margin:0 0 12px">to Ananya &amp; Rohan<b>ananyarohan@okhdfc</b></p>
+      <div style="display:grid;gap:8px">
+        <button class="app"><img src="../art/upi/gpay.svg" alt="Google Pay" style="height:23px"></button>
+        <button class="app"><img src="../art/upi/phonepe.svg" alt="PhonePe" style="height:25px"></button>
+      </div>
+      <div class="lbl"><b>Payee line and UPI app row.</b> The UPI ID gets its own line, never joined with a dot. Rows carry the app name only, no arrow. Letter tiles are placeholders for the real app icons.</div>
+    </div>
+  </div>
+  <script>
+    document.querySelectorAll('[data-group]').forEach(g => g.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      g.querySelectorAll('button').forEach(c => c.setAttribute('aria-pressed', c === b));
+    }));
+    document.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () =>
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
+  </script>
+</section>
+
+<section id="states">
+  <h2 class="sec">States</h2>
+  <p class="lede">Every pressable component shares these states, set once in <code>components.css</code>.</p>
+  <table>
+    <tr><th>State</th><th>How it looks</th><th>Rule</th></tr>
+    <tr><td><b>Rest</b></td><td>Khadi fill, gold-600 edge</td><td>Edge always 3 : 1 against the page</td></tr>
+    <tr><td><b>Pressed</b></td><td>Shrinks to 0.97; primary darkens to green-950</td><td>Off when the phone asks for reduced motion</td></tr>
+    <tr><td><b>Selected</b></td><td>Green fill, khadi or gold text</td><td>Fill alone, no dot or tick beside it</td></tr>
+    <tr><td><b>Focus</b></td><td>2.5 px green ring, 3 px gap; gold ring on green surfaces</td><td>Keyboard only (<code>:focus-visible</code>). Never sindoor, so it never looks like an error</td></tr>
+    <tr><td><b>Disabled</b></td><td>khadi-300 fill, ink-600 text, no edge</td><td>Label stays readable; avoid disabling, say what is missing instead</td></tr>
+    <tr><td><b>Error</b> (fields)</td><td>Sindoor edge plus a sindoor line under the field</td><td>Message says what to do; colour is never the only signal</td></tr>
+    <tr><td><b>Hover</b></td><td>Lighter khadi fill</td><td>Only on devices with a real pointer, so it never sticks on a phone</td></tr>
+  </table>
+  <div class="comp-grid" style="margin-top:24px">
+    <div class="comp">
+      <div class="field"><label for="e1">Your name</label><input id="e1" aria-invalid="true" aria-describedby="e1m" value=""><p class="error" id="e1m">Write a name so the couple knows who blessed them.</p></div>
+      <div class="lbl"><b>Field, error.</b></div>
+    </div>
+    <div class="comp" style="display:grid;gap:10px;align-content:start">
+      <button class="btn btn-primary" disabled>Pay ₹501 by UPI</button>
+      <div class="lbl"><b>Button, disabled.</b> Tab through this page to see focus rings.</div>
+    </div>
+  </div>
+</section>
+
+<section id="voice">
+  <h2 class="sec">Voice</h2>
+  <p class="lede">We talk like a family elder at the shagun table: warm and short, and we offer rather than ask. Hindi sits beside English at the same size.</p>
+  <table class="say">
+    <tr><th>Say</th><th>Not</th><th>Why</th></tr>
+    <tr><td>Bless us with shagun, the easy way.</td><td>Send money here</td><td>An offer at the venue, never a request</td></tr>
+    <tr><td>Give shagun</td><td>Pay now, Donate</td><td>The word guests already use</td></tr>
+    <tr><td>Pay ₹501 by UPI</td><td>Continue</td><td>Names the amount and what happens next</td></tr>
+    <tr><td>Only Ananya &amp; Rohan see the amount.</td><td>Your data is secure</td><td>Answers the exact worry: being judged for ₹101</td></tr>
+    <tr><td>Paid? Seal your envelope.</td><td>Payment successful ✓</td><td>We can't see the bank, so we don't claim to</td></tr>
+    <tr><td>Sealed with love</td><td>Sent, Payment received</td><td>Names what the guest did, not what we can't check</td></tr>
+    <tr><td>No app to download, no sign-up.</td><td>About 20 seconds, Takes just a minute</td><td>Only facts we can stand behind; no timings nobody measured</td></tr>
+    <tr><td>UPI didn't open? Try again</td><td>Error: transaction failed</td><td>Says what to do, no blame</td></tr>
+    <tr><td>Blessing</td><td>Message, note</td><td>It's what the words are</td></tr>
+    <tr><td>Toward our first home</td><td>Fund, campaign, target</td><td>Crowdfunding words make guests feel solicited</td></tr>
+  </table>
+</section>
+
+<section id="never">
+  <h2 class="sec">Never</h2>
+  <p class="lede">These make any screen look template-made. Every new screen is checked against this list.</p>
+  <table>
+    <tr><td><b>No decorative dots</b></td><td>A dot must mean a status the user acts on. Selection is shown by fill.</td></tr>
+    <tr><td><b>No arrows glued to labels</b></td><td>No "›" or "→" after a button or row; the label says where it goes.</td></tr>
+    <tr><td><b>No middle-dot meta</b></td><td>"A · B" becomes two lines.</td></tr>
+    <tr><td><b>No em dashes in interface copy</b></td><td>Use a full stop or a comma.</td></tr>
+    <tr><td><b>No unmeasured claims</b></td><td>No timings, counts or "trusted by" unless we measured them. Sample data is labelled as sample.</td></tr>
+    <tr><td><b>No success we can't see</b></td><td>We never hold the money, so we never say "sent" or "received". We say what the guest did.</td></tr>
+    <tr><td><b>No fake logos</b></td><td>Real app icons, or a placeholder marked as one.</td></tr>
+    <tr><td><b>No reassurance under every button</b></td><td>One honest line where the worry happens (the privacy note under the amount), nowhere else.</td></tr>
+    <tr><td><b>No tracked capitals, no one-word accent in headings</b></td><td>Sentence case; the शगुन mark is the only display flourish.</td></tr>
+    <tr><td><b>No gradients, glows or glass</b></td><td>Paper and foil only: two shadows, gold as a line.</td></tr>
+  </table>
+</section>
+
+<section id="later">
+  <h2 class="sec">Later</h2>
+  <p class="lede">These wait until the screens settle; v0 leaves them out on purpose.</p>
+  <ul class="later">
+    <li><b>Ornaments and illustration.</b> Current line art is a placeholder; real art (commissioned or supplied) comes later.</li>
+    <li><b>Motion.</b> Rules get written once screens settle.</li>
+    <li><b>Print and QR.</b> v0 is a plain QR with one line under it; AI-art QR in v2 or v3.</li>
+    <li><b>Pay-by-UPI screen.</b> Directions in <a href="../screens/upi-options.html">upi-options.html</a>.</li>
+  </ul>
+</section>
+
+<footer>Shagun design system v0, 16 December 2026. Files: <code>tokens.css</code>, <code>components.css</code>. Screens: <a href="../screens/guest-flow-v4.html">guest flow</a>. Sample couple, not real people.</footer>
+</main>
+</body>
+</html>

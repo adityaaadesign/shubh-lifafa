@@ -1,0 +1,29 @@
+# Installed or built again when needed
+node_modules/
+.next/
+.vercel/
+__pycache__/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+# The first site, made by design/build-site.py (retired; web/ is the source now)
+/site/
+
+# Film: frames, clips and working files, made again by the scripts in design/film
+/design/film/frames*/
+/design/film/clips/
+/design/film/out/
+/design/film/shots/
+/web/shots/
+
+# Other people's work: kept on this computer only
+/design/inspo/
+/design/film/sounds/
+/case-study-kit/
+/.claude/skills/
+/.agents/
+
+# Notes from review tools
+/.impeccable/
+/.unslop-anything/
+/anti-slop/

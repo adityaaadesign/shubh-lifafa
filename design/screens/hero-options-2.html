@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envelope hero options: Shubh Lifafa</title>
+<link rel="stylesheet" href="../system/components.css">
+<link rel="stylesheet" href="../system/hero-options-2.css">
+</head>
+<body>
+<!-- Opened normally: the chooser, a bar and a frame. With ?h= : one hero, full screen. -->
+
+<div class="choose" hidden>
+  <iframe title="The hero you picked" id="view"></iframe>
+  <form class="tray" onsubmit="return false">
+    <fieldset><legend>Hero</legend>
+      <label><input type="radio" name="h" value="1" checked><span>1 Open envelope</span></label>
+      <label><input type="radio" name="h" value="2"><span>2 Three envelopes</span></label>
+      <label><input type="radio" name="h" value="3"><span>3 Envelopes with names</span></label>
+      <label><input type="radio" name="h" value="4"><span>4 Cream envelope in the pond</span></label>
+    </fieldset>
+    <fieldset><legend>Sign in</legend>
+      <label><input type="radio" name="b" value="a" checked><span>A Just the words</span></label>
+      <label><input type="radio" name="b" value="b"><span>B Solid</span></label>
+      <label><input type="radio" name="b" value="c"><span>C Soft</span></label>
+      <label><input type="radio" name="b" value="d"><span>D With a lotus</span></label>
+    </fieldset>
+    <fieldset><legend>Screen</legend>
+      <label><input type="radio" name="s" value="wide" checked><span>Computer</span></label>
+      <label><input type="radio" name="s" value="phone"><span>Phone</span></label>
+    </fieldset>
+  </form>
+</div>
+
+<div class="hero" hidden>
+  <header class="nav">
+    <a class="logo" href="#top"><b lang="hi">शुभ लिफ़ाफ़ा</b><span>Shubh Lifafa</span></a>
+    <a class="enter" href="couple-setup.html#c6" target="_top"><img src="../art/looks/a-centre.webp" width="320" height="320" alt="">Sign in</a>
+  </header>
+  <main id="top">
+    <div class="text">
+      <h1>Every blessing, <br>with a name on it</h1>
+      <p>Put our QR at your wedding. Guests scan it, send shagun by UPI and write a blessing.</p>
+      <a class="btn btn-primary" href="couple-setup.html" target="_top">Make our envelope</a>
+    </div>
+
+    <div class="art open" data-for="1">
+      <img src="../art/looks/h-open-back.webp" width="1500" height="1500" alt="">
+      <div class="card"><b>The Sharma family</b><span lang="hi">सदा सुखी रहो</span></div>
+      <img src="../art/looks/h-open-front.webp" width="1500" height="1500" alt="">
+    </div>
+
+    <div class="art three" data-for="2">
+      <img src="../art/looks/h-env-cream.webp" width="1500" height="960" alt="">
+      <img src="../art/looks/h-env-gold.webp" width="1500" height="960" alt="">
+      <img src="../art/looks/h-env-green.webp" width="1500" height="960" alt="A green envelope with painted lotuses, a gold flap and a red wax seal, with a cream and a gold one behind it">
+    </div>
+
+    <ul class="art named" data-for="3" aria-label="Examples of envelopes from guests">
+      <li><b>Rekha Mausi</b><span lang="hi">दूधो नहाओ, पूतो फलो</span></li>
+      <li class="gold"><b>Dadi and Dadu</b><span lang="hi">जुग जुग जियो</span></li>
+      <li><b>The Sharma family</b><span lang="hi">सदा सुखी रहो</span></li>
+      <li class="cream"><b>Imran &amp; Sana</b><span>Mubarak ho!</span></li>
+      <li><b>Office friends</b><span>Come back soon!</span></li>
+      <li class="cream"><b>The Patil family</b><span lang="mr">खूप खूप शुभेच्छा</span></li>
+      <li><b>Meera Bua</b><span lang="hi">सुखी रहो</span></li>
+      <li class="gold"><b>Kabir</b><span>So happy for you two</span></li>
+      <li><b>The Iyer family</b><span>Wishing you joy</span></li>
+      <li class="cream"><b>Nana and Nani</b><span lang="hi">खूब खुश रहो</span></li>
+    </ul>
+
+    <div class="art single" data-for="4">
+      <img src="../art/looks/h-env-cream.webp" width="1500" height="960" alt="A cream envelope with painted lotuses, a gold flap and a red wax seal">
+    </div>
+  </main>
+</div>
+
+<script>
+(() => {
+  const q = new URLSearchParams(location.search), $ = s => document.querySelector(s);
+  if (q.has("h")) {
+    const n = (q.get("h").match(/^[1-4]$/) || ["1"])[0], e = $(".hero");
+    document.querySelectorAll("[data-for]").forEach(a => { if (a.dataset.for !== n) a.remove(); });
+    e.className = `hero e${n} in-${(q.get("b") || "a").match(/^[a-d]$/) || "a"}`; e.hidden = false; return;
+  }
+  document.documentElement.classList.add("chooser"); $(".choose").hidden = false;
+  for (const [k, v] of new URLSearchParams(location.hash.slice(1))) { const i = document.querySelector(`input[name="${CSS.escape(k)}"][value="${CSS.escape(v)}"]`); if (i) i.checked = true; }
+  const v = $("#view");
+  function show() {
+    const f = new FormData($(".tray")), u = `?h=${f.get("h")}&b=${f.get("b")}`;
+    v.classList.toggle("narrow", f.get("s") === "phone");
+    if (v.dataset.u !== u) { v.dataset.u = u; v.contentWindow.location.replace(location.pathname + u); }
+    history.replaceState(null, "", `#h=${f.get("h")}&b=${f.get("b")}&s=${f.get("s")}`);
+  }
+  $(".tray").addEventListener("change", show); show();
+})();
+</script>
+</body>
+</html>

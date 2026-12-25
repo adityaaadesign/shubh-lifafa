@@ -1,0 +1,220 @@
+/* Shagun components v0 (2026-12-16): built only from tokens.css. Provisional: add or remove freely. */
+@import url("tokens.css");
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* ── Phone frame (mock only) ───────────────────────── */
+.phone {
+  position: relative; width: 402px; height: 874px; flex: none;
+  border-radius: 55px; overflow: hidden;
+  background:
+    repeating-linear-gradient(90deg, rgba(92,82,67,.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, rgba(92,82,67,.03) 0 1px, transparent 1px 4px),
+    var(--surface-page);
+  color: var(--text); font-family: var(--font-ui); font-size: var(--text-md);
+  line-height: var(--leading-body);
+  box-shadow: 0 0 0 10px #0a1a13, 0 30px 60px -20px rgba(0,0,0,.6);
+}
+/* Phone frame = iPhone 17 / 17 Pro: 402 x 874 pt, 54 pt status bar, 34 pt bottom safe area
+   with the home indicator. Use these numbers everywhere a phone screen is drawn. */
+.phone::after { content: ""; position: absolute; left: 50%; bottom: 8px; width: 139px; height: 5px; margin-left: -69.5px;
+  border-radius: 3px; background: #000; z-index: 5; pointer-events: none; }
+.phone.on-dark-bottom::after { background: #fff; }
+
+/* iOS status bar, rebuilt to Apple's iPhone 17 / 17 Pro measurements (54pt bar, Dynamic Island
+   126x37 at 11pt from the top, 17pt semibold time centred in the left ear). OS chrome, not Shagun UI,
+   so it uses system black and the system font. The official artwork lives in Apple's iOS UI kit. */
+.phone .status {
+  height: 54px; flex: none; display: grid; grid-template-columns: 1fr 126px 1fr; align-items: center;
+  padding-top: 6px; color: #000;
+  font: 600 17px/1 -apple-system, "SF Pro Text", "SF Pro", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: -0.4px; font-variant-numeric: tabular-nums;
+}
+.phone .status .time { justify-self: center; padding-left: 6px; }
+.phone .status .island { height: 37px; border-radius: 19px; background: #000; }
+.phone .status .sys { justify-self: center; display: flex; align-items: center; gap: 7px; padding-right: 4px; }
+.phone .status svg { display: block; fill: currentColor; }
+
+/* ── Envelope ──────────────────────────────────────── */
+.envelope { display: block; width: 300px; height: auto; overflow: visible;
+  filter: var(--drop-envelope); }
+.envelope .art { color: var(--foil); }
+
+/* ── Card with mehrab top ──────────────────────────── */
+.card { position: relative; width: calc(100% - 2 * var(--space-screen)); margin: 0 auto;
+  filter: var(--drop-paper); }
+.card .arch { display: block; width: 100%; height: auto; margin-bottom: -1px; }
+.card .body { position: relative; background: var(--surface-card);
+  padding: 0 var(--s-5) var(--s-5); border-radius: 0 0 var(--radius-envelope) var(--radius-envelope); }
+.card .body::before { content: ""; position: absolute; inset: 0 8px 8px;
+  border: var(--hairline) solid var(--foil-hairline); border-top: 0;
+  border-radius: 0 0 var(--radius-paper) var(--radius-paper); pointer-events: none; }
+.card .body > * { position: relative; }
+
+/* ── Type roles ────────────────────────────────────── */
+.t-display { font-family: var(--font-display); font-weight: 400; line-height: var(--leading-tight); }
+.t-blessing { font-family: var(--font-blessing); font-style: italic; }
+.t-deva { font-family: var(--font-display); line-height: var(--leading-deva-display); }
+.t-muted { color: var(--text-muted); }
+.t-gold { color: var(--text-gold); }
+
+/* ── Amount chips ──────────────────────────────────── */
+.chips { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
+.chip {
+  min-height: 56px; border-radius: var(--radius-chip);
+  border: var(--hairline) solid var(--border-control); background: transparent;
+  font-family: var(--font-ui); font-weight: 700; font-size: var(--text-lg); color: var(--text);
+  display: flex; align-items: center; justify-content: center; gap: var(--space-inline);
+  transition: background var(--dur-tap) var(--ease-paper), transform var(--dur-tap) var(--ease-paper);
+}
+.chip:active { transform: scale(var(--press-scale)); }
+.chip[aria-pressed="true"] { background: var(--selected-bg); color: var(--selected-text);
+  border-color: var(--selected-bg); }
+/* Focus: every interactive component, keyboard only. Gold ring on green surfaces. */
+:is(.chip, .btn, .field input, .amount-tile, .coin-row, .pick, .check input, .app, a):focus-visible {
+  outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.on-dark :focus-visible { outline-color: var(--focus-on-dark); }
+
+/* Disabled: every button-like component. Contrast is exempt, but the label stays readable. */
+:is(.btn, .amount-tile, .pick, .app, .chip):disabled,
+:is(.btn, .amount-tile, .pick, .app, .chip)[aria-disabled="true"] {
+  background: var(--action-bg-disabled); color: var(--action-text-disabled); border-color: transparent;
+  box-shadow: none; transform: none; cursor: not-allowed; }
+
+/* Hover only where there is a real pointer, never sticky on phones */
+@media (hover: hover) and (pointer: fine) {
+  :is(.amount-tile, .pick, .app, .chip, .btn-secondary):not([aria-pressed="true"]):not(:disabled):hover { background: var(--khadi-0); }
+  .btn-primary:not(:disabled):hover { background: var(--green-900); }
+  .btn-text:hover { color: var(--text); }
+}
+
+/* ── Fields ────────────────────────────────────────── */
+.field { display: grid; gap: var(--s-2); }
+.field label { font-size: var(--text-sm); font-weight: 600; color: var(--text); }
+.field label small { font-weight: 400; color: var(--text-muted); font-size: var(--text-sm); }
+.field input {
+  display: block; width: 100%; min-height: var(--tap-min); border-radius: var(--radius-field);
+  border: var(--hairline) solid var(--border-control); background: var(--surface-field);
+  padding: 0 var(--s-3); font: inherit; color: var(--text);
+}
+.field input::placeholder { color: var(--text-placeholder); opacity: 1; }
+.field input[aria-invalid="true"] { border-color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger); }
+.field .error { margin: 0; font-size: var(--text-xs); line-height: var(--leading-small); color: var(--danger); font-weight: 600; }
+.field.amount input { font-weight: 700; font-size: var(--text-lg); padding-left: 34px; }
+.field.amount .prefix-box { position: relative; }
+.field.amount .prefix-box::before { content: "₹"; position: absolute; left: 13px; top: 50%;
+  transform: translateY(-52%); font-weight: 700; font-size: var(--text-lg); color: var(--text-muted); }
+
+/* ── Buttons ───────────────────────────────────────── */
+.btn {
+  min-height: var(--btn-h); width: 100%; border-radius: var(--radius-button); border: 0;
+  font-family: var(--font-ui); font-size: var(--text-lg); font-weight: 600;
+  display: flex; align-items: center; justify-content: center; gap: var(--s-2);
+  transition: transform var(--dur-tap) var(--ease-paper), background var(--dur-tap);
+}
+.btn:active { transform: scale(var(--press-scale)); }
+.btn-primary { background: var(--action-bg); color: var(--action-text);
+  box-shadow: inset 0 0 0 1px rgba(209,170,85,.55), inset 0 0 0 4px var(--action-bg), inset 0 0 0 5px rgba(209,170,85,.35); }
+.btn-primary:active { background: var(--action-bg-pressed); }
+.btn-secondary { background: transparent; color: var(--text);
+  border: var(--hairline) solid var(--border-control); }
+.btn-text { background: none; color: var(--text-gold); min-height: var(--tap-min);
+  text-decoration: underline; text-underline-offset: 4px; font-size: var(--text-md); }
+/* Small text link: secondary help under a primary button. Smaller type, same 48px target. */
+.btn-text.btn-small { font-size: var(--text-xs); padding-inline: var(--s-2); }
+
+/* ── Amount tiles (arch-topped) ────────────────────── */
+.amount-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-inline); }
+.amount-tile { height: 92px; border-radius: var(--radius-arch);
+  border: var(--hairline) solid var(--border-control); background: var(--surface-card);
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 0 20px;
+  font: 700 var(--text-lg) var(--font-ui); color: var(--text);
+  transition: transform var(--dur-tap) var(--ease-paper), background var(--dur-tap); }
+.amount-tile:active { transform: scale(var(--press-scale)); }
+.amount-tile[aria-pressed="true"] { background: var(--green-800); border-color: var(--green-800); color: var(--khadi-50);
+  box-shadow: inset 0 0 0 3px var(--green-800), inset 0 0 0 4px rgba(209,170,85,.7); }
+
+/* ── ₹1 coin row ───────────────────────────────────── */
+.coin-row { display: flex; gap: var(--space-related); align-items: center; width: 100%; padding: var(--s-3);
+  border-radius: var(--radius-control); border: var(--hairline) dashed var(--foil-hairline); background: rgba(247,241,229,.7);
+  text-align: left; color: var(--text); font: inherit; }
+.coin-row .coin { width: 46px; height: 46px; flex: none; }
+.coin-row .t { font-weight: 600; font-size: var(--text-md); line-height: 1.25; display: block; }
+.coin-row .s { display: block; font-size: var(--text-xs); line-height: var(--leading-small); color: var(--text-muted); }
+.coin-row .sw { margin-left: auto; width: 24px; height: 24px; border-radius: var(--radius-paper); flex: none; display: grid; place-items: center;
+  background: var(--green-800); }
+.coin-row[aria-pressed="false"] .sw { background: var(--surface-card); box-shadow: inset 0 0 0 1.25px var(--border-control); }
+.coin-row[aria-pressed="false"] .sw svg { display: none; }
+
+/* ── Blessing picks (pills) ────────────────────────── */
+.picks { display: flex; flex-wrap: wrap; gap: var(--space-inline); }
+.pick { min-height: var(--tap-min); border-radius: var(--radius-pill); border: var(--hairline) solid var(--border-control);
+  background: var(--surface-card); padding: 0 var(--s-4); font: 500 var(--text-md) var(--font-ui); color: var(--text);
+  transition: transform var(--dur-tap) var(--ease-paper); }
+.pick:active { transform: scale(var(--press-scale)); }
+.pick[lang="hi"] { font-family: var(--font-display); font-weight: 400; }
+.pick[aria-pressed="true"] { background: var(--green-800); border-color: var(--green-800); color: var(--khadi-50); }
+
+/* ── Checkbox ──────────────────────────────────────── */
+.check { display: flex; align-items: center; gap: var(--s-3); min-height: var(--tap-min); font-size: var(--text-md); }
+.check input { width: 22px; height: 22px; accent-color: var(--green-800); margin: 0; flex: none; }
+
+/* ── Privacy note ──────────────────────────────────── */
+.private { display: flex; gap: var(--s-2); align-items: flex-start; margin: 0; padding: var(--s-2) var(--s-3); border-radius: var(--radius-inner);
+  background: var(--surface-note); color: var(--green-800); font-size: var(--text-xs); line-height: var(--leading-small); }
+.private svg { flex: none; margin-top: 1px; }
+
+/* ── Goal card (dream progress, % only) ────────────── */
+.goal { display: flex; gap: var(--s-4); align-items: center; text-align: left; background: var(--surface-card);
+  border: var(--hairline) solid var(--rule); border-radius: var(--radius-paper); padding: var(--s-3) var(--s-4); box-shadow: var(--shadow-paper); }
+.goal .window { width: 52px; height: 68px; flex: none; position: relative; border-radius: 999px 999px var(--radius-paper) var(--radius-paper);
+  overflow: hidden; background: var(--khadi-100); border: var(--hairline) solid var(--foil-hairline); }
+.goal .fill { position: absolute; left: 0; right: 0; bottom: 0; background: var(--green-800); }
+.goal .mine { position: absolute; left: 0; right: 0; height: 4px; background: var(--sindoor-500); }
+.goal .g-t { font-family: var(--font-display); font-size: var(--text-lg); line-height: var(--leading-heading); margin: 0; color: var(--text); }
+.goal .g-s { font-size: var(--text-xs); line-height: var(--leading-small); color: var(--text-muted); margin: 3px 0 0; }
+.goal .g-s b { color: var(--green-800); }
+
+/* ── UPI app row ───────────────────────────────────────
+   Label only: no chevron. Icon slot holds the real app icon (letter tile is a placeholder). */
+.app { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: 60px; padding: 0 16px;
+  border-radius: var(--radius-control); border: var(--hairline) solid var(--border-control); background: var(--surface-card);
+  font: 600 var(--text-md) var(--font-ui); color: var(--text); text-align: left;
+  transition: transform var(--dur-tap) var(--ease-paper); }
+.app:active { transform: scale(var(--press-scale)); }
+.app i { width: 34px; height: 34px; border-radius: var(--radius-inner); display: grid; place-items: center; flex: none;
+  font: 700 var(--text-xs) var(--font-ui); font-style: normal; color: var(--khadi-50); }
+
+/* ── Pick a UPI app (iPhone) ── */
+.apps { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-inline); width: 100%; }
+.apps[hidden] { display: none; } .apps .btn { min-height: 52px; text-decoration: none; background: var(--khadi-0); } .apps img { display: block; width: auto; }
+
+/* ── Payee line: who receives, then the UPI ID on its own line (no middle dot) ── */
+.payee { text-align: center; color: var(--text-muted); font-size: var(--text-sm); margin: var(--s-2) 0 0; line-height: var(--leading-body); }
+.payee b { display: block; color: var(--text); font-weight: 600; }
+
+/* ── Envelope front (couple setup) ─────────────────────
+   The addressed side of the lifafa. It fills in as the couple answers: names and date are
+   written on, then the ₹1 coin is stuck on once the UPI ID is checked. Text is HTML so long names wrap. */
+.env-front { position: relative; width: 100%; aspect-ratio: 2 / 1; border-radius: var(--radius-envelope); overflow: hidden; container-type: inline-size;
+  background: var(--surface-envelope) url("../art/looks/a-envelope.webp") center / 100% 100%; color: var(--text-on-envelope); box-shadow: var(--shadow-envelope);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 21% 13%; } /* the pond keeps the bottom; cqw below = % of the clear middle */
+.env-front > *:not(.coin) { position: relative; margin: 0; }
+.env-front :is(.word, .names, .date) { font-family: var(--font-display); }
+.env-front .word { font-size: 11cqw; line-height: var(--leading-deva-display); color: var(--gold-300); }
+.env-front .names { font-size: 11.6cqw; line-height: var(--leading-tight); max-width: 100%; overflow-wrap: anywhere; }
+/* Over 20 characters in total: step down so both names fit on two lines */
+.env-front .names.long { font-size: 8.4cqw; }
+.env-front .date { font-size: max(0.875rem, 7cqw); line-height: var(--leading-body); color: var(--khadi-100); }
+.env-front .coin { position: absolute; top: var(--s-3); right: var(--s-3); width: 40px; height: 40px; }
+/* Not filled in yet: a dashed rule where the names and date will be written */
+.env-front .blank { border-bottom: 1.5px dashed var(--gold-400); height: var(--s-5); width: 60%; }
+.env-front .blank.short { width: 36%; }
+
+/* ── Phones ── */
+@media (max-width: 599px) {
+  .field input, .find input { font-size: 1rem; } .amount-tile { height: 78px; padding-bottom: 16px; } .coin-row .coin { width: 38px; height: 38px; }
+}
+
+/* ── Field helper: one line under a field, before any error ── */
+.field .hint { margin: 0; font-size: var(--text-xs); line-height: var(--leading-small); color: var(--text-muted); }

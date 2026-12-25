@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shagun: amount picker, round 2 (the ₹1 coin)</title>
+<link rel="stylesheet" href="../system/fonts-v2/fonts.css">
+<style>
+  :root {
+    --page: #EDF0E6; --ivory: #FBF6EE; --sage: #A8B49A; --sage-deep: #4E5D43; --blush: #EBB7B3; --blush-50: #F7E3E0;
+    --rose: #9E3B4E; --gold: #B8923F; --gold-ink: #7A5C1E; --ink: #2E2A22; --muted: #615A4C; --border: #7E8B6E;
+    --f-display: "Bodoni Moda", "Noto Serif Devanagari", serif;
+    --f-deva: "Noto Serif Devanagari", serif;
+    --f-ui: "Baloo 2", system-ui, sans-serif;
+    --ease: cubic-bezier(.22,.8,.24,1); --press: cubic-bezier(.34,1.4,.5,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #DCE2D2; color: var(--ink); font-family: var(--f-ui); }
+  .board-head { max-width: 1240px; margin: 0 auto; padding: 48px 32px 8px; }
+  .board-head h1 { font-family: var(--f-display); font-weight: 500; font-size: 42px; margin: 0 0 6px; line-height: 1.05; }
+  .board-head p { margin: 0; max-width: 70ch; color: var(--muted); line-height: 1.6; font-size: 17px; }
+  .board { display: flex; flex-wrap: wrap; gap: 56px 44px; justify-content: center; max-width: 1240px; margin: 0 auto; padding: 40px 32px 80px; }
+  figure { margin: 0; width: 380px; display: grid; justify-items: center; gap: 22px; align-content: start; }
+  figcaption { width: 340px; font-size: 16px; line-height: 1.55; color: var(--muted); }
+  figcaption b { display: block; color: var(--ink); font-family: var(--f-display); font-weight: 500; font-size: 22px; margin-bottom: 2px; }
+  .tag { display: inline-block; font: 600 14px var(--f-ui); color: var(--rose); background: var(--blush-50); border-radius: 999px; padding: 2px 10px; margin-bottom: 6px; }
+
+  .phone { position: relative; width: 360px; height: 760px; border-radius: 40px; overflow: hidden; flex: none; background: var(--page);
+    font-size: 17px; line-height: 1.45; display: flex; flex-direction: column;
+    box-shadow: 0 0 0 10px #2E3528, 0 30px 60px -24px rgba(46,53,40,.6); }
+  .status { height: 36px; flex: none; display: flex; justify-content: space-between; align-items: center; padding: 0 26px; font-size: 13px; font-weight: 600; position: relative; z-index: 2; }
+  .arches { flex: none; height: 84px; margin-top: -36px; background: url(../assets/inspo-crops/arches.jpg) center 0 / cover, #F7F1E5; position: relative; }
+  .arches::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--gold); opacity: .8; }
+  .body { padding: 14px 22px 0; display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  .shagun { font-family: var(--f-deva); font-weight: 700; font-size: 28px; line-height: 1.4; color: var(--rose); margin: 0; }
+  .for { font-family: var(--f-display); font-style: italic; font-size: 18px; color: var(--muted); margin: -4px 0 14px; }
+  .foot { margin-top: auto; padding: 12px 0 24px; display: grid; gap: 10px; }
+  .private { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 9px 12px; border-radius: 12px; background: var(--blush-50); color: var(--rose); font-size: 14.5px; line-height: 1.4; }
+  .private svg { flex: none; margin-top: 2px; }
+  .btn { min-height: 56px; width: 100%; border-radius: 999px; border: 0; font: 600 19px var(--f-ui); display: flex; align-items: center; justify-content: center; background: var(--sage-deep); color: var(--ivory); }
+  .link { background: none; border: 0; min-height: 44px; font: 600 16px var(--f-ui); color: var(--gold-ink); text-decoration: underline; text-underline-offset: 4px; padding: 0; align-self: center; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 2.5px solid var(--rose); outline-offset: 3px; }
+  .other-input { display: none; width: 100%; min-height: 52px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--ivory); padding: 0 16px; font: 600 20px var(--f-ui); color: var(--ink); margin-top: 6px; }
+  .other-input.show { display: block; }
+  .coin { transition: transform .45s var(--press), opacity .3s; }
+  [data-coin="off"] .coin { transform: translateY(6px) rotate(-30deg) scale(.8); opacity: .4; }
+
+  /* ---------- S. shortlisted: round amount + coin ---------- */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tile { height: 104px; border-radius: 52px 52px 12px 12px; border: 1.5px solid var(--border); background: var(--ivory);
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 0 16px; gap: 6px; font: 600 22px var(--f-ui); color: var(--ink); transition: background .2s, color .2s; }
+  .tile .dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--border); }
+  .tile[aria-pressed="true"] { background: var(--sage-deep); border-color: var(--sage-deep); color: var(--ivory); }
+  .tile[aria-pressed="true"] .dot { background: var(--blush); border-color: var(--blush); }
+  .coin-row { display: flex; gap: 14px; align-items: center; margin-top: 12px; padding: 14px; border-radius: 16px; border: 1.5px dashed var(--gold); background: rgba(251,246,238,.6); text-align: left; width: 100%; color: var(--ink); font: inherit; }
+  .coin-row .coin { width: 56px; height: 56px; flex: none; }
+  .coin-row .t { font-weight: 600; font-size: 17px; line-height: 1.25; }
+  .coin-row .s { display: block; font-weight: 400; font-size: 14.5px; color: var(--muted); margin-top: 2px; }
+  .sw { margin-left: auto; width: 26px; height: 26px; border-radius: 7px; border: 1.5px solid var(--border); flex: none; display: grid; place-items: center; background: var(--ivory); }
+  [data-coin="on"] .sw { background: var(--sage-deep); border-color: var(--sage-deep); }
+  [data-coin="off"] .sw svg { display: none; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; padding-top: 12px; border-top: 1px solid #CFC7B1; }
+  .total span { color: var(--muted); font-size: 16px; }
+  .total b { font: 700 30px/1 var(--f-ui); }
+
+  /* shared amount pills */
+  .pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pill { min-height: 52px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--ivory); font: 600 20px var(--f-ui); color: var(--ink); transition: background .2s, color .2s; }
+  .pill[aria-pressed="true"] { background: var(--sage-deep); border-color: var(--sage-deep); color: var(--ivory); }
+
+  /* ---------- 1. The coin is the seal ---------- */
+  .lif { position: relative; height: 178px; margin: 2px -2px 18px; }
+  .lif > svg.e { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 14px 16px rgba(46,53,40,.28)); }
+  .lif .amt { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; font: 700 40px/1 var(--f-ui); color: var(--ink); letter-spacing: -.01em; transition: transform .3s var(--press); }
+  .lif .amt.bump { transform: scale(1.08); }
+  .lif .coin-btn { position: absolute; left: 50%; top: 96px; width: 62px; height: 62px; margin-left: -31px; border: 0; padding: 0; background: none; border-radius: 50%; }
+  .lif .coin-btn .coin { width: 62px; height: 62px; display: block; filter: drop-shadow(0 4px 4px rgba(46,53,40,.35)); }
+  .lif .amt { bottom: 10px; font-size: 22px; }
+  .lif-cap { font-size: 14.5px; color: var(--muted); text-align: center; margin: -6px 0 14px; }
+  .lif-cap b { color: var(--ink); }
+  .big-total { text-align: center; font: 700 46px/1 var(--f-ui); margin: 0 0 4px; letter-spacing: -.01em; }
+
+  /* ---------- 2. The thali ---------- */
+  .thali { position: relative; width: 286px; height: 286px; margin: 0 auto; border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, #E9CF8E 0 54%, #C9A24E 55% 57%, #E2C27A 58% 80%, #B8923F 81% 83%, #D7B565 84% 100%);
+    box-shadow: 0 18px 24px -14px rgba(46,53,40,.55), inset 0 -6px 12px rgba(122,92,30,.25); }
+  .thali .grain { position: absolute; width: 6px; height: 3px; border-radius: 3px; background: #FBF6EE; opacity: .85; }
+  .thali .tilak { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #B5303F; left: 138px; top: 40px; }
+  .thali .center { position: absolute; left: 50%; top: 50%; width: 128px; height: 128px; margin: -64px 0 0 -64px; border-radius: 50%; background: var(--ivory);
+    display: grid; place-content: center; text-align: center; box-shadow: inset 0 0 0 1.5px var(--gold); }
+  .thali .center b { font: 700 32px/1 var(--f-ui); letter-spacing: -.01em; }
+  .thali .center span { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+  .katori { position: absolute; width: 74px; height: 74px; border-radius: 50%; border: 0; background: var(--ivory); color: var(--ink);
+    font: 600 18px var(--f-ui); box-shadow: 0 6px 10px -4px rgba(46,53,40,.45), inset 0 0 0 1.5px var(--border); transition: background .2s, color .2s, transform .3s var(--press); }
+  .katori[aria-pressed="true"] { background: var(--sage-deep); color: var(--ivory); box-shadow: 0 8px 12px -4px rgba(46,53,40,.55); transform: scale(1.06); }
+  .k1 { left: 2px; top: 34px; } .k2 { right: 2px; top: 34px; } .k3 { left: 106px; bottom: -14px; }
+  .thali .coin-btn { position: absolute; right: 30px; bottom: 30px; width: 52px; height: 52px; border: 0; padding: 0; background: none; border-radius: 50%; }
+  .thali .coin-btn .coin { width: 52px; height: 52px; display: block; filter: drop-shadow(0 3px 3px rgba(46,53,40,.4)); }
+  .thali-cap { text-align: center; font-size: 14.5px; color: var(--muted); margin: 26px 0 0; }
+
+  /* ---------- 3. Say it as a sentence ---------- */
+  .lang { align-self: flex-end; margin: -54px 0 22px; min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1.5px solid var(--border); background: transparent; font: 600 15px var(--f-ui); color: var(--ink); }
+  .sentence { font-family: var(--f-display); font-weight: 500; font-size: 31px; line-height: 1.32; margin: 0; text-wrap: pretty; }
+  .sentence[lang="hi"] { font-family: var(--f-deva); font-size: 26px; line-height: 1.75; font-weight: 500; }
+  .slot { font: inherit; font-family: var(--f-ui); font-weight: 700; color: var(--sage-deep); background: none; border: 0; padding: 0 2px; border-bottom: 3px solid var(--gold); line-height: 1.05; }
+  .slot.coin-slot { color: var(--gold-ink); }
+  [data-coin="off"] .slot.coin-slot { color: #A39A86; text-decoration: line-through; text-decoration-thickness: 2px; border-bottom-color: #CFC7B1; }
+  .sent-hint { font-size: 14.5px; color: var(--muted); margin: 14px 0 10px; }
+
+  /* ---------- 4. Count it up ---------- */
+  .counter { display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; gap: 8px; margin: 18px 0 6px; }
+  .step { width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--ivory); font: 500 32px/1 var(--f-ui); color: var(--ink); display: grid; place-items: center; }
+  .step:disabled { opacity: .35; cursor: default; }
+  .readout { text-align: center; }
+  .readout .n { font: 700 52px/1 var(--f-ui); letter-spacing: -.02em; display: block; }
+  .readout .plus { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; border: 0; background: none; padding: 4px 8px; border-radius: 999px; font: 600 16px var(--f-ui); color: var(--gold-ink); }
+  .readout .plus .coin { width: 30px; height: 30px; }
+  [data-coin="off"] .readout .plus span { text-decoration: line-through; color: #A39A86; }
+  .steps-note { text-align: center; font-size: 14.5px; color: var(--muted); margin: 6px 0 16px; }
+  .jumps { display: flex; justify-content: center; gap: 8px; }
+  .jump { min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1.5px solid var(--border); background: transparent; font: 600 16px var(--f-ui); color: var(--ink); }
+  .sum { text-align: center; margin: 22px 0 0; font-size: 16px; color: var(--muted); }
+  .sum b { color: var(--ink); font: 700 22px var(--f-ui); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="env" viewBox="0 0 300 150">
+      <rect width="300" height="150" rx="5" fill="#A8B49A"/>
+      <rect x="7" y="7" width="286" height="136" rx="3" fill="none" stroke="#B8923F" stroke-width="1" opacity=".6"/>
+      <path d="M0 0H300V42C266 52 232 60 198 70C176 78 160 92 150 114C140 92 124 78 102 70C68 60 34 52 0 42Z" fill="#EBB7B3"/>
+      <path d="M0 42C34 52 68 60 102 70C124 78 140 92 150 114C160 92 176 78 198 70C232 60 266 52 300 42" fill="none" stroke="#B8923F" stroke-width="2.4"/>
+    </symbol>
+    <symbol id="coin" viewBox="0 0 56 56">
+      <circle cx="28" cy="28" r="26" fill="#D7B565"/><circle cx="28" cy="28" r="26" fill="none" stroke="#B8923F" stroke-width="2"/>
+      <circle cx="28" cy="28" r="20.5" fill="none" stroke="#9C7A2E" stroke-width="1.4"/>
+      <path d="M12 20a17 17 0 0 1 10-8" stroke="#F1DDA6" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <text x="28" y="35" text-anchor="middle" font-family="Baloo 2" font-weight="700" font-size="20" fill="#6E521A">₹1</text>
+    </symbol>
+    <symbol id="lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.3 7V5a2.7 2.7 0 0 1 5.4 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="tick" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="#FBF6EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="board-head">
+  <h1>The ₹1 coin, five ways</h1>
+  <p>The shortlisted picker first, then four new directions that keep its idea: plain round amounts, and the extra ₹1 that makes it shagun. Every phone is tappable, including the coin. Pick one, or name what to borrow from which.</p>
+</header>
+
+<main class="board">
+
+  <!-- S -->
+  <figure>
+    <div class="phone" id="pS" data-coin="on">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="arches"></div>
+      <div class="body">
+        <p class="shagun" lang="hi">शगुन</p>
+        <p class="for">for Ananya &amp; Rohan</p>
+        <div class="tiles" role="group" aria-label="Choose an amount">
+          <button class="tile amt-opt" data-v="100" aria-pressed="false">₹100<span class="dot"></span></button>
+          <button class="tile amt-opt" data-v="500" aria-pressed="true">₹500<span class="dot"></span></button>
+          <button class="tile amt-opt" data-v="1000" aria-pressed="false">₹1,000<span class="dot"></span></button>
+        </div>
+        <button class="link other-link">Type another amount</button>
+        <input class="other-input" inputmode="numeric" placeholder="₹ amount" aria-label="Your amount">
+        <button class="coin-row coin-toggle" aria-pressed="true">
+          <svg class="coin"><use href="#coin"/></svg>
+          <span><span class="t">Add the ₹1 coin</span><span class="s">So the blessing never ends at zero.</span></span>
+          <span class="sw"><svg width="14" height="14"><use href="#tick"/></svg></span>
+        </button>
+        <div class="total"><span>Your shagun</span><b class="out-total">₹501</b></div>
+        <div class="foot">
+          <p class="private"><svg width="16" height="16"><use href="#lock"/></svg>Only Ananya &amp; Rohan see the amount.</p>
+          <button class="btn out-btn">Send ₹501 shagun</button>
+        </div>
+      </div>
+    </div>
+    <figcaption><span class="tag">Shortlisted</span><b>Round amount + the ₹1 coin</b>Your pick from round 1, unchanged, as the baseline to compare against.</figcaption>
+  </figure>
+
+  <!-- 1 -->
+  <figure>
+    <div class="phone" id="p1" data-coin="on">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="arches"></div>
+      <div class="body">
+        <p class="shagun" lang="hi">शगुन</p>
+        <p class="for">for Ananya &amp; Rohan</p>
+        <div class="lif">
+          <svg class="e" viewBox="0 0 300 150" preserveAspectRatio="none"><use href="#env"/></svg>
+          <button class="coin-btn coin-toggle" aria-pressed="true" aria-label="₹1 coin, tap to remove"><svg class="coin"><use href="#coin"/></svg></button>
+        </div>
+        <p class="lif-cap">Like the lifafas from the shop, <b>the ₹1 coin comes stuck on.</b> Tap it to take it off.</p>
+        <p class="big-total out-total">₹501</p>
+        <p class="lif-cap" style="margin:0 0 14px">goes inside</p>
+        <div class="pills" role="group" aria-label="Choose an amount">
+          <button class="pill amt-opt" data-v="100" aria-pressed="false">₹100</button>
+          <button class="pill amt-opt" data-v="500" aria-pressed="true">₹500</button>
+          <button class="pill amt-opt" data-v="1000" aria-pressed="false">₹1,000</button>
+        </div>
+        <button class="link other-link">Type another amount</button>
+        <input class="other-input" inputmode="numeric" placeholder="₹ amount" aria-label="Your amount">
+        <div class="foot">
+          <p class="private"><svg width="16" height="16"><use href="#lock"/></svg>Only Ananya &amp; Rohan see the amount.</p>
+          <button class="btn out-btn">Send ₹501 shagun</button>
+        </div>
+      </div>
+    </div>
+    <figcaption><b>1. The coin is the seal</b>Real shagun envelopes come with a ₹1 coin fixed on the front. Here the coin sits where the wax seal was, so the hero envelope and the ₹1 become one object. In Rive the coin presses on, then the flap closes over it on send.</figcaption>
+  </figure>
+
+  <!-- 2 -->
+  <figure>
+    <div class="phone" id="p2" data-coin="on">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="arches"></div>
+      <div class="body">
+        <p class="shagun" lang="hi">शगुन</p>
+        <p class="for">for Ananya &amp; Rohan</p>
+        <div class="thali">
+          <span class="tilak"></span>
+          <button class="katori k1 amt-opt" data-v="100" aria-pressed="false">₹100</button>
+          <button class="katori k2 amt-opt" data-v="500" aria-pressed="true">₹500</button>
+          <button class="katori k3 amt-opt" data-v="1000" aria-pressed="false">₹1,000</button>
+          <div class="center"><b class="out-total">₹501</b><span>on the thali</span></div>
+          <button class="coin-btn coin-toggle" aria-pressed="true" aria-label="₹1 coin, tap to remove"><svg class="coin"><use href="#coin"/></svg></button>
+        </div>
+        <p class="thali-cap">Tap a katori to place it. The ₹1 coin is already on the thali.</p>
+        <button class="link other-link">Type another amount</button>
+        <input class="other-input" inputmode="numeric" placeholder="₹ amount" aria-label="Your amount">
+        <div class="foot">
+          <p class="private"><svg width="16" height="16"><use href="#lock"/></svg>Only Ananya &amp; Rohan see the amount.</p>
+          <button class="btn out-btn">Send ₹501 shagun</button>
+        </div>
+      </div>
+    </div>
+    <figcaption><b>2. The thali</b>The amount is offered on a brass thali with rice and a tilak, the way shagun is offered at a ceremony. Three katoris hold the amounts; the coin sits on the rim. Most ritual of the five, and a rich Rive scene (rice scatter, coin spin).</figcaption>
+  </figure>
+
+  <!-- 3 -->
+  <figure>
+    <div class="phone" id="p3" data-coin="on">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="arches"></div>
+      <div class="body">
+        <p class="shagun" lang="hi">शगुन</p>
+        <p class="for">for Ananya &amp; Rohan</p>
+        <button class="lang" aria-pressed="false">हिंदी में</button>
+        <p class="sentence"></p>
+        <p class="sent-hint">Tap the underlined parts to change them.</p>
+        <div class="pills" role="group" aria-label="Choose an amount">
+          <button class="pill amt-opt" data-v="100" aria-pressed="false">₹100</button>
+          <button class="pill amt-opt" data-v="500" aria-pressed="true">₹500</button>
+          <button class="pill amt-opt" data-v="1000" aria-pressed="false">₹1,000</button>
+        </div>
+        <button class="link other-link">Type another amount</button>
+        <input class="other-input" inputmode="numeric" placeholder="₹ amount" aria-label="Your amount">
+        <div class="foot">
+          <p class="private"><svg width="16" height="16"><use href="#lock"/></svg>Only Ananya &amp; Rohan see the amount.</p>
+          <button class="btn out-btn">Send ₹501 shagun</button>
+        </div>
+      </div>
+    </div>
+    <figcaption><b>3. Say it as a sentence</b>The screen reads like the blessing you'd say out loud, in English or Hindi. The amount and the coin are words in it, not a form. Warmest for elders; it also previews the line the couple will see.</figcaption>
+  </figure>
+
+  <!-- 4 -->
+  <figure>
+    <div class="phone" id="p4" data-coin="on">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="arches"></div>
+      <div class="body">
+        <p class="shagun" lang="hi">शगुन</p>
+        <p class="for">for Ananya &amp; Rohan</p>
+        <div class="counter">
+          <button class="step minus" aria-label="₹100 less">−</button>
+          <div class="readout"><span class="n out-base">₹100</span>
+            <button class="plus coin-toggle" aria-pressed="true"><svg class="coin"><use href="#coin"/></svg><span>+ ₹1 coin</span></button></div>
+          <button class="step plusbtn" aria-label="₹100 more">+</button>
+        </div>
+        <p class="steps-note">Goes up and down in ₹100s. Starts small.</p>
+        <div class="jumps" role="group" aria-label="Jump to">
+          <button class="jump" data-v="100">₹100</button><button class="jump" data-v="500">₹500</button><button class="jump" data-v="1000">₹1,000</button>
+        </div>
+        <p class="sum">Your shagun <b class="out-total">₹101</b></p>
+        <div class="foot">
+          <p class="private"><svg width="16" height="16"><use href="#lock"/></svg>Only Ananya &amp; Rohan see the amount.</p>
+          <button class="btn out-btn">Send ₹101 shagun</button>
+        </div>
+      </div>
+    </div>
+    <figcaption><b>4. Count it up</b>One big number you build with − and +, starting at ₹100, as if counting notes into the envelope. No row of bigger amounts staring back at you. Simplest to use one-handed in a crowded hall.</figcaption>
+  </figure>
+
+</main>
+
+<script>
+const fmt = n => '₹' + Number(n).toLocaleString('en-IN');
+function picker(id, start, opts = {}) {
+  const p = document.getElementById(id);
+  const st = { base: start, coin: true, hi: false };
+  const inp = p.querySelector('.other-input');
+  const draw = () => {
+    p.dataset.coin = st.coin ? 'on' : 'off';
+    p.querySelectorAll('.coin-toggle').forEach(c => c.setAttribute('aria-pressed', st.coin));
+    const t = st.base ? st.base + (st.coin ? 1 : 0) : 0;
+    p.querySelectorAll('.out-total').forEach(e => e.textContent = fmt(t));
+    p.querySelectorAll('.out-base').forEach(e => e.textContent = fmt(st.base));
+    p.querySelector('.out-btn').textContent = st.base ? `Send ${fmt(t)} shagun` : 'Send shagun';
+    p.querySelectorAll('.amt-opt').forEach(b => b.setAttribute('aria-pressed', !inp?.classList.contains('show') && +b.dataset.v === st.base));
+    opts.draw && opts.draw(p, st, t);
+  };
+  p.querySelectorAll('.amt-opt, .jump').forEach(b => b.onclick = () => { inp && inp.classList.remove('show'); st.base = +b.dataset.v; draw(); });
+  p.querySelectorAll('.coin-toggle').forEach(c => c.onclick = () => { st.coin = !st.coin; draw(); });
+  const ol = p.querySelector('.other-link');
+  if (ol) ol.onclick = () => { inp.classList.add('show'); inp.focus(); st.base = +inp.value || 0; draw(); };
+  if (inp) inp.oninput = () => { inp.value = inp.value.replace(/\D/g, '').slice(0, 6); st.base = +inp.value || 0; draw(); };
+  opts.init && opts.init(p, st, draw);
+  draw();
+}
+picker('pS', 500);
+picker('p1', 500);
+picker('p2', 500, { init: p => {
+  const th = p.querySelector('.thali');
+  [[70,92,20],[96,70,-30],[196,84,40],[214,118,10],[60,170,-20],[84,206,30],[200,196,-40],[150,232,0],[120,64,60],[176,52,-10],[44,132,80],[232,160,15]]
+    .forEach(([x,y,r]) => { const g = document.createElement('span'); g.className = 'grain'; g.style.cssText = `left:${x}px;top:${y}px;transform:rotate(${r}deg)`; th.prepend(g); });
+}});
+picker('p3', 500, {
+  init: (p, st, draw) => {
+    st._draw = draw;
+    p.querySelector('.lang').onclick = e => { st.hi = !st.hi; e.currentTarget.textContent = st.hi ? 'In English' : 'हिंदी में'; e.currentTarget.setAttribute('aria-pressed', st.hi); draw(); };
+  },
+  draw: (p, st) => {
+    const s = p.querySelector('.sentence'), amt = st.base ? fmt(st.base) : '₹____';
+    s.lang = st.hi ? 'hi' : 'en';
+    s.innerHTML = st.hi
+      ? `अनन्या और रोहन को <button class="slot amt-slot">${amt}</button> <button class="slot coin-slot coin-toggle">और ₹1</button> का शगुन, ढेर सारे आशीर्वाद के साथ।`
+      : `For Ananya &amp; Rohan, <button class="slot amt-slot">${amt}</button> <button class="slot coin-slot coin-toggle">and the ₹1 coin</button>, with all our blessings.`;
+    const cs = s.querySelector('.coin-slot');
+    cs.setAttribute('aria-pressed', st.coin);
+    cs.onclick = () => { st.coin = !st.coin; st._draw(); };
+    s.querySelector('.amt-slot').onclick = () => p.querySelector('.pill[aria-pressed="true"], .pill')?.focus();
+  },
+});
+picker('p4', 100, {
+  init: (p, st, draw) => {
+    p.querySelector('.minus').onclick = () => { st.base = Math.max(100, st.base - 100); draw(); };
+    p.querySelector('.plusbtn').onclick = () => { st.base = Math.min(100000, st.base + 100); draw(); };
+  },
+  draw: (p, st) => { p.querySelector('.minus').disabled = st.base <= 100; },
+});
+</script>
+</body>
+</html>

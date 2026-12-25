@@ -1,0 +1,147 @@
+/* Shagun design tokens: v0 (2026-12-16), "Lifafa garden"
+   Source: envelope inspo in design/inspo (bottle-green paper, gold-foil line art,
+   khadi card, sindoor wax, lotus blush). Three layers: primitive → semantic → component. */
+
+@import url("fonts/fonts.css");
+
+:root {
+  /* ── Primitives: colour ─────────────────────────────── */
+  --green-950: #0C2219;   /* lining shadow */
+  --green-900: #12301F;   /* envelope lining */
+  --green-800: #173D2D;   /* envelope paper: the brand colour */
+  --green-700: #24533F;
+  --green-200: #C9D5C4;   /* sage wash */
+
+  --gold-300: #E2C27A;    /* foil highlight */
+  --gold-400: #D1AA55;    /* foil on green */
+  --gold-600: #9A7628;    /* foil hairline on paper; also field and chip borders (3.4:1+) */
+  --gold-ink: #74561A;    /* gold you can read on paper */
+
+  --khadi-0:   #FFFCF6;   /* field fill: lighter than the card so inputs read as writable */
+  --khadi-50:  #F7F1E5;   /* card */
+  --khadi-100: #EEE5D3;   /* linen page */
+  --khadi-300: #D8CAAE;   /* rules, chip borders */
+
+  --sindoor-700: #7C1F26; /* wax seal, tassel */
+  --sindoor-500: #A3333A;
+  --lotus-300: #EDB4AE;   /* blush petal */
+  --lotus-100: #F8E1DC;
+
+  --ink-900: #2A241C;     /* text on paper (warm, never pure black) */
+  --ink-600: #5C5243;     /* secondary text on paper */
+  --ink-500: #7E7361;     /* placeholder text: 4.5:1 on the field fill */
+
+  /* ── Semantic ───────────────────────────────────────── */
+  --surface-page: var(--khadi-100);
+  --surface-card: var(--khadi-50);
+  --surface-envelope: var(--green-800);
+  --surface-lining: var(--green-900);
+
+  --text: var(--ink-900);
+  --text-muted: var(--ink-600);
+  --text-gold: var(--gold-ink);
+  --text-on-envelope: var(--khadi-50);
+  --foil: var(--gold-400);
+  --foil-hairline: var(--gold-600);
+  --rule: var(--khadi-300);          /* decorative dividers only: never the only edge of a control */
+  --border-control: var(--gold-600); /* chips, fields: meets 3:1 */
+
+  --action-bg: var(--green-800);
+  --action-bg-pressed: var(--green-950);
+  --action-text: var(--khadi-50);
+  --selected-bg: var(--green-800);
+  --selected-text: var(--gold-300);
+  --seal: var(--sindoor-700);
+  --danger: var(--sindoor-500);     /* errors: 5.4:1 on the page */
+  /* No success colour on purpose: we never see the bank, so we never show "success". */
+  --surface-field: var(--khadi-0);
+  --text-placeholder: var(--ink-500);
+  --surface-note: rgba(23,61,45,.07);   /* privacy note tint on paper */
+  --action-bg-disabled: var(--khadi-300);
+  --action-text-disabled: var(--ink-600);
+
+  /* Focus: green ring on paper, gold ring on green. Never sindoor, so focus never reads as an error. */
+  --focus: var(--green-800);         /* 9.6:1 on the page */
+  --focus-on-dark: var(--gold-300);  /* 7.0:1 on the envelope green */
+  --focus-width: 2.5px;
+  --focus-offset: 3px;
+
+  /* ── Type ───────────────────────────────────────────── */
+  --font-display: "Rozha One", "Tiro Devanagari Hindi", Georgia, serif;
+  --font-blessing: "Tiro Devanagari Hindi", Georgia, serif;
+  --font-ui: "Mukta", system-ui, sans-serif;
+
+  /* Mobile scale: base 17px (elders read at arm's length), minor third (×1.2), in rem so it follows
+     the phone's text-size setting. Steps 14, 17, 20, 24, 29, (35), 42, (51), 61 */
+  --text-xs: 0.875rem;   /* 14: fine print, the floor */
+  --text-md: 1.0625rem;  /* 17: body, labels, the default */
+  --text-sm: var(--text-md);  /* legacy name: labels were 16, one pixel off body; now merged into 17 */
+  --text-lg: 1.25rem;    /* 20: buttons, amount tiles */
+  --text-xl: 1.5rem;     /* 24: card headings */
+  --text-2xl: 1.8125rem; /* 29: screen questions */
+  --text-3xl: 2.625rem;  /* 42: शगुन on a card, the amount */
+  --text-4xl: 3.8125rem; /* 61: couple names, poster शगुन */
+
+  /* Line height falls as size rises */
+  --leading-small: 1.6;  /* 14 */
+  --leading-body: 1.55;  /* 17–20 */
+  --leading-heading: 1.3;/* 24–29 */
+  --leading-tight: 1.2;  /* 42 and up */
+  --leading-deva: 1.7;   /* Devanagari body: room for matras above and below */
+  --leading-deva-display: 1.4; /* Devanagari display (शगुन): matras clip below this */
+
+  /* ── Space (4-step scale) ───────────────────────────── */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  /* Roles: use these in screens, not raw steps */
+  --space-screen: var(--s-5);   /* left/right edge of every screen: 24 */
+  --space-inline: var(--s-2);   /* between chips, tiles, icon + label: 8 */
+  --space-related: var(--s-3);  /* label to field, field to its helper: 12 */
+  --space-group: var(--s-5);    /* between form groups: 24 */
+  --space-section: var(--s-6);  /* between sections of a screen: 32 */
+
+  /* ── Shape: paper is nearly square, controls are soft ─ */
+  --radius-paper: 4px;      /* envelope, card, poster: cut paper */
+  --radius-control: 12px;   /* buttons, fields, tiles' base, app rows */
+  --radius-inner: 8px;      /* anything sitting inside a control (icons, checkbox) */
+  --radius-pill: 999px;     /* blessing picks only */
+  --radius-arch: 999px 999px var(--radius-control) var(--radius-control);  /* amount tiles: round top at any width */
+  /* legacy names, kept so older screens still render */
+  --radius-field: var(--radius-control);
+  --radius-chip: var(--radius-control);
+  --radius-button: var(--radius-control);
+  --radius-envelope: var(--radius-paper);
+  --tap-min: 48px;
+  --btn-h: 56px;            /* main buttons */
+  /* iPhone 17 / 17 Pro safe areas (pt): keep content clear of the Dynamic Island and the home indicator */
+  --safe-top: 62px;
+  --safe-bottom: 34px;
+  --hairline: 1.25px;
+
+  /* ── Depth: two shadows, both like paper on linen ──── */
+  --shadow-none: none;      /* flat: everything that is not paper lying on something */
+  --shadow-paper: 0 1px 0 rgba(42,36,28,.06), 0 8px 24px -12px rgba(42,36,28,.35);   /* cards on linen */
+  --shadow-envelope: 0 2px 0 rgba(12,34,25,.25), 0 22px 40px -18px rgba(12,34,25,.6); /* the envelope, the poster */
+  /* Same two shadows for SVG/irregular shapes (filter: drop-shadow) */
+  --drop-paper: drop-shadow(0 10px 18px rgba(42,36,28,.22));
+  --drop-envelope: drop-shadow(0 18px 22px rgba(12,34,25,.35));
+  --press-scale: .97;       /* every pressable shrinks a touch when pressed */
+
+  /* ── Motion ─────────────────────────────────────────── */
+  --ease-paper: cubic-bezier(.22,.8,.24,1);     /* paper settling */
+  --ease-press: cubic-bezier(.34,1.4,.5,1);     /* seal stamp, slight overshoot */
+  --dur-tap: 140ms;
+  --dur-flap: 520ms;
+  --dur-card: 640ms;
+  --dur-seal: 300ms;
+}
+
+/* Phones: one step down in type and buttons, same gaps, so there is more air between things.
+   Never under 13px for words, 44px for anything tapped, or 16px in a field (iPhones zoom the page below that). */
+@media (max-width: 599px) {
+  :root { --text-xs: .8125rem; --text-md: .9375rem; --text-lg: 1.0625rem; --text-xl: 1.25rem; --text-2xl: 1.5rem; --text-3xl: 2.125rem; --text-4xl: 3rem; --tap-min: 44px; --btn-h: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-flap: 1ms; --dur-card: 1ms; --dur-seal: 1ms; --press-scale: 1; }
+}

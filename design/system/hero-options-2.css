@@ -1,0 +1,85 @@
+/* Round two: four heroes made only from envelopes, and four sign-in buttons.
+   Alignment rule for every text block: the paragraph and the button are exactly as wide as the headline. */
+html, body { margin: 0; overflow-x: clip; }
+[hidden] { display: none !important; }
+
+/* ── The chooser ── */
+.chooser, .chooser body { height: 100%; }
+.choose { height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--khadi-300); }
+#view { border: 0; width: 100%; height: 100%; background: var(--khadi-100); } #view.narrow { width: 390px; max-width: 100%; justify-self: center; box-shadow: var(--shadow-envelope); }
+.tray { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-5); padding: var(--s-2) var(--s-4); background: var(--khadi-0); border-top: 1px solid var(--rule); }
+.tray fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1); border: 0; margin: 0; padding: 0; min-width: 0; }
+.tray legend { float: left; padding: 0 var(--s-2) 0 0; font: 600 var(--text-xs)/1.6 var(--font-ui); color: var(--text-muted); }
+.tray label { position: relative; } .tray input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.tray span { display: block; padding: 7px 12px; border-radius: var(--radius-inner); font: 600 var(--text-xs)/1.6 var(--font-ui); color: var(--text); }
+.tray :checked + span { background: var(--green-800); color: var(--khadi-50); } .tray :focus-visible + span { outline: var(--focus-width) solid var(--focus); outline-offset: 2px; }
+
+/* ── Shared ── */
+.hero { --bg: var(--khadi-100); --fg: var(--text); --mark: var(--green-800); --soft: var(--text-muted); --tint: rgba(23,61,45,.09); --ring: var(--focus);
+  position: relative; min-height: clamp(600px, 100svh, 960px); display: grid; grid-template: auto 1fr / minmax(0, 1fr); overflow: clip; background: var(--bg); color: var(--fg); font-family: var(--font-ui); }
+.e4 { --bg: var(--green-800); --fg: var(--khadi-50); --mark: var(--gold-300); --soft: var(--khadi-100); --tint: rgba(209,170,85,.18); --ring: var(--focus-on-dark); }
+.hero :focus-visible { outline: var(--focus-width) solid var(--ring); outline-offset: 3px; }
+.nav, main { width: min(1120px, 100% - 2 * var(--space-screen)); margin-inline: auto; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 84px; position: relative; z-index: 2; }
+.logo { display: flex; align-items: center; color: var(--mark); font-family: var(--font-display); text-decoration: none; white-space: nowrap; font-size: clamp(1.125rem, .9rem + 1vw, 1.625rem); }
+.logo b { font-weight: 400; line-height: 1.5; } .logo span { margin-left: clamp(8px, 1.2vw, 16px); padding-left: clamp(8px, 1.2vw, 16px); border-left: var(--hairline) solid var(--gold-400); line-height: 1.2; }
+
+.text { width: fit-content; max-width: 100%; }
+.text h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.125rem, 1.35rem + 3vw, 3.75rem); line-height: 1.1; }
+.text p { width: 0; min-width: 100%; margin: var(--s-4) 0 0; font-size: var(--text-lg); line-height: 1.5; color: var(--soft); text-wrap: pretty; }
+.text .btn { width: 100%; max-width: none; margin-top: var(--s-5); text-decoration: none; }
+.e4 .btn { background: var(--khadi-50); color: var(--green-800); box-shadow: inset 0 0 0 4px var(--khadi-50), inset 0 0 0 5px var(--gold-600); }
+@media (hover: hover) and (pointer: fine) { .e4 .btn:hover { background: var(--khadi-0); } }
+.art img { display: block; width: 100%; height: auto; }
+
+/* ── Sign in: A words, B solid, C soft tint, D our lotus beside the words ── */
+.enter { display: flex; align-items: center; gap: var(--s-2); min-height: var(--tap-min); padding: 0 var(--s-4); border-radius: var(--radius-control); color: var(--mark); font-weight: 600; text-decoration: none; white-space: nowrap; transition: transform var(--dur-tap) var(--ease-paper), background var(--dur-tap); }
+.enter:active { transform: scale(var(--press-scale)); } .enter img { display: none; width: 30px; height: 30px; }
+.in-a .enter, .in-d .enter { margin-right: calc(-1 * var(--s-4)); } /* the words, not the empty padding, end on the page edge */
+.in-b .enter { background: var(--mark); color: var(--bg); padding-inline: var(--s-5); }
+.in-c .enter { background: var(--tint); }
+.in-d .enter img { display: block; }
+@media (hover: hover) and (pointer: fine) { :is(.in-a, .in-c, .in-d) .enter:hover { background: var(--tint); } .in-b .enter:hover { filter: brightness(1.15); } }
+
+/* 1. Open envelope. The button and the envelope stand on the same line. */
+.e1 main { display: grid; align-content: center; justify-items: center; gap: var(--s-5); padding-bottom: var(--s-7); }
+.open { position: relative; width: min(84vw, 42svh, 460px); filter: drop-shadow(0 22px 26px rgba(8,23,15,.3)); container-type: inline-size; }
+.open img + .card + img { position: absolute; inset: 0; }
+.card { position: absolute; left: 11%; right: 11%; top: 21%; height: 46%; display: grid; align-content: start; justify-items: center; padding-top: 7%; text-align: center; background: var(--khadi-0); color: var(--text); border-radius: var(--radius-paper); box-shadow: inset 0 0 0 1.6cqw var(--khadi-0), inset 0 0 0 calc(1.6cqw + 1.25px) var(--gold-600), 0 2px 8px rgba(8,23,15,.35); animation: up 900ms var(--ease-paper) 150ms both; }
+.card b { font-family: var(--font-display); font-weight: 400; font-size: 7.6cqw; line-height: 1.25; } .card span { font-family: var(--font-display); font-size: 6.4cqw; line-height: 1.5; color: var(--gold-ink); }
+@keyframes up { from { transform: translateY(46%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .card { animation: none; } }
+
+/* 2, 3, 4 share a centred text block, so its left and right edges sit evenly on the page. */
+:is(.e2, .e3, .e4) main { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: clamp(32px, 7svh, 76px); }
+.e4 main { align-content: space-between; gap: var(--s-6); }
+:is(.e2, .e3, .e4) .text { text-align: center; padding-top: clamp(4px, 3svh, 36px); position: relative; z-index: 1; }
+
+/* 2. Three envelopes, one family: green in front, cream and gold behind. */
+.three { position: relative; width: min(100%, 1040px, 105svh); aspect-ratio: 940 / 340; margin-bottom: clamp(32px, 6svh, 72px); }
+.three img { position: absolute; bottom: 0; width: 42%; border-radius: var(--radius-paper); box-shadow: 0 20px 34px -14px rgba(8,23,15,.5), 0 2px 6px rgba(8,23,15,.2); }
+.three img:nth-child(1) { left: 0; } .three img:nth-child(2) { right: 0; } .three img:nth-child(3) { left: 26%; width: 48%; bottom: -5%; }
+
+/* 3. A wall of small envelopes, each with a guest's name: the headline, drawn. */
+.named { --w: clamp(212px, 21vw, 292px); list-style: none; margin: 0 0 clamp(24px, 4svh, 40px); padding: 0; display: grid; grid-template-columns: repeat(5, var(--w)); gap: clamp(12px, 1.6vw, 22px); width: max-content; justify-self: start; position: relative; left: 50%; transform: translateX(-50%); } /* runs off both sides of the screen by the same amount */
+.named li { container-type: inline-size; position: relative; aspect-ratio: 2 / 1; display: grid; align-content: center; justify-items: center; text-align: center; padding-bottom: 12%; box-sizing: border-box; border-radius: var(--radius-paper); color: var(--khadi-50); background: url("../art/looks/a-envelope.webp") center / 100% 100%; box-shadow: 0 14px 22px -12px rgba(8,23,15,.55), 0 1px 3px rgba(8,23,15,.25); }
+.named b { font-family: var(--font-display); font-weight: 400; font-size: 7.4cqw; line-height: 1.2; } .named span { font-size: 6cqw; line-height: 1.5; color: var(--gold-300); } .named [lang="hi"], .named [lang="mr"] { font-family: var(--font-display); font-size: 6.6cqw; }
+.named .gold { background-image: linear-gradient(90deg, var(--green-900) 38%, transparent 62%), url("../art/looks/d-envelope.webp"); align-content: center; justify-items: start; text-align: left; padding: 0 0 0 9%; }
+.named .gold::after, .named .cream::after { content: ""; position: absolute; inset: 5px; border: 1.25px solid var(--gold-400); pointer-events: none; }
+.named .cream { background: var(--khadi-0) url("../art/looks/h-name-cream.webp") center / 100% 100%; color: var(--text); } .named .cream span { color: var(--gold-ink); } .named .cream::after { border-color: var(--gold-600); }
+
+/* 4. The colours turned round: a cream envelope, standing in a green pond. */
+.e4::after { content: ""; position: absolute; z-index: 0; bottom: 0; left: 50%; width: max(100%, 1100px); aspect-ratio: 2800 / 560; transform: translateX(-50%); background: url("../art/looks/h-pond-low.webp") bottom / 100% auto no-repeat; pointer-events: none; }
+.single { position: relative; z-index: 1; width: min(100%, clamp(330px, 54svh, 540px)); margin-bottom: clamp(36px, 4vw, 64px); } .single img { border-radius: var(--radius-paper); box-shadow: 0 26px 44px -10px rgba(4,14,9,.75), 0 0 0 1px rgba(4,14,9,.25); }
+
+@media (min-width: 860px) {
+  .e1 main { grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: clamp(40px, 8vw, 120px); }
+  .open { width: clamp(340px, 36vw, 440px); justify-self: end; } .e1 .text h1 { font-size: clamp(3rem, 1rem + 3.6vw, 4rem); }
+}
+@media (max-width: 859px) { .e1 .text { text-align: center; } }
+@media (max-width: 700px) {
+  .three { aspect-ratio: 342 / 300; width: min(100%, 400px); } .three img, .three img:nth-child(3) { width: 74%; } .three img:nth-child(1) { left: 0; bottom: auto; top: 0; } .three img:nth-child(2) { top: 17%; bottom: auto; } .three img:nth-child(3) { left: 13%; bottom: 0; }
+  .named { --w: 200px; grid-template-columns: repeat(3, var(--w)); } .named li:nth-child(n + 10) { display: none; }
+  .nav { min-height: 72px; } .in-b .enter, .in-c .enter { padding-inline: 14px; } .in-d .enter img { width: 24px; height: 24px; }
+}
+@media (max-width: 360px) { .logo { font-size: 1rem; } .text h1 { font-size: 1.9rem; } .in-d .enter img { display: none; } }

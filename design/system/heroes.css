@@ -1,0 +1,75 @@
+/* Five hero directions for the landing page, on the green and faded gold flower the owner likes. No cards, no water.
+   One idea each, and one movement each. Loads after components.css. data-h picks one: scan, names, word, coin, flower. */
+.hero { --edge: clamp(20px, 4vw, 56px); --low: 0px; position: relative; isolation: isolate; height: calc(100svh - var(--low)); min-height: calc(560px - var(--low)); overflow: clip; color: var(--khadi-50); background: radial-gradient(circle at 50% 35%, #1F6456, #164A3E 55%, #0E3129); }
+.hero::before { content: ""; position: absolute; z-index: -3; left: 50%; top: 50%; width: 135vmin; aspect-ratio: 1; translate: -50% -50%; background: url("../art/looks/n-gold.webp") center / contain no-repeat; opacity: .13; }
+.hero[hidden] { display: none; }
+.nav { position: absolute; z-index: 10; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 76px; padding-inline: clamp(20px, 4vw, 56px); }
+.logo { display: flex; align-items: center; min-height: 44px; color: var(--gold-300); font-family: var(--font-display); text-decoration: none; white-space: nowrap; font-size: clamp(1.0625rem, .9rem + 1vw, 1.625rem); } .logo b { font-weight: 400; line-height: 1.5; }
+.logo span { margin-left: clamp(8px, 1.2vw, 16px); padding-left: clamp(8px, 1.2vw, 16px); border-left: var(--hairline) solid var(--gold-400); line-height: 1.2; }
+.enter { display: grid; place-items: center; min-height: var(--tap-min); padding: 0 var(--s-4); border-radius: var(--radius-control); background: rgba(12, 34, 25, .62); color: var(--gold-300); font-weight: 600; text-decoration: none; white-space: nowrap; transition: transform var(--dur-tap) var(--ease-paper), background var(--dur-tap); }
+.enter:active { transform: scale(var(--press-scale)); } @media (hover: hover) and (pointer: fine) { .enter:hover { background: var(--green-950); } }
+.hero :focus-visible { outline: var(--focus-width) solid var(--gold-300); outline-offset: 4px; }
+
+.hero .in { position: absolute; inset: 76px var(--edge) max(20px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: var(--s-3); pointer-events: none; } .hero .in > * { pointer-events: auto; }
+.hero h1 { margin: 0; font: 400 min(13vw, 8.2svh)/1.06 var(--font-display); letter-spacing: -.01em; text-wrap: balance; overflow-wrap: break-word; }
+.hero .tell { margin: 0; max-width: 34ch; font-size: var(--text-lg); line-height: 1.45; text-wrap: pretty; }
+.hero .btn { text-decoration: none; background: var(--khadi-50); color: var(--green-800); box-shadow: inset 0 0 0 4px var(--khadi-50), inset 0 0 0 5px var(--gold-600); } @media (hover: hover) and (pointer: fine) { .hero .btn:hover { background: var(--khadi-0) !important; } }
+.hero .in > .btn { margin-top: auto; flex: none; position: relative; z-index: 5; }
+
+/* The pond: a strip of painted water, and lotuses planted one by one */
+.pond-row { position: absolute; z-index: -1; inset: auto 0 0; height: var(--h, 46%); pointer-events: none; }
+.pond-row::after { content: ""; position: absolute; z-index: 3; inset: auto 0 0; height: var(--water, 84px); background: url("../art/looks/n-water.webp") center bottom / auto 100% repeat-x; mask: linear-gradient(transparent, #000 30%); }
+.pond-row i { position: absolute; bottom: 0; left: var(--x); width: var(--w); height: var(--t); margin-left: calc(var(--w) / -2); overflow: clip; overflow-clip-margin: 8px; }
+.pond-row i::before { content: ""; position: absolute; inset: 0 0 auto; aspect-ratio: 150 / 760; background: var(--pic) center top / 100% auto no-repeat; transform: translateY(var(--sink, 0)) scaleX(var(--turn, 1)); transition: transform 900ms cubic-bezier(.22, 1, .36, 1) var(--d, 0ms); }
+.pond-row i.leaf::before { aspect-ratio: 220 / 700; }
+.pond-row .out::before, .early .pond-row i::before { --sink: calc(var(--t) + 12px); }
+
+/* 1. Scan: the poster's own QR, live, on a lotus leaf */
+.pad { position: relative; display: grid; place-items: center; align-self: center; width: clamp(140px, 100svh - var(--low) - 446px, min(74vw, 400px)); aspect-ratio: 1; flex: none; margin-top: var(--s-2); color: inherit; text-decoration: none; border-radius: 50%; background: url("../art/looks/w-pad.webp") center / contain no-repeat; transition: transform 160ms var(--ease-paper); }
+.pad:active { transform: scale(.98); } .pad .code { width: 62%; } .pad svg { display: block; width: 100%; }
+.pad::before { content: ""; position: absolute; z-index: -2; left: calc(50% - 5px); top: 92%; width: 10px; height: 60svh; background: linear-gradient(90deg, #3c6b3d, #7fae6a 45%, #35613a); border-radius: 6px; }
+.hero .hint { align-self: center; color: var(--gold-300); font-weight: 600; margin: 0; padding: 0 var(--s-3); }
+[data-h="scan"] .pad { transition: transform 1000ms cubic-bezier(.22, 1, .36, 1); } [data-h="scan"].early .pad { transform: translateY(70svh); }
+
+/* 2. Names: the heading is a form. Every letter plants a lotus */
+[data-h="names"] .in { align-items: center; text-align: center; } [data-h="names"] h1 { font-size: min(7.6vw, 4.6svh); color: var(--gold-300); }
+.who { display: grid; justify-items: center; width: 100%; font-family: var(--font-display); line-height: 1; } .who label { width: 100%; }
+.who input { width: 100%; padding: 0; border: 0; background: none; color: var(--khadi-50); text-align: center; font: 400 var(--size, 17vw)/1.16 var(--font-display); height: min(1.22em, 13svh); caret-color: var(--gold-300); outline: 0; text-overflow: ellipsis; }
+.who input::placeholder { color: rgba(247, 241, 229, .5); opacity: 1; } .who label { border-bottom: 2px dashed rgba(226, 194, 122, .65); } .who label:focus-within { border-bottom: 4px solid var(--gold-300); margin-bottom: -2px; } .hero .who input:focus-visible { outline: 0; } /* the thick gold line is the focus mark */
+.who .and { font-size: min(9vw, 5svh); line-height: 1.25; color: var(--gold-300); } .who .hi { min-height: 1.6em; margin: var(--s-2) 0 0; font-size: min(7vw, 4svh); line-height: 1.6; color: var(--gold-300); }
+[data-h="names"] .tell { text-shadow: 0 1px 12px #12463a; } [data-h="names"] .btn { max-width: 420px; }
+
+/* 3. Word: the word itself, standing in the pond */
+.big { position: absolute; z-index: -2; left: 50%; bottom: var(--sits, 15svh); translate: -50% 0; margin: 0; font: 400 min(46vw, 36svh)/1.4 var(--font-display); white-space: nowrap; color: transparent; background: linear-gradient(100deg, #b98a3a, #f0d898 28%, #d1aa55 48%, #f3e2b4 66%, #a9782e); background-clip: text; -webkit-background-clip: text; padding: 0 .06em; }
+.back-row { z-index: -3; } [data-h="word"] .big { transition: opacity 700ms, transform 1000ms cubic-bezier(.22, 1, .36, 1); } [data-h="word"].early .big { transform: translateY(18%); opacity: 0; }
+
+/* 4. Coin: the amount, and the ₹1 that makes it shagun */
+.sumup { display: flex; align-items: center; justify-content: center; margin: auto 0; font: 400 var(--size, 30vw)/1 var(--font-display); letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: lining-nums; } .sumup .rs { font-size: .62em; margin-right: .06em; color: var(--gold-300); }
+.one { position: relative; flex: none; display: grid; place-items: center; width: .98em; height: .98em; margin-left: .05em; } .one::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: url("../art/looks/d-ground.webp") center / 104% no-repeat; box-shadow: 0 .03em 0 #8d6420, 0 .12em .16em rgba(4, 20, 16, .5); } .one b { position: relative; font: 400 .56em/1 var(--font-display); color: var(--green-800); }
+.one.drop { animation: drop 620ms both; } @keyframes drop { 0% { transform: translateY(-1.7em) rotate(-24deg); animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 55% { transform: none; animation-timing-function: cubic-bezier(.2, .6, .4, 1); } 74% { transform: translateY(-.13em) rotate(5deg); animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 100% { transform: none; } }
+.steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); } .steps3 button { min-height: 52px; border-radius: var(--radius-control); border: 1.5px solid var(--gold-400); background: rgba(12, 34, 25, .35); color: var(--khadi-50); font: 700 var(--text-lg)/1 var(--font-ui); cursor: pointer; transition: transform var(--dur-tap); } .steps3 button:active { transform: scale(.97); } .steps3 [aria-pressed="true"] { background: var(--gold-300); color: var(--green-950); }
+[data-h="coin"] .btn { margin-top: var(--s-2) !important; }
+
+/* 5. Flower: the faded gold flower behind the page lights up, with the QR at its heart */
+[data-h="flower"]::before { display: none; }
+.bloom { position: absolute; z-index: -2; left: 50%; top: 55%; width: min(112vw, 58svh); aspect-ratio: 1; translate: -50% -50%; }
+.bloom::before, .bloom::after { content: ""; position: absolute; inset: 0; background: url("../art/looks/n-gold.webp") center / contain no-repeat; } .bloom::before { opacity: .14; }
+@property --lit { syntax: "<percentage>"; inherits: true; initial-value: 100%; }
+.bloom::after { --lit: 100%; mask: radial-gradient(closest-side, #000 calc(var(--lit) - 12%), transparent var(--lit)); transition: --lit 1500ms cubic-bezier(.3, .7, .2, 1) 150ms; } .early .bloom::after { --lit: 12%; }
+.heart { position: absolute; z-index: 1; left: 50%; top: 50%; width: 41%; aspect-ratio: 1; translate: -50% -50%; display: grid; place-items: center; border-radius: 50%; background: url("../art/looks/d-ground.webp") center / 100% no-repeat; } .heart .code { width: 66%; } .heart svg { display: block; width: 100%; }
+[data-h="flower"] h1 { font-size: min(11.4vw, 6.6svh); } [data-h="flower"] h1 span { display: block; }
+[data-h="flower"] .in { align-items: center; text-align: center; } [data-h="flower"] .tell { text-align: center; margin-top: auto; } [data-h="flower"] .btn { margin-top: 0 !important; }
+[data-h="flower"]::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: 34%; background: linear-gradient(transparent, #0e3129 62%); pointer-events: none; }
+
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .hero .in { inset: 76px var(--edge) clamp(24px, 5svh, 48px); }
+  .hero h1 { font-size: min(6.6vw, 13.5svh); max-width: 11.5ch; } .hero .btn { width: auto; min-width: 270px; } .hero .in > .btn { align-self: flex-start; }
+  [data-h="scan"] .in { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr auto auto 1.1fr; gap: var(--s-5) 4vw; } [data-h="scan"] :is(h1, .tell, .btn) { grid-column: 1; margin: 0; } [data-h="scan"] h1 { align-self: end; } [data-h="scan"] .pad { grid-area: 1 / 2 / 5 / 3; justify-self: center; align-self: start; width: min(33vw, 54svh); margin: calc(1svh + 40px) 0 0; } [data-h="scan"] .hint { grid-area: 1 / 2; justify-self: center; align-self: start; margin-top: 1svh; } [data-h="scan"] .in > .btn { align-self: start; justify-self: start; }
+  .pond-row { --water: 104px; }
+  [data-h="names"] .in { gap: var(--s-4); } [data-h="names"] h1 { max-width: none; font-size: min(3.6vw, 6svh); } .who { grid-template-columns: 1fr auto 1fr; align-items: end; column-gap: 2vw; max-width: 1240px; } .who .and { font-size: calc(var(--size) * .62); line-height: 1.7; } .who input { height: 1.22em; } .who .hi { grid-column: 1 / -1; font-size: min(3vw, 5svh); } [data-h="names"] .in > .btn { align-self: center; margin-top: 0; } [data-h="names"] .tell { max-width: none; }
+  .big { font-size: min(32vw, 60svh); --sits: 1svh; } [data-h="word"] .in { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto 1fr; align-items: start; gap: var(--s-3) 4vw; } [data-h="word"] h1 { grid-column: 1; max-width: none; font-size: min(4.2vw, 8svh); white-space: nowrap; } [data-h="word"] .tell { grid-column: 1; max-width: none; } [data-h="word"] .in > .btn { grid-area: 1 / 2 / 3 / 3; margin: 6px 0 0; }
+  [data-h="coin"] .in { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; gap: var(--s-4) 4vw; } [data-h="coin"] h1 { font-size: min(4.6vw, 9svh); max-width: none; } [data-h="coin"] .tell { grid-area: 3 / 1; align-self: end; max-width: 40ch; } [data-h="coin"] .sumup { grid-area: 2 / 1 / 3 / 3; } .steps3 { grid-area: 1 / 2; width: 330px; margin-top: 10px; } [data-h="coin"] .in > .btn { grid-area: 3 / 2; align-self: end; justify-self: end; }
+  .bloom { top: 51%; width: min(50vw, 90svh); } [data-h="flower"] .in { display: grid; grid-template-columns: 1fr min(48vw, 86svh) 1fr; grid-template-rows: 1fr auto; text-align: left; } [data-h="flower"] h1 { display: contents; } [data-h="flower"] h1 span { align-self: center; font-size: min(4.3vw, 9svh); line-height: 1.08; } [data-h="flower"] h1 span + span { grid-column: 3; } [data-h="flower"] .tell { text-align: left; align-self: end; margin: 0; max-width: 26ch; } [data-h="flower"] .in > .btn { grid-column: 3; align-self: end; justify-self: end; } [data-h="flower"]::after { height: 18%; opacity: .6; }
+}
+@media (max-width: 360px) { .logo { font-size: .9375rem; } .enter { padding: 0 var(--s-3); } } @media (max-height: 640px) and (max-width: 899px) { .hero .tell { font-size: var(--text-md); } .hero .hint { display: none; } .pad { width: clamp(140px, 100svh - var(--low) - 372px, 74vw); } .bloom { top: 56%; width: min(100vw, 46svh); } }
+@media (prefers-reduced-motion: reduce) { .hero *, .hero *::before, .hero *::after { transition: none !important; animation: none !important; } }

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shubh Lifafa couple setup board</title>
+<link rel="stylesheet" href="../system/components.css">
+<link rel="stylesheet" href="../system/board.css">
+<style>
+  .board { grid-template-columns: repeat(9, 440px); }
+  #c3e { grid-area: 2 / 3; } #desk { grid-area: 2 / 1 / 3 / 3; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="lattice" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0H18M0 0V18" stroke="#D1AA55" stroke-width=".6" opacity=".16"/>
+      <circle cx="9" cy="9" r="1" fill="#D1AA55" opacity=".22"/>
+    </pattern>
+    <pattern id="lining" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="22" height="22" fill="#12301F"/>
+      <path d="M0 0H22M0 0V22" stroke="#D1AA55" stroke-width=".7" opacity=".55"/>
+      <circle cx="11" cy="11" r="5" fill="none" stroke="#D1AA55" stroke-width=".8" opacity=".8"/>
+      <circle cx="11" cy="11" r="1.6" fill="#D1AA55" opacity=".8"/>
+    </pattern>
+    <symbol id="seal" viewBox="0 0 60 60">
+      <path class="seal-wax" d="M30 2C38 1 45 6 50 9C57 15 59 22 58 30C60 38 55 45 50 51C44 57 37 59 30 58C22 60 15 55 10 50C3 44 1 37 2 30C0 22 5 15 10 9C16 3 23 3 30 2Z"/>
+      <circle class="seal-inner" cx="30" cy="30" r="20"/><circle class="seal-ring" cx="30" cy="30" r="17.5"/>
+    </symbol>
+    <symbol id="petal" viewBox="0 0 20 34">
+      <path d="M10 1C2 11 2 24 10 33C18 24 18 11 10 1Z" fill="currentColor" opacity=".9"/><path d="M10 6V29" stroke="#C98C86" stroke-width=".8"/>
+    </symbol>
+    <symbol id="coin" viewBox="0 0 56 56">
+      <circle cx="28" cy="28" r="26" fill="#E2C27A"/><circle cx="28" cy="28" r="26" fill="none" stroke="#9A7628" stroke-width="2"/>
+      <circle cx="28" cy="28" r="20.5" fill="none" stroke="#9A7628" stroke-width="1.3"/>
+      <path d="M12 20a17 17 0 0 1 10-8" stroke="#F3E2B4" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <text x="28" y="35" text-anchor="middle" font-family="Mukta" font-weight="700" font-size="19" fill="#5A4212">₹1</text>
+    </symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="tick" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="#F7F1E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="arch" viewBox="0 0 312 90">
+      <path d="M0 90V60C0 40 40 30 80 26C120 22 140 12 156 0C172 12 192 22 232 26C272 30 312 40 312 60V90Z" fill="#F7F1E5"/>
+      <path d="M8 90V62C8 46 44 37 82 33C120 29 142 20 156 9C170 20 192 29 230 33C268 37 304 46 304 62V90" fill="none" stroke="#9A7628" stroke-width="1.25"/>
+    </symbol>
+    <symbol id="pocket" viewBox="0 0 360 70">
+      <clipPath id="pocket-clip"><path d="M0 12C70 16 130 22 180 36C230 22 290 16 360 12V70H0Z"/></clipPath>
+      <image href="../art/looks/a-pocket.webp" y="2" width="360" height="70" preserveAspectRatio="xMidYMid slice" clip-path="url(#pocket-clip)"/>
+      <path class="e-edge" d="M0 12C70 16 130 22 180 36C230 22 290 16 360 12"/>
+    </symbol>
+    <symbol id="env-closed" viewBox="0 0 300 150">
+      <clipPath id="env-clip"><rect width="300" height="150" rx="5"/></clipPath>
+      <g clip-path="url(#env-clip)"><image href="../art/looks/a-envelope.webp" width="300" height="150"/>
+      <path d="M0 0H300V14C282 32 236 50 190 58C171 61 160 80 150 100C140 80 129 61 110 58C64 50 18 32 0 14Z" transform="translate(0 3)" fill="#08170F" opacity=".35"/>
+      <path class="e-flap" d="M0 0H300V14C282 32 236 50 190 58C171 61 160 80 150 100C140 80 129 61 110 58C64 50 18 32 0 14Z"/><path d="M0 0H300V14C282 32 236 50 190 58C171 61 160 80 150 100C140 80 129 61 110 58C64 50 18 32 0 14Z" fill="url(#lattice)"/></g>
+      <path class="e-edge" d="M0 14C18 32 64 50 110 58C129 61 140 80 150 100C160 80 171 61 190 58C236 50 282 32 300 14"/>
+      <use href="#seal" x="126" y="76" width="48" height="48"/>
+      <image href="../art/looks/a-seal.webp" x="136.5" y="86.5" width="27" height="27"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="board-head">
+  <h1>Shubh Lifafa couple setup</h1>
+  <p>Every setup screen in order, with what the couple taps between them. Scroll sideways. To comment, turn on the annotation toolbar (bottom right), click anything, write the change, then copy the notes and paste them to Claude. <a href="landing.html">Landing page</a> <a href="guest-flow-v4.html">Guest flow</a> <a href="poster-maker.html">Poster maker</a> <a href="ledger.html">Ledger</a> <a href="share-and-save.html">Trusted person and Excel</a></p>
+  <ol class="progress" aria-label="Project progress">
+    <li class="done">Research</li><li class="done">Design system v0</li><li class="done">Guest side v1</li>
+    <li class="done">Couple setup</li><li class="done">Poster maker</li><li class="done">Ledger</li><li class="done">Trusted person, export</li><li class="now">Landing page</li><li>Build</li><li>Case study</li>
+  </ol>
+  <nav class="flow" aria-label="Setup steps">
+    <a href="#c1">Start</a><a href="#c2">Names</a><a href="#c3">UPI ID</a><a href="#c4">Is it yours</a><a href="#c5">Goal</a><a href="#c6">Save</a><a href="#c7">Code</a><a href="#c8">Partner</a><a href="#c9">Ready</a><a href="#c3e">Mistake</a><a href="#desk">Computer or iPad</a>
+  </nav>
+</header>
+
+<main class="canvas"><div class="board">
+
+  <figure id="c1">
+    <p class="tag">C1 Start</p>
+    <div class="arrow" aria-hidden="true"><span>Start</span></div>
+    <div class="phone setup ">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="main mid">
+        <div class="env-front"><p class="word" lang="hi">शगुन</p><span class="blank"></span><span class="blank short"></span></div>
+        <div class="center"><h2>Make your shagun envelope</h2>
+        <p class="lead">Guests scan it at your wedding and send shagun straight to you.</p></div>
+      </div>
+      <div class="low"><button class="btn btn-primary">Start</button><button class="btn btn-text">I've already made one</button></div>
+    </div>
+    <figcaption><b>1. Start</b>The envelope is blank. Filling it in is the setup, so there is no separate progress bar to read.</figcaption>
+  </figure>
+
+  <figure id="c2">
+    <p class="tag">C2 Names</p>
+    <div class="arrow" aria-hidden="true"><span>Next</span></div>
+    <div class="phone setup ">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="top"><button class="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="step">1 of 5</span></div>
+      <div class="main">
+        <div class="env-front"><p class="word" lang="hi">शगुन</p><p class="names">Ananya &amp; Rohan</p><p class="date">14 February 2027</p></div>
+        <h2>Who is getting married?</h2>
+        <div class="grp">
+          <div class="field"><label for="mn1">Your name</label><input id="mn1" value="Ananya" autocomplete="given-name"></div>
+          <div class="field"><label for="mn2">Your partner's name</label><input id="mn2" value="Rohan" autocomplete="off"></div>
+          <button class="btn btn-text btn-small swap">Swap the order</button>
+          <div class="field"><label for="mdt">Wedding date</label><input id="mdt" value="14 February 2027"></div>
+        </div>
+      </div>
+      <div class="low"><button class="btn btn-primary">Next</button></div>
+    </div>
+    <figcaption><b>2. Names and date</b>Each word is written on the envelope as they type it. Families care whose name comes first, so the order can be swapped.</figcaption>
+  </figure>
+
+  <figure id="c3">
+    <p class="tag">C3 UPI ID</p>
+    <div class="arrow" aria-hidden="true"><span>Their UPI app opens, they come back</span></div>
+    <div class="phone setup ">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="top"><button class="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="step">2 of 5</span></div>
+      <div class="main">
+        <div class="env-front"><p class="word" lang="hi">शगुन</p><p class="names">Ananya &amp; Rohan</p><p class="date">14 February 2027</p></div>
+        <h2>Where should shagun go?</h2>
+        <div class="field"><label for="u1">UPI ID</label><input id="u1" value="ananyarohan@okhdfc" autocapitalize="off" spellcheck="false" aria-describedby="u1h"><p class="hint" id="u1h">It's in your UPI app, under your profile.</p></div>
+        <p class="private"><svg width="16" height="16" aria-hidden="true"><use href="#lock"/></svg>Shagun goes straight to this account. We never hold it.</p>
+      </div>
+      <div class="low"><button class="btn btn-primary">Check in my UPI app</button><p class="under">It opens your app with this ID. You don't need to pay.</p></div>
+    </div>
+    <figcaption><b>3. UPI ID</b>The one answer that must be right: a wrong letter sends every gift to a stranger. So the button checks it instead of just moving on.</figcaption>
+  </figure>
+
+  <figure id="c4">
+    <p class="tag">C4 Is it yours</p>
+    <div class="arrow" aria-hidden="true"><span>Yes, that's us</span></div>
+    <div class="phone setup ">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="top"><button class="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="step">2 of 5</span></div>
+      <div class="main" aria-hidden="true">
+        <div class="env-front"><p class="word" lang="hi">शगुन</p><p class="names">Ananya &amp; Rohan</p><p class="date">14 February 2027</p></div>
+        <h2>Where should shagun go?</h2>
+        <div class="field"><label for="u2">UPI ID</label><input id="u2" value="ananyarohan@okhdfc" autocapitalize="off" spellcheck="false" aria-describedby="u2h"><p class="hint" id="u2h">It's in your UPI app, under your profile.</p></div>
+        <p class="private"><svg width="16" height="16" aria-hidden="true"><use href="#lock"/></svg>Shagun goes straight to this account. We never hold it.</p>
+      </div>
+      <div class="low"><button class="btn btn-primary">Check in my UPI app</button><p class="under">It opens your app with this ID. You don't need to pay.</p></div>
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="sheet" role="dialog" aria-labelledby="chk">
+        <span class="grab" aria-hidden="true"></span>
+        <div class="center"><h2 id="chk">Did you see your own name?</h2>
+        <p class="lead">Your UPI app shows whose account it is. It should be one of you.</p></div>
+        <div class="acts"><button class="btn btn-primary">Yes, that's us</button><button class="btn btn-secondary">No, change the ID</button></div>
+      </div>
+    </div>
+    <figcaption><b>4. Is it yours?</b>We can't look up a bank account, but their UPI app can. They read the name there and tell us.</figcaption>
+  </figure>
+
+  <figure id="c5">
+    <p class="tag">C5 Goal</p>
+    <div class="arrow" aria-hidden="true"><span>Add this goal, or skip</span></div>
+    <div class="phone setup ">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="top"><button class="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="step">3 of 5</span></div>
+      <div class="main">
+        <div class="env-front"><p class="word" lang="hi">शगुन</p><p class="names">Ananya &amp; Rohan</p><p class="date">14 February 2027</p><svg class="coin" viewBox="0 0 56 56" role="img" aria-label="One rupee coin"><use href="#coin"/></svg></div>
+        <h2>Saving for something?</h2>
+        <div class="grp">
+          <div class="picks" role="group" aria-label="What are you saving for">
+            <button class="pick" aria-pressed="true">Our first home</button><button class="pick" aria-pressed="false">Honeymoon</button><button class="pick" aria-pressed="false">Something else</button>
+          </div>
+          <div class="field amount"><label for="ga">How much would you like to reach?</label><div class="prefix-box"><input id="ga" value="5,00,000" inputmode="numeric" aria-describedby="gah"></div>
+          <p class="hint" id="gah">Guests see a percentage, never this amount.</p></div>
+        </div>
+      </div>
+      <div class="low"><button class="btn btn-primary">Add this goal</button><button class="btn btn-text">Skip, no goal</button></div>
+    </div>
+    <figcaption><b>5. A goal, if they want one</b>The ID is checked, so the ₹1 coin is now stuck on the envelope, as on a real lifafa. One goal only, and skipping is just as easy.</figcaption>
+  </figure>
+
+  <figure id="c6">
+    <p class="tag">C6 Save</p>
+    <div class="arrow" aria-hidden="true"><span>Send code</span></div>
+    <div class="phone setup ">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="top"><button class="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="step">4 of 5</span></div>
+      <div class="main">
+        <div class="env-front"><p class="word" lang="hi">शगुन</p><p class="names">Ananya &amp; Rohan</p><p class="date">14 February 2027</p><svg class="coin" viewBox="0 0 56 56" role="img" aria-label="One rupee coin"><use href="#coin"/></svg></div>
+        <div><h2>Save your envelope</h2>
+        <p class="lead">Your number is how you get back in. There's no password.</p></div>
+        <div class="field"><label for="ph">Mobile number</label><input id="ph" value="+91 98765 43210" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="low"><button class="btn btn-primary">Send code</button></div>
+    </div>
+    <figcaption><b>6. Save</b>Sign-up comes last, once there is something worth saving.</figcaption>
+  </figure>
+
+  <figure id="c7">
+    <p class="tag">C7 Code</p>
+    <div class="arrow" aria-hidden="true"><span>Code is right</span></div>
+    <div class="phone setup ">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="top"><button class="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="step">4 of 5</span></div>
+      <div class="main">
+        <div class="env-front"><p class="word" lang="hi">शगुन</p><p class="names">Ananya &amp; Rohan</p><p class="date">14 February 2027</p><svg class="coin" viewBox="0 0 56 56" role="img" aria-label="One rupee coin"><use href="#coin"/></svg></div>
+        <div><h2>Enter the code</h2>
+        <p class="lead">We sent 6 digits to +91 98765 43210.</p></div>
+        <div class="field code"><label for="otp">Code</label><input id="otp" value="482 913" inputmode="numeric" autocomplete="one-time-code"></div>
+        <div class="links"><button class="btn btn-text btn-small">Send it again</button><button class="btn btn-text btn-small">Change number</button></div>
+      </div>
+      <div class="low"><button class="btn btn-primary">Save your envelope</button></div>
+    </div>
+    <figcaption><b>7. Code</b>One wide field instead of six small boxes, so phones can fill it in from the message.</figcaption>
+  </figure>
+
+  <figure id="c8">
+    <p class="tag">C8 Partner</p>
+    <div class="arrow" aria-hidden="true"><span>Add Rohan, or skip</span></div>
+    <div class="phone setup ">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="top"><button class="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="step">5 of 5</span></div>
+      <div class="main">
+        <div class="env-front"><p class="word" lang="hi">शगुन</p><p class="names">Ananya &amp; Rohan</p><p class="date">14 February 2027</p><svg class="coin" viewBox="0 0 56 56" role="img" aria-label="One rupee coin"><use href="#coin"/></svg></div>
+        <div><h2>Add Rohan's number</h2>
+        <p class="lead">Then Rohan can open your shagun list too, and do everything you can.</p></div>
+        <div class="field"><label for="ph2">Rohan's mobile number</label><input id="ph2" value="+91 90110 43786" type="tel" autocomplete="off" aria-describedby="ph2h"><p class="hint" id="ph2h">We won't message Rohan. You send the link yourself.</p></div>
+      </div>
+      <div class="low"><button class="btn btn-primary">Add Rohan</button><button class="btn btn-text">Skip for now</button></div>
+    </div>
+    <figcaption><b>8. Partner's number</b>Two people are getting married, so both get full access. It comes after the envelope is saved, so skipping loses nothing. They can add the number later in the list, under More.</figcaption>
+  </figure>
+
+  <figure id="c9">
+    <p class="tag">C9 Ready</p>
+    
+    <div class="phone setup ">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="wordmark" lang="hi">शुभ लिफ़ाफ़ा</div>
+      <div class="main mid">
+        <svg class="envelope tilt" viewBox="0 0 300 150" aria-hidden="true"><use href="#env-closed"/></svg>
+        <div class="center"><h2>Your envelope is ready</h2>
+        <p class="lead">Next, put it on a poster so guests can scan it at the wedding.</p></div>
+      </div>
+      <div class="low two"><button class="btn btn-primary">Make your poster</button><button class="btn btn-secondary">See what guests see</button><button class="btn btn-text">Do this later</button></div>
+    </div>
+    <figcaption><b>9. Ready</b>The envelope turns over, sealed. It is the same one guests open on S1. The next job is the poster, because guests only reach the couple through it.</figcaption>
+  </figure>
+
+  <figure id="c3e">
+    <p class="tag">C3 with a mistake</p>
+    <div class="arrow down" aria-hidden="true"><span>ID looks wrong</span></div>
+    <div class="phone setup ">
+      <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2Zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.3A7.8 7.8 0 0 0 8 3.9a7.8 7.8 0 0 0-5.3 2.1l1.2 1.3A6 6 0 0 1 8 5.7Zm0 3.4c.7 0 1.3.2 1.8.6L8 11.6 6.2 9.7c.5-.4 1.1-.6 1.8-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill-opacity=".4"/></svg></span></div>
+      <div class="top"><button class="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="step">2 of 5</span></div>
+      <div class="main">
+        <div class="env-front"><p class="word" lang="hi">शगुन</p><p class="names">Ananya &amp; Rohan</p><p class="date">14 February 2027</p></div>
+        <h2>Where should shagun go?</h2>
+        <div class="field"><label for="u3">UPI ID</label><input id="u3" value="ananyarohan.okhdfc" aria-invalid="true" aria-describedby="u3e"><p class="error" id="u3e">A UPI ID has an @ in it, like name@bank.</p></div>
+        <p class="private"><svg width="16" height="16" aria-hidden="true"><use href="#lock"/></svg>Shagun goes straight to this account. We never hold it.</p>
+      </div>
+      <div class="low"><button class="btn btn-primary" disabled>Check in my UPI app</button><p class="under">It opens your app with this ID. You don't need to pay.</p></div>
+    </div>
+    <figcaption><b>3, with a mistake</b>Says what is missing and what it should look like. The button waits until it is fixed.</figcaption>
+  </figure>
+
+  <figure id="desk" class="wide">
+    <p class="tag">Computer or iPad</p>
+    <div class="desk">
+      <div class="left"><div class="env-front"><p class="word" lang="hi">शगुन</p><p class="names">Ananya &amp; Rohan</p><p class="date">14 February 2027</p></div></div>
+      <div class="right">
+        <div class="top"><button class="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="step">1 of 5</span></div>
+        <h2>Who is getting married?</h2>
+        <div class="grp">
+          <div class="field"><label for="dn1">Your name</label><input id="dn1" value="Ananya" autocomplete="given-name"></div>
+          <div class="field"><label for="dn2">Your partner's name</label><input id="dn2" value="Rohan" autocomplete="off"></div>
+          <button class="btn btn-text btn-small swap">Swap the order</button>
+          <div class="field"><label for="ddt">Wedding date</label><input id="ddt" value="14 February 2027"></div>
+        </div>
+        <button class="btn btn-primary">Next</button>
+      </div>
+    </div>
+    <figcaption><b>Computer or iPad</b>The envelope stays on the left while the questions change on the right. Every step uses this split. Step 2 shows a QR to scan, because UPI apps only open on a phone.</figcaption>
+  </figure>
+
+</div></main>
+<script type="module">
+  // Agentation annotation toolbar, copy mode: notes stay in this browser until copied.
+  import React from "https://esm.sh/react@18.3.1";
+  import { createRoot } from "https://esm.sh/react-dom@18.3.1/client";
+  import { Agentation } from "https://esm.sh/agentation@3.1.2?deps=react@18.3.1,react-dom@18.3.1";
+  const host = document.createElement("div");
+  document.body.append(host);
+  createRoot(host).render(React.createElement(Agentation));
+</script>
+</body>
+</html>

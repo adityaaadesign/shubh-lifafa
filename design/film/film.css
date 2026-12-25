@@ -1,0 +1,57 @@
+/* Stage colours are the portfolio's: beige, dark brown ink, softer brown. The product brings its own green and gold. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #E8E1D0; overflow: hidden; }
+#stage { position: relative; width: 1920px; height: 1080px; background: #E8E1D0; overflow: hidden; color: #332107; font-family: Switzer, sans-serif; transform-origin: 0 0; }
+.at { position: absolute; left: 0; top: 0; }
+u { text-decoration: none; }
+[lang=hi], h3 { font-family: "Rozha One"; font-weight: 400; }
+
+.cap { position: absolute; left: 120px; top: 540px; width: 770px; }
+.cap h2, #end h1 { font-weight: 600; font-size: 96px; line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
+.cap p, #end p { margin-top: 30px; font-weight: 500; font-size: 56px; line-height: 1.18; text-wrap: balance; letter-spacing: -.03em; color: #665944; font-variant-numeric: tabular-nums; }
+.w { display: inline-block; overflow: hidden; padding: .06em .05em .16em; margin: -.06em -.05em -.16em; vertical-align: top; } .w i { display: inline-block; font-style: normal; }
+#end { position: absolute; left: 0; right: 0; top: 770px; text-align: center; } #end h1 { font-size: 120px; } #end p { margin-top: 18px; }
+
+.pile .e { position: absolute; left: -330px; top: -170px; width: 660px; height: 340px; background-size: 100% 100%; border-radius: 4px; box-shadow: 0 18px 40px -14px rgba(51,33,7,.5); display: grid; place-items: center; font: 400 46px "Rozha One"; padding-bottom: 70px; }
+.pile .cream { background-image: url(../art/looks/w-cream.webp); color: #2A241C; } .pile .green { background-image: url(../art/looks/w-green.webp); color: #E2C27A; }
+.pile .e::after { content: ""; position: absolute; inset: 0; background: #E8E1D0; opacity: var(--fade, 0); border-radius: 4px; }
+
+.env { width: 1500px; height: 960px; } .env i { position: absolute; left: 0; width: 1500px; background-size: 100% 100%; }
+.back { top: 0; height: 960px; background: url(../art/looks/h-open-back.webp) bottom / 1500px 1500px #12301F !important; }
+.flapin { top: -539px; height: 540px; background-image: url(../art/looks/h-flap-in.webp); transform-origin: 50% 100%; }
+.pocket { top: 100px; height: 860px; background-image: url(../art/looks/h-pocket.webp); }
+.flap { top: 0; height: 540px; background-image: url(../art/looks/h-flap.webp); transform-origin: 50% 0; filter: drop-shadow(0 10px 14px rgba(4,16,10,.45)); }
+.env .wax { left: 635px; top: 415px; width: 230px; height: 230px; background-image: url(../art/looks/h-seal.webp); filter: drop-shadow(0 8px 10px rgba(4,16,10,.4)); }
+.petals i { position: absolute; width: 34px; height: 88px; margin: -44px -17px; background: url(../art/looks/p-petal.webp) center / 100% 100%; }
+
+.poster { width: 740px; height: 1046px; box-shadow: 0 40px 80px -30px rgba(51,33,7,.55); border-radius: 4px; } .poster img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 4px; }
+.scan { position: absolute; left: 50%; top: 57.6%; width: 330px; height: 330px; margin: -165px; }
+.scan i { position: absolute; width: 54px; height: 54px; border: solid #FFFCF6; border-width: 7px 0 0 7px; border-radius: 14px 0 0 0; } .scan i:nth-child(2) { right: 0; rotate: 90deg; } .scan i:nth-child(3) { right: 0; bottom: 0; rotate: 180deg; } .scan i:nth-child(4) { bottom: 0; rotate: 270deg; }
+.scan b { position: absolute; left: 14px; right: 14px; top: 0; height: 5px; background: #FFFCF6; border-radius: 9px; }
+
+.slip { width: 800px; height: 620px; padding-top: 74px; background: #FFFCF6; border-radius: 6px; box-shadow: inset 0 0 0 16px #FFFCF6, inset 0 0 0 18px #9A7628, 0 14px 30px -12px rgba(12,34,25,.5); text-align: center; color: #2A241C; font-family: Mukta; }
+.slip b, .slip span, .slip em { display: block; } .slip b { font-size: 112px; line-height: 1; } .slip span { font-size: 42px; color: #5C5243; margin-top: 14px; } .slip em { font-style: normal; font-size: 46px; color: #7C1F26; } .slip svg { position: absolute; right: 52px; top: 52px; width: 116px; height: 116px; }
+
+.card { width: 800px; height: 960px; color: #2A241C; font-family: Mukta; filter: drop-shadow(0 30px 40px rgba(51,33,7,.28)); }
+.card .arch { position: absolute; left: 0; top: 0; width: 800px; height: 231px; } .card .body { position: absolute; inset: 230px 0 0; background: #F7F1E5; text-align: center; box-shadow: inset 21px 0 0 -1px #F7F1E5, inset -21px 0 0 -1px #F7F1E5, inset 23px 0 0 -1px #9A7628, inset -23px 0 0 -1px #9A7628; }
+.card h2 { font-size: 100px; line-height: 1; margin-top: -106px; font-weight: 400; } .card .for { font: italic 40px "Tiro Devanagari Hindi", serif; margin-top: 14px; }
+.chips, .tiles { position: absolute; left: 70px; right: 70px; top: 88px; display: flex; gap: 18px; }
+.chips u { flex: 1; height: 104px; display: grid; place-items: center; border: 2px solid #9A7628; border-radius: 22px; background: #FFFCF6; font-weight: 700; font-size: 38px; }
+.tiles u { flex: 1; position: relative; overflow: hidden; height: 176px; display: grid; place-items: end center; padding-bottom: 28px; border: 2.5px solid #9A7628; border-radius: 110px 110px 6px 6px; background: #FFFCF6; font-weight: 700; font-size: 44px; } .tiles s { position: absolute; left: 50%; top: 18px; width: 46px; height: 74px; margin-left: -23px; background: url(../art/looks/p-lotus-2.webp) center top / 46px auto no-repeat; }
+.coinrow { position: absolute; left: 70px; right: 70px; top: 310px; height: 132px; padding: 0 30px; display: flex; align-items: center; gap: 26px; border: 2.5px dashed #9A7628; border-radius: 24px; text-align: left; font-size: 38px; line-height: 1.25; } .coinrow svg { width: 84px; height: 84px; flex: none; } .coinrow b { font-weight: 600; } .coinrow span { display: block; font-size: 32px; color: #5C5243; }
+.sum { position: absolute; left: 70px; right: 70px; top: 490px; display: flex; justify-content: space-between; align-items: baseline; font-size: 40px; color: #5C5243; } .sum b { font-size: 76px; line-height: 1; color: #2A241C; font-variant-numeric: tabular-nums; }
+.private { position: absolute; left: 70px; right: 70px; top: 590px; height: 84px; display: flex; align-items: center; gap: 18px; padding: 0 26px; border-radius: 16px; background: #E9E8DB; font-size: 36px; } .private svg { width: 42px; height: 42px; }
+
+.sheet { width: 800px; height: 860px; background: #F7F1E5; border-radius: 48px; box-shadow: 0 40px 80px -30px rgba(51,33,7,.45); text-align: center; color: #2A241C; font-family: Mukta; }
+.grip { position: absolute; left: 350px; top: 28px; width: 100px; height: 9px; border-radius: 9px; background: #D8CAAE; }
+.big { display: block; font-size: 128px; line-height: 1; padding-top: 92px; } .to { display: block; font-size: 42px; color: #5C5243; margin-top: 8px; }
+.one { position: absolute; left: 64px; right: 64px; top: 356px; height: 124px; display: grid; place-items: center; border-radius: 26px; background: #173D2D; color: #F7F1E5; font-weight: 600; font-size: 46px; box-shadow: inset 0 0 0 7px #173D2D, inset 0 0 0 9px #9A7628; }
+.wrong { position: absolute; left: 150px; right: 150px; top: 540px; height: 112px; display: grid; place-items: center; border-radius: 56px; background: #A3333A; color: #FFFCF6; font-weight: 600; font-size: 42px; }
+.apps { position: absolute; left: 64px; right: 64px; top: 340px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } .apps u { height: 128px; display: grid; place-items: center; border: 2.5px solid #9A7628; border-radius: 26px; background: #FFFCF6; } .apps img { height: 52px; width: auto; max-width: 240px; }
+.idrow { position: absolute; left: 64px; right: 64px; top: 660px; padding-top: 34px; border-top: 2px solid #D8CAAE; display: flex; justify-content: space-between; align-items: center; text-align: left; } .idrow span { display: block; font-size: 32px; color: #5C5243; } .idrow b { font-size: 40px; font-weight: 600; } .idrow u { padding: 18px 44px; border: 2.5px solid #9A7628; border-radius: 24px; font-size: 38px; font-weight: 600; background: #FFFCF6; }
+
+.list { width: 860px; height: 940px; border-radius: 26px; background: #EEE5D3; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(51,33,7,.5); color: #2A241C; font-family: Mukta; }
+.list .head { height: 270px; padding: 46px 54px; color: #F7F1E5; background: linear-gradient(90deg, #173D2D 62%, rgba(23,61,45,0) 88%), #173D2D url(../art/looks/h-pocket.webp) center bottom / 860px 493px; } .list h3 { font-size: 44px; line-height: 1.2; color: #E2C27A; } .list .head b { font-size: 104px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.rows { position: relative; } .row { position: absolute; left: 0; right: 0; height: 134px; padding: 0 54px; display: grid; grid-template-columns: 1fr 250px; border-bottom: 2px solid #D8CAAE; }
+.row p { display: flex; flex-direction: column; justify-content: center; line-height: 1.25; font-size: 40px; font-weight: 600; } .row p + p { text-align: right; border-left: 8px double rgba(163,51,58,.7); font-weight: 700; font-variant-numeric: tabular-nums; } .row small { font-size: 32px; font-weight: 400; color: #5C5243; } .row small[lang=hi] { font-size: 34px; } .row .todo { color: #74561A; font-weight: 600; }
+.row .how { position: relative; height: 40px; } .row .how small { position: absolute; right: 0; white-space: nowrap; }

@@ -1,0 +1,40 @@
+{
+  "skills": {
+    "agentation": {
+      "commit": "f27a3d8975e28f2e7b4e4e1759645a6db7c2397b",
+      "computedHash": "ed02242bc9972be126f2332f3e6972f01d994385027d02975c7974fa1050337a",
+      "skillPath": "skills/agentation/SKILL.md",
+      "source": "benjitaylor/agentation",
+      "sourceType": "github"
+    },
+    "agentation-self-driving": {
+      "commit": "f27a3d8975e28f2e7b4e4e1759645a6db7c2397b",
+      "computedHash": "2f262be9341cef3680906a441efaba2821e8bac87caea18ffb04303f34f9b201",
+      "skillPath": "skills/agentation-self-driving/SKILL.md",
+      "source": "benjitaylor/agentation",
+      "sourceType": "github"
+    },
+    "ai-image-generator": {
+      "commit": "1260fa7439b36b18dbf16648ccc7fb44783f6c23",
+      "computedHash": "226e5257bcf16e44680a2a34c84f4be67a380c12e7f54cbd9f2e2eaf191da1d9",
+      "skillPath": "plugins/design-assets/skills/ai-image-generator/SKILL.md",
+      "source": "jezweb/claude-skills",
+      "sourceType": "github"
+    },
+    "canvas-design": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "1866477474e694f562261008bb6a817e53f027b6347b062fbd1e2ee2eb83f20d",
+      "skillPath": "skills/canvas-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "find-skills": {
+      "commit": "cf40f6eb937e8ec9212250622e95d59b276f6802",
+      "computedHash": "049631f8f56e3cab50f24a50e0f05aaa2ba8f0181e68e15b4566dad0e5c03883",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

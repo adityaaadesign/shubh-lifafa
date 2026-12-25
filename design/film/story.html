@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The story of Shubh Lifafa</title>
+<!-- The 3D film. Everything is worked out from the time alone: draw(t). Open in a browser to play it (space = pause, arrows = step, ?t=12 = start there).
+     FILM=story node render-tour.mjs photographs it with real motion blur; sound-tour.py makes the sound from CUES in tour.js. -->
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@500,600,700&display=block">
+<link rel="stylesheet" href="../system/fonts/fonts.css">
+<style>body { margin: 0; background: #332107; overflow: hidden } canvas { display: block; width: 100vw; height: 100vh; object-fit: contain }</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head>
+<body>
+<script>addEventListener("error", e => window.ERR = e.message + " " + e.lineno); addEventListener("unhandledrejection", e => window.ERR = String(e.reason));</script>
+<script src="../system/qr-make.js"></script>
+<script type="module" src="story.js"></script>
+</body>
+</html>

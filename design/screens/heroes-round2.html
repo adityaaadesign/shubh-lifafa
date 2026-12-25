@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14463B">
+<title>Pick a hero: Shubh Lifafa</title>
+<link rel="stylesheet" href="../system/components.css">
+<link rel="stylesheet" href="../system/heroes.css">
+<link rel="stylesheet" href="../system/heroes-round2.css">
+<style>
+  html, body { margin: 0; background: #0E3129; font-family: var(--font-ui); font-size: var(--text-md); line-height: var(--leading-body); overflow-x: clip; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  .hero { --low: var(--bar); } body { --bar: 60px; } .bare { --bar: 0px; } .bare .bar { display: none; }
+  .bar { position: fixed; z-index: 30; inset: auto 0 0; height: var(--bar); display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 8px; background: var(--green-950); }
+  .bar button { flex: 0 1 auto; min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--radius-inner); background: none; color: var(--khadi-100); font: 600 var(--text-xs)/1.1 var(--font-ui); cursor: pointer; } .bar [aria-pressed="true"] { background: var(--gold-300); color: var(--green-950); } .bar button:focus-visible { outline: 2px solid var(--gold-300); outline-offset: 2px; } .bar .size { margin-left: 20px; border: 1px solid var(--gold-400); }
+  .try { position: fixed; z-index: 20; inset: 0 0 var(--bar); display: grid; place-items: center; background: #08170f; } .try[hidden] { display: none; } .try iframe { width: 390px; height: min(780px, 100% - 24px); border: 0; border-radius: 28px; box-shadow: 0 0 0 7px #1c1c1c; }
+  @media (max-width: 899px) { .bar .size { display: none; } .bar button { padding: 0 9px; } }
+</style>
+</head>
+<body>
+<header class="nav"><a class="logo" href="landing.html" target="_top"><b lang="hi">शुभ लिफ़ाफ़ा</b><span>Shubh Lifafa</span></a><a class="enter" href="couple-setup.html#signin" target="_top">Sign in</a></header>
+<main>
+<section class="hero" data-h="marigold"><canvas aria-hidden="true"></canvas><div class="in">
+  <h1><span>The wedding</span>
+    <span>envelope,</span>
+    <span>now on UPI</span></h1>
+  <p class="tell">Your guests pay by UPI and leave a blessing. It goes straight to you.</p>
+  <a class="btn" href="couple-setup.html" target="_top">Make our envelope</a>
+</div></section>
+
+<section class="hero" data-h="silk" hidden><canvas aria-hidden="true"></canvas><div class="in">
+  <h1><span>Wedding gifts,</span>
+    <span>straight to</span>
+    <span>your bank</span></h1>
+  <p class="tell">Guests pay by UPI and leave a blessing with their name.</p>
+  <a class="btn" href="couple-setup.html" target="_top">Make our envelope</a>
+</div></section>
+
+<section class="hero" data-h="petals" hidden><canvas aria-hidden="true"></canvas><div class="in">
+  <h1><span>Every guest’s</span>
+    <span>gift, in</span>
+    <span>one place</span></h1>
+  <p class="tell">They pay by UPI and leave a blessing. You keep the list.</p>
+  <a class="btn" href="couple-setup.html" target="_top">Make our envelope</a>
+</div></section>
+
+<section class="hero" data-h="lamp" hidden><canvas aria-hidden="true"></canvas><div class="in">
+  <h1><span>Envelopes,</span>
+    <span>without</span>
+    <span>the paper</span></h1>
+  <p class="tell">Your guests pay by UPI and leave a blessing. It goes straight to you.</p>
+  <a class="btn" href="couple-setup.html" target="_top">Make our envelope</a>
+</div></section>
+
+<section class="hero" data-h="mirror" hidden><canvas aria-hidden="true"></canvas><div class="in">
+  <h1><span>Your guests give.</span>
+    <span>You see every</span>
+    <span>name.</span></h1>
+  <p class="tell">They pay by UPI and leave a blessing. The money goes straight to you.</p>
+  <a class="btn" href="couple-setup.html" target="_top">Make our envelope</a>
+</div></section>
+</main>
+<div class="try" hidden></div>
+<nav class="bar" aria-label="Pick a hero"><button data-go="marigold">1 Marigold</button><button data-go="silk">2 Silk</button><button data-go="petals">3 Petals</button><button data-go="lamp">4 Lamp</button><button data-go="mirror">5 Mirror</button><button class="size" aria-pressed="false">Phone view</button></nav>
+<script>
+(() => {
+  const all = [...document.querySelectorAll(".hero")], tabs = [...document.querySelectorAll("[data-go]")], view = document.querySelector(".try"), size = document.querySelector(".size"), q = new URLSearchParams(location.search);
+  if (q.has("bare")) document.body.classList.add("bare"); let now = "";
+  window.pick = k => {
+    now = all.some(h => h.dataset.h === k) ? k : "marigold"; all.forEach(h => { h.hidden = h.dataset.h !== now; }); tabs.forEach(b => b.setAttribute("aria-pressed", b.dataset.go === now));
+    const h = all.find(h => !h.hidden); window.LifafaHero?.start(h); if (!q.has("bare")) history.replaceState(null, "", "#" + now); if (!view.hidden) view.innerHTML = `<iframe title="Phone view" src="${location.pathname}?bare#${now}"></iframe>`;
+  };
+  tabs.forEach(b => { b.onclick = () => pick(b.dataset.go); });
+  size.onclick = () => { const on = view.hidden; view.hidden = !on; size.setAttribute("aria-pressed", on); view.innerHTML = ""; if (on) pick(now); };
+  addEventListener("hashchange", () => pick(location.hash.slice(1)));
+  document.addEventListener("DOMContentLoaded", () => pick(location.hash.slice(1)));
+})();
+</script>
+<script src="../system/heroes-round2.js"></script>
+</body>
+</html>
