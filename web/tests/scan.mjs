@@ -1,14 +1,14 @@
 /* How well do the poster QR codes scan? Each poster is made smaller, softer and tilted, then read by two scanners.
    node tests/scan.mjs [address] */
 import { chromium } from "playwright-core"; import jsQR from "jsqr"; import { readBarcodes } from "zxing-wasm/reader"; import sharp from "sharp"; import { mkdirSync } from "node:fs";
-const SITE = process.argv[2] || "http://127.0.0.1:5190"; mkdirSync("shots", { recursive: true });
+const SITE = process.argv[2] || "http://localhost:5191"; mkdirSync("shots", { recursive: true });
 const COUPLES = { usual: ["Meera", "Kabir", "meera.k@okhdfc", "Our first home"], long: ["Aishwaryalakshmi Venkat", "Venkataramanan Subram", "a-very-long-name.with.many.parts.1234567890@okhdfcbank", "A small house by the sea in Goa"], hindi: ["अनन्या", "रोहन", "meera.k@okhdfc", "हमारा घर"] };
 const DOTS = ["now"], LOOKS = ["Lotus pond", "Royal garden", "Little arches", "Gold lotus"];
 const b = await chromium.launch({ channel: "chrome" }), pics = [];
 for (const [who, [one, two, upi, title]] of Object.entries(COUPLES)) { // one at a time: pages open together hold up each other's screenshots
   const c = await b.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2, reducedMotion: "reduce" }), p = await c.newPage();
-  await p.addInitScript(v => localStorage.setItem("lifafa:couple", v), JSON.stringify({ one, two, date: "2027-02-20", upi, goal: { title, amount: 500000 }, phone: "9822014365", mate: "", done: true }));
-  await p.goto(SITE + "/poster-maker"); await p.waitForTimeout(1500);
+  await p.addInitScript(v => { if (!localStorage.s) { localStorage.s = 1; localStorage.setItem("lifafa:couple", v); localStorage.setItem("lifafa:test-user", JSON.stringify("s" + Math.random().toString(36).slice(2) + "@gmail.com")); } }, JSON.stringify({ one, two, date: "2027-02-20", upi, goal: { title, amount: 500000 }, done: true }));
+  await p.goto(SITE + "/poster-maker"); await p.waitForFunction(() => window.lifafa && lifafa.session().user && lifafa.session().ready); await p.waitForTimeout(1500);
   for (const look of LOOKS) { await p.getByRole("button", { name: look }).first().click(); await p.waitForTimeout(500);
     { const dots = "now";
       const png = await p.locator(".stagep .pst").screenshot(); await sharp(png).toFile(`shots/scan-${who}-${look.replace(" ", "-")}.png`); pics.push({ who, look, dots, png }); } } await c.close(); }

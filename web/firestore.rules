@@ -1,0 +1,66 @@
+rules_version = '2';
+// Who may do what. Amounts are private: guests can hand a gift in, but nobody outside the couple and the people they add can read one.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Gmail ignores dots and anything after a +, so the couple may type a.b@gmail.com for ab@gmail.com. Same rule as lib/cloud/keys.ts.
+    function key(email) { return email.lower().matches('.*@g(oogle)?mail[.]com') ? email.lower().split('@')[0].split('[+]')[0].replace('[.]', '') + '@gmail.com' : email.lower(); }
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function me() { return key(request.auth.token.email); }
+    function full(e) { return signedIn() && (e.owner == request.auth.uid || (e.mateKey != '' && e.mateKey == me())); }
+    function helps(e) { return signedIn() && me() in e.helperKeys; }
+    function envelope(id) { return get(/databases/$(database)/documents/envelopes/$(id)).data; }
+    function text(v, least, most) { return v is string && v.size() >= least && v.size() <= most; }
+
+    function goodEnvelope(e) {
+      return e.keys().hasOnly(['one', 'two', 'date', 'upi', 'goal', 'owner', 'ownerEmail', 'mate', 'mateKey', 'helpers', 'helperKeys', 'made'])
+        && text(e.one, 1, 60) && text(e.two, 1, 60) && text(e.date, 10, 10) && text(e.upi, 3, 170)
+        && (e.goal == null || (e.goal.keys().hasOnly(['title', 'amount']) && text(e.goal.title, 1, 60) && e.goal.amount is int && e.goal.amount > 0))
+        && text(e.mate, 0, 200) && text(e.mateKey, 0, 200)
+        && e.helpers is list && e.helpers.size() <= 20 && e.helperKeys is list && e.helperKeys.size() == e.helpers.size();
+    }
+    function goodGift(g) {
+      return g.keys().hasOnly(['from', 'amt', 'how', 'at', 'bless', 'bank', 'by', 'byKey'])
+        && text(g.from, 0, 80) && g.amt is int && g.amt > 0 && g.amt < 1000000000 && g.how in ['upi', 'cash'] && g.at is timestamp && text(g.bless, 0, 140)
+        && (g.get('bank', null) == null || g.bank is bool) && text(g.get('by', ''), 0, 60) && text(g.get('byKey', ''), 0, 200);
+    }
+    // What a guest's phone sends after sealing. It can't claim to be in the bank, or to be cash.
+    function guestGift(g) {
+      return g.keys().hasOnly(['from', 'amt', 'how', 'at', 'bless', 'bank']) && goodGift(g) && g.how == 'upi' && g.bank == null
+        && text(g.from, 1, 60) && g.amt <= 100000 && text(g.bless, 0, 60) && g.at == request.time;
+    }
+
+    match /envelopes/{id} {
+      allow read: if full(resource.data) || helps(resource.data);
+      allow create: if signedIn() && id.matches('[A-Za-z0-9]{8}') && goodEnvelope(request.resource.data)
+        && request.resource.data.owner == request.auth.uid && request.resource.data.ownerEmail == request.auth.token.email;
+      allow update: if full(resource.data) && goodEnvelope(request.resource.data)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['owner', 'ownerEmail', 'made']);
+      allow delete: if false;
+
+      match /gifts/{gift} {
+        allow read: if full(envelope(id)) || helps(envelope(id));
+        allow create: if gift.size() <= 64 && (
+          (exists(/databases/$(database)/documents/envelopes/$(id)) && guestGift(request.resource.data))
+          || (full(envelope(id)) && goodGift(request.resource.data))
+          || (helps(envelope(id)) && goodGift(request.resource.data) && request.resource.data.how == 'cash' && request.resource.data.byKey == me()));
+        // The same guest gift sent twice, because the first answer got lost on a bad line, is not an error.
+        allow update: if (full(envelope(id)) && goodGift(request.resource.data))
+          || (guestGift(request.resource.data) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['at']));
+        allow delete: if full(envelope(id)) || (helps(envelope(id)) && resource.data.get('byKey', '') == me());
+      }
+      // "Signed in" beside a person's name
+      match /seen/{who} {
+        allow read: if full(envelope(id)) || helps(envelope(id));
+        allow create, update: if signedIn() && who == me() && (full(envelope(id)) || helps(envelope(id))) && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time;
+        allow delete: if full(envelope(id));
+      }
+    }
+
+    // The only thing a guest may read: how close the goal is, in %. Never the amount.
+    match /open/{id} {
+      allow get: if true;
+      allow create, update: if full(envelope(id)) && request.resource.data.keys().hasOnly(['pct']) && request.resource.data.pct is int && request.resource.data.pct >= 0 && request.resource.data.pct <= 100;
+    }
+  }
+}

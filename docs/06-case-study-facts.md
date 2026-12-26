@@ -11,8 +11,9 @@ The case study (`design/case-study/index.html`) is written only from this table.
 6. Guests can't see each other's amounts, and their buttons stop at ₹1,000
 7. My single pay button opened WhatsApp on an iPhone, so the app logos came back
 8. I put cash in the same list, so the couple gets one record
-9. What I learned (four lessons, each from one decision above)
-10. It isn't proven until a wedding uses it
+9. The couple signs in with Google, so there's no code to wait for
+10. What I learned (four lessons, each from one decision above)
+11. It isn't proven until a wedding uses it
 
 ## Facts
 | Decision | What the design really does | The problem it solves | What it cost | Source |
@@ -22,12 +23,14 @@ The case study (`design/case-study/index.html`) is written only from this table.
 | Amounts hidden, ₹2,100 button and guest list removed | ₹100, ₹500, ₹1,000, other amount, ₹1 coin; none picked in advance | Small gifts can feel judged | Not recorded | docs/04 rounds 3 to 5, guest page |
 | App logos on iPhone | Four logos, a UPI ID to copy, Show QR; Android keeps one button | The single button opened WhatsApp on an iPhone | More to look at | docs/04 first phone test |
 | Cash and UPI in one list | Every gift is marked; UPI starts as "to check" | We can't see the bank; half a list is no use | The couple checks by hand | docs/04 ledger, docs/05 |
+| Google sign-in for the couple | One button, last in setup; partner and helpers are added by Google email; guests never sign in | A texted code costs money and one more screen; the first test version never sent one | Everyone on the couple's side needs a Google account | docs/04 Google sign-in |
 
 Gateway sum: 2% of ₹501 is ₹10.02, plus 18% GST is ₹11.82, so about ₹12 (Razorpay pricing, checked December 2026).
 
 ## Not proven, so the page says so or leaves it out
 - The new iPhone logos have not been confirmed on a real iPhone.
-- No real wedding has used it, and gifts don't reach the couple's list.
+- No real wedding has used it. Gifts reach the couple's list and helpers can sign in, tried only with test envelopes. **True on the public site only once this version is live; don't publish the page before that.**
+- Nobody was asked how the link, the guest list or the ₹2,100 button felt. The page gives that as the designer's own view.
 - The QR numbers are simulated photos, not real phones.
 - Nameless envelopes, and grandparents finding the steps familiar, come from general knowledge of the custom, not from interviews.
 
@@ -38,7 +41,7 @@ Sealing motion as stills (the film shows it), goal lotus, setup, poster maker, t
 - **Order:** gifts pile up (4 air fryers, 2 mixers), the couple want a first home, shagun by UPI straight to them, the poster at the wedding, the guest's side, the couple's side.
 - **Sound:** Laura (ElevenLabs, free plan: **the elevenlabs.io credit must stay on the page, no commercial use**), plus the original code-made whooshes, hits and plucked string. `sound-classic.py`, `mix-laura.py`. No kalimba any more, so no Kevin MacLeod credit.
 - **Files:** `film/film-laura.mp4` (with sound), `film/film-loop-v4.mp4` (silent), `film/poster-v4.jpg`.
-- The voice says every gift lands in the list. That is the product as designed; the online test version does not do it yet.
+- The voice says every gift lands in the list. The new version does it (checked against the real backend, 2026-12-26); the public site does once that version is live.
 
 ## Older film, v3, no longer on the page (49.5 s, `design/film/tour.*`)
 The owner rejected v2 (`reel.*`): it showed mistakes and rejected ideas. **The film shows only what the app is and how it works, for the couple and the guest. Never mistakes, tests or rejected versions; those belong lower on the page.**

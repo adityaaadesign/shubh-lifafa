@@ -1,7 +1,6 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { clsx } from "clsx";
-import { OTPInput, REGEXP_ONLY_DIGITS } from "input-otp";
 import { ArrowUpDown } from "lucide-react";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -10,43 +9,42 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { AppButtons } from "@/components/app-buttons";
 import { Back, Coin, Private, Qr, Title } from "@/components/bits";
+import { GoogleButton, useBusy } from "@/components/google";
 import { MoneyInput } from "@/components/money-input";
 import { Sheet } from "@/components/sheet";
 import { day, guestLink, type Couple } from "@/lib/couple";
 import { svg } from "@/lib/engines/qr-make";
 import { digits, num, tidy } from "@/lib/money";
-import { mobile, pretty } from "@/lib/phone";
-import { canKeep, settle, useAwake, useCouple } from "@/lib/stores";
+import { goodEmail } from "@/lib/cloud/keys";
+import { canKeep, edit, saveEnvelope, useAwake, useCouple, usePeople, useSession } from "@/lib/stores";
 import { checkLink, useDevice } from "@/lib/upi";
 import { useSteps } from "@/lib/use-steps";
+import { Enter } from "./enter";
 import { GOALS, rules, type Answers } from "./rules";
 
-const ALL = ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "signin"] as const;
+const ALL = ["c1", "c2", "c3", "c4", "c5", "c6", "c8", "c9", "signin"] as const;
 type Step = (typeof ALL)[number];
-const PART: Partial<Record<Step, number>> = { c2: 1, c3: 2, c4: 2, c5: 3, c6: 4, c7: 4, c8: 5 };
+const PART: Partial<Record<Step, number>> = { c2: 1, c3: 2, c4: 2, c5: 3, c6: 4, c8: 5 };
 const slide = { enter: (w: number) => ({ opacity: 0, x: 28 * w }), still: { opacity: 1, x: 0 }, leave: (w: number) => ({ opacity: 0, x: -20 * w }) };
 
 export function Setup() { return useAwake() ? <Flow /> : <div className="phone setup" />; }
 
 function Flow() {
-  const couple = useCouple(), router = useRouter(), device = useDevice(), signing = useRef(false), [nothing, setNothing] = useState(false), [resent, setResent] = useState(false), sent = useRef(false);
+  const couple = useCouple(), router = useRouter(), device = useDevice(), user = useSession(s => s.user), saved = useSession(s => !!s.id && s.role !== "helper"), saving = useBusy(), [had, setHad] = useState("");
+  useState(() => edit(true)); useEffect(() => { edit(true); return () => edit(false); }, []);
   const c = useCouple.getState, put = (x: Partial<Couple>) => { if (!canKeep()) toast("This browser won't keep your envelope. Try without private mode."); c().put(x); };
   // Straight to a later step with nothing filled in: start at the beginning.
   const { step, way, go, back } = useSteps<Step>("c1", ALL, s => {
-    const k = c(), ok = ({ c3: k.one && k.two && k.date, c4: k.upi, c5: k.upi, c6: k.upi || signing.current, c7: sent.current, c8: k.phone, c9: k.done } as Partial<Record<Step, unknown>>)[s];
-    return s === "signin" ? "c1" : ok === undefined || ok ? s : "c1";
+    const k = c(), ok = ({ c3: k.one && k.two && k.date, c4: k.upi, c5: k.upi, c6: k.upi, c8: k.id, c9: k.id } as Partial<Record<Step, unknown>>)[s];
+    return !(s in { c3: 1, c4: 1, c5: 1, c6: 1, c8: 1, c9: 1 }) || ok ? s : "c1";
   });
   const known = c().goal && GOALS.includes(c().goal!.title as never);
   const form = useForm<Answers>({
-    resolver: useMemo(() => zodResolver(rules(() => (signing.current ? c().phone : null))), [c]), reValidateMode: "onSubmit", shouldFocusError: false,
-    defaultValues: { one: c().one, two: c().two, date: c().date, upi: c().upi, goal: !c().goal ? GOALS[0] : known ? c().goal!.title : GOALS[2], title: c().goal && !known ? c().goal!.title : "", amount: c().goal ? num(c().goal!.amount) : "", phone: pretty(c().phone), code: "", mate: pretty(c().mate) },
+    resolver: useMemo(() => zodResolver(rules(() => usePeople.getState().own)), []), reValidateMode: "onSubmit", shouldFocusError: false,
+    defaultValues: { one: c().one, two: c().two, date: c().date, upi: c().upi, goal: !c().goal ? GOALS[0] : known ? c().goal!.title : GOALS[2], title: c().goal && !known ? c().goal!.title : "", amount: c().goal ? num(c().goal!.amount) : "", mate: c().mate },
   });
   const { register, watch, setValue, getValues, trigger, setFocus, clearErrors, formState: { errors } } = form;
   const a = watch(), one = tidy(a.one), two = tidy(a.two), names = [one, two].filter(Boolean).join(" & "), partner = two || "your partner";
-
-  function signIn() { if (!c().done) { setNothing(true); return; } signing.current = true; setValue("phone", ""); go("c6"); }
-  useEffect(() => { if (location.hash === "#signin") { history.replaceState({ depth: 0 }, "", "#c1"); signIn(); } }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (step !== "c7") setResent(false); }, [step]);
 
   // Elders often tap twice, and the second tap lands on the next screen's button. Taps right after a change don't count.
   const moved = useRef(0); useEffect(() => { moved.current = performance.now(); }, [step]); const calm = (f?: () => unknown) => () => { if (performance.now() - moved.current > 350) f?.(); };
@@ -55,17 +53,20 @@ function Flow() {
     if (await trigger(f)) return true;
     const bad = f.find(x => form.getFieldState(x).error); if (bad) setFocus(bad); return false;
   }
-  const finish = (mate: string) => { if (!c().one || !c().two || !c().upi) return go("c2"); put({ mate, done: true, sample: undefined }); settle(); go("c9"); };
+  /** Google's window opens straight from the tap; then the envelope is saved under that account. */
+  const save = () => saving.run(async () => {
+    const r = await saveEnvelope(); if (!r.ok) return r.say; if (r.had) { setHad(r.had); return; }
+    if (c().mate) go("c9"); else go("c8");
+  });
   const link = () => checkLink(c().upi, `${c().one} & ${c().two}`);
 
   const submit: Partial<Record<Step, () => unknown>> = {
-    c1: () => { signing.current = false; go("c2"); },
+    c1: () => go("c2"),
     c2: async () => { if (await good("one", "two", "date")) { put({ one, two, date: a.date }); go("c3"); } },
     c3: async () => { if (await good("upi")) { put({ upi: getValues("upi").replace(/\s/g, "") }); go("c4"); if (device === "phone") location.href = link(); } },
     c5: async () => { if (await good(...(a.goal === GOALS[2] ? ["title" as const] : []), "amount")) { put({ goal: { title: a.goal === GOALS[2] ? tidy(a.title) : a.goal, amount: +digits(a.amount) } }); go("c6"); } },
-    c6: async () => { if (await good("phone")) { sent.current = true; setValue("code", ""); go("c7"); } },
-    c7: async () => { if (!(await good("code"))) return; if (signing.current) return router.push("/ledger"); put({ phone: mobile(getValues("phone")) }); go("c8"); },
-    c8: async () => { if (await good("mate")) finish(mobile(a.mate)); },
+    c6: () => save(),
+    c8: async () => { if (await good("mate")) { usePeople.getState().setMate(goodEmail(a.mate)); go("c9"); } },
     c9: () => router.push("/poster-maker"),
   };
   const field = (name: FieldPath<Answers>, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}, hint?: string) => (
@@ -75,9 +76,9 @@ function Flow() {
   );
   const button = (words: React.ReactNode, kind = "primary", onClick?: () => void) => <button type={onClick ? "button" : "submit"} className={`btn btn-${kind}`} onClick={onClick && calm(onClick)}>{words}</button>;
 
-  const at: Step = step === "c4" ? "c3" : step, plain = at === "c1" || at === "c9";
+  const at: Step = step === "c4" ? "c3" : step, plain = at === "c1" || at === "c9" || at === "signin";
   const ask: Partial<Record<Step, React.ReactNode>> = {
-    c1: <div className="center"><Title>Make your shagun envelope</Title><p className="lead" role="status">{nothing ? "No envelope is saved on this device yet. In this test version it stays on the phone or laptop where you made it." : "Guests scan it at your wedding and send shagun straight to you."}</p></div>,
+    c1: <div className="center"><Title>Make your shagun envelope</Title><p className="lead">Guests scan it at your wedding and send shagun straight to you.</p></div>,
     c2: <><Title>Who is getting married?</Title><div className="grp">
       {field("one", "Your name", { placeholder: "Ananya", autoComplete: "given-name", autoCapitalize: "words", maxLength: 24 })}
       {field("two", "Your partner's name", { placeholder: "Rohan", autoComplete: "off", autoCapitalize: "words", maxLength: 24 })}
@@ -88,32 +89,26 @@ function Flow() {
       <div className="picks" role="group" aria-label="What are you saving for">{GOALS.map(g => <button key={g} type="button" className="pick" aria-pressed={a.goal === g} onClick={() => { setValue("goal", g); clearErrors(); if (g === GOALS[2]) setTimeout(() => setFocus("title")); }}>{g}</button>)}</div>
       {a.goal === GOALS[2] && field("title", "What is it?", { placeholder: "A trip to Ladakh", maxLength: 40 })}
       <div className="field amount"><label htmlFor="amount">How much would you like to reach?</label><div className="prefix-box"><MoneyInput id="amount" placeholder="5,00,000" value={a.amount} input={register("amount").ref} onValue={v => { setValue("amount", v); clearErrors("amount"); }} aria-invalid={!!errors.amount || undefined} aria-describedby="amount-h amount-e" /></div><p className="hint" id="amount-h">Guests see a percentage, never this amount.</p><Wrong id="amount-e" text={errors.amount?.message} /></div></div></>,
-    c6: <><div><Title>{signing.current ? "Open your envelope" : "Save your envelope"}</Title><p className="lead">{signing.current ? "Use the number you saved it with." : "Your number is how you get back in. There's no password."}</p></div>{field("phone", "Mobile number", { type: "tel", placeholder: "98765 43210", autoComplete: "tel" })}</>,
-    c7: <><div><Title>Enter the code</Title><p className="lead" role="status">{resent ? "Still no message in the test version. Any 6 digits will do." : "This is a test version, so no message was sent. Type any 6 digits."}</p></div>
-      <div className="field"><label htmlFor="code">Code</label>
-        <OTPInput id="code" maxLength={6} pattern={REGEXP_ONLY_DIGITS} pasteTransformer={t => t.replace(/\D/g, "")} inputMode="numeric" autoComplete="one-time-code" value={a.code} onChange={v => { setValue("code", v); clearErrors("code"); }} onComplete={() => submit.c7!()} ref={register("code").ref} aria-invalid={!!errors.code || undefined} aria-describedby="code-e"
-          containerClassName="otp" render={({ slots }) => slots.map((s, i) => <span key={i} className={clsx("otp-1", s.isActive && "on", errors.code && "bad")}>{s.char ?? (s.hasFakeCaret && <i />)}</span>)} />
-        <Wrong id="code-e" text={errors.code?.message} /></div>
-      <div className="links"><button type="button" className="btn btn-text btn-small" onClick={() => setResent(true)}>Send it again</button><button type="button" className="btn btn-text btn-small" onClick={() => back("c6")}>Change number</button></div></>,
-    c8: <><div><Title>Add {partner}'s number</Title><p className="lead">Then {partner} can open your shagun list too, and do everything you can.</p></div>{field("mate", `${partner}'s mobile number`.replace(/^y/, "Y"), { type: "tel", placeholder: "98765 43210", autoComplete: "off" }, `We won't message ${partner}. You send the link yourself.`)}</>,
+    c6: <><div><Title>{saved ? "Save your changes" : "Save your envelope"}</Title><p className="lead">{user ? `You're signed in as ${user.email}.` : "Your Google account keeps it safe and opens it on any phone. There's no password to make."}</p></div><Private>We see your name and email address, nothing else in your account.</Private></>,
+    signin: <Enter onNew={() => go("c2")} />,
+    c8: <><div><Title>Add {partner}</Title><p className="lead">Then {partner} can sign in too, and do everything you can.</p></div>{field("mate", `${partner}'s Google email`.replace(/^y/, "Y"), { type: "email", inputMode: "email", placeholder: "name@gmail.com", autoCapitalize: "off", autoCorrect: "off", spellCheck: false, autoComplete: "off", maxLength: 120 }, `We won't email ${partner}. You send the link yourself.`)}</>,
     c9: <div className="center"><Title>Your envelope is ready</Title><p className="lead">Next, put it on a poster so guests can scan it at the wedding.</p></div>,
   };
   const low: Partial<Record<Step, React.ReactNode>> = {
-    c1: <>{button("Start")}{button("I've already made one", "text", signIn)}</>,
+    c1: <>{button("Start")}{button("I've already made one", "text", () => go("signin"))}</>,
     c2: button("Next"),
     c3: <>{button(device === "phone" ? "Check in my UPI app" : device === "iphone" ? "Check this ID" : "Check it with my phone")}<p className="under">{device === "phone" ? "It opens your app with this ID. You don't need to pay." : device === "iphone" ? "Your UPI app will show the name. You don't need to pay." : "You'll scan a code. You don't need to pay."}</p></>,
     c5: <>{button("Add this goal")}{button("Skip, no goal", "text", () => { put({ goal: null }); go("c6"); })}</>,
-    c6: button("Send code"),
-    c7: button(signing.current ? "Open your envelope" : "Save your envelope"),
-    c8: <>{button(`Add ${partner}`)}{button("Skip for now", "text", () => finish(""))}</>,
+    c6: <><p className="error" role="alert">{saving.wrong}</p>{user ? <button className="btn btn-primary" disabled={saving.busy}>{saving.busy ? "Saving…" : saved ? "Save your changes" : "Save your envelope"}</button> : <GoogleButton busy={saving.busy} onClick={save} />}</>,
+    c8: <>{button(`Add ${partner}`)}{button("Skip for now", "text", () => go("c9"))}</>,
     c9: <>{button("Make your poster")}{button("See what guests see", "secondary", () => { location.href = guestLink(c()); })}{button("Do this later", "text", () => router.push("/ledger"))}</>,
   };
-  const UP: Partial<Record<Step, Step>> = { c2: "c1", c3: "c2", c4: "c3", c5: "c3", c6: signing.current ? "c1" : "c5", c7: "c6", c8: "c6" }, part = signing.current ? undefined : PART[step], coin = !!couple.upi && !["c1", "c2", "c3"].includes(at);
+  const UP: Partial<Record<Step, Step>> = { c2: "c1", c3: "c2", c4: "c3", c5: "c3", c6: "c5", signin: "c1" }, part = PART[step], coin = !!couple.upi && !["c1", "c2", "c3", "signin"].includes(at);
 
   return (
     <MotionConfig reducedMotion="user">
       <main data-app="setup">
-        <form className="phone setup flow" noValidate onSubmit={e => { e.preventDefault(); calm(submit[at])(); }}>
+        <form className="phone setup flow" noValidate onSubmit={e => { e.preventDefault(); if (!saving.busy) calm(submit[at])(); }}>
           <div className="top">{UP[at] ? <Back onClick={() => back(UP[at]!)} /> : <a className="wordmark-s" lang="hi" href="/">शुभ लिफ़ाफ़ा</a>}
             {part && <div className="parts" role="img" aria-label={`Step ${part} of 5`}>{[1, 2, 3, 4, 5].map(i => <i key={i} className={i <= part ? "on" : ""} />)}</div>}</div>
           <div className={clsx("main", plain && "mid")}>
@@ -129,6 +124,10 @@ function Flow() {
           </div>
           <div className={clsx("low", at === "c9" && "two")}>{low[at]}</div>
         </form>
+        <Sheet open={!!had} onClose={() => router.push("/ledger")} title="You already have an envelope">
+          <p className="lead">This Google account already has the envelope for {had}, so we opened that one. To change its names, date or UPI ID, make your changes here again and save.</p>
+          <div className="acts"><button className="btn btn-primary" onClick={() => router.push("/ledger")}>Open your shagun list</button></div>
+        </Sheet>
         <Sheet open={step === "c4"} onClose={() => back("c3")} title="Did you see your own name?">
           <p className="lead">{device === "iphone" ? "Open your app to see whose account it is. It should be one of you." : device === "phone" ? "Your UPI app shows whose account it is. It should be one of you." : "Scan this with your phone. Your UPI app shows whose account it is, and it should be one of you."}</p>
           {device === "iphone" ? <AppButtons link={link()} /> : device === "computer" && <Qr className="scan" svg={svg(link(), "Code that opens your UPI app")} />}

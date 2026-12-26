@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
+  distDir: process.env.NEXT_PUBLIC_EMU ? ".next-test" : ".next", // the copy that talks to the test backend sits beside the real one
   poweredByHeader: false,
   devIndicators: false,
   turbopack: { root: __dirname },

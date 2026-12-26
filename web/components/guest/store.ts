@@ -2,6 +2,7 @@
    loading → open → amount → from → pay (→ qr) → seal → done, and lost / closed / net when something is wrong. */
 import { flushSync } from "react-dom";
 import { create } from "zustand";
+import { goalAt, Refused, sendGift } from "@/lib/cloud/send";
 import { read, type Envelope } from "@/lib/couple";
 import { asMoney, digits, num, rupees, tidy, UPI_MAX } from "@/lib/money";
 
@@ -26,7 +27,7 @@ export const useGuest = create<State>(() => ({ step: "loading", way: 1, still: t
 const get = useGuest.getState, set = useGuest.setState;
 
 export const total = (g: Gift) => (g.base ? g.base + (g.coin ? 1 : 0) : 0);
-const TOO_MUCH = `UPI allows up to ${rupees(UPI_MAX)} at a time.`;
+const TOO_MUCH = `UPI allows up to ${rupees(UPI_MAX)} at a time. Type a smaller amount.`;
 
 /* ── What this visit is about ── */
 let q = new URLSearchParams(), carried = "", code = "", show: Step | null = null, phone = true, depth = 0, paying = false, timer = 0, unwinding: (() => void) | null = null;
@@ -103,7 +104,7 @@ export function next(): "amount" | "name" | null {
     const wrong = !gift.base ? (custom ? "Type an amount of ₹1 or more." : "Pick an amount, or type your own.") : total(gift) > UPI_MAX ? TOO_MUCH : "";
     set({ wrongAmount: wrong }); if (wrong) return "amount"; go("from");
   } else if (step === "from") {
-    if (!gift.name) { set({ wrongName: "Who should they thank?" }); return "name"; }
+    if (!gift.name) { set({ wrongName: "Write your name, so they know who to thank." }); return "name"; }
     set({ help: null }); go(phone ? "pay" : "qr");
   }
   return null;
@@ -127,11 +128,22 @@ export const notYet = () => { if (!tooSoon()) { paying = false; back(); } };
 const returned = () => { if (document.hidden) { clearTimeout(timer); return; } if (paying && get().step === "pay") go("seal"); }; // back from the UPI app
 
 /* ── Sealing ── */
-async function deliver(rec: Record_) { if (!navigator.onLine) throw new Error("offline"); /* the server call goes here; rec.id lets it ignore a repeat */ return rec.id; }
+/** Puts the gift in the couple's list. The sample couple and posters made before there was a server have nowhere to send it. */
+async function deliver(rec: Record_) {
+  if (!navigator.onLine) throw new Error("offline"); const to = get().couple?.id;
+  if (to) await sendGift(to, { id: rec.id, name: rec.name.slice(0, 60), total: rec.total, bless: rec.bless.slice(0, 60) }); else if (carried) throw new Refused("old poster");
+}
 function reach(rec: { total?: number; pct?: number }) { const g = get().couple?.goal; const pct = !g ? 0 : rec.pct ?? Math.min(100, Math.floor(g.at + (rec.total || 0) / g.perPercent)); rec.pct = pct; set({ pct }); }
+let tries = 0, again_ = 0; // a bad line gets another try after 4 seconds, then 8, up to a minute
 async function post(rec: Record_) {
-  try { await deliver(rec); set({ unsent: rec.waited ? "Back online. Your blessing is on its way." : "", gift: { ...fresh(), name: rec.name } }); keep({ step: "done", paying: false, pct: rec.pct }); } // the amount is wiped from this phone
-  catch { rec.waited = true; set({ unsent: "No internet. Keep this page open and we'll send it when you're back." }); keep({ step: "done", paying: false, unsent: rec }); addEventListener("online", () => post(rec), { once: true }); }
+  clearTimeout(again_); const over = (unsent: string) => { set({ unsent, gift: { ...fresh(), name: rec.name } }); keep({ step: "done", paying: false, pct: rec.pct }); }; // the amount is wiped from this phone
+  try { await deliver(rec); tries = 0; over(rec.waited ? "Back online. Your blessing is in their list." : ""); }
+  catch (e) {
+    if (e instanceof Refused) return over(`We couldn't add this to ${get().couple!.names.join(" & ")}'s list. Your payment isn't affected. Tell them in person.`);
+    rec.waited = true; set({ unsent: navigator.onLine ? "This is taking a while. Keep this page open and we'll keep trying." : "No internet. Keep this page open and we'll send it when you're back." }); keep({ step: "done", paying: false, unsent: rec });
+    let gone = false; const retry = () => { if (gone) return; gone = true; removeEventListener("online", retry); post(rec); };
+    addEventListener("online", retry); again_ = window.setTimeout(retry, Math.min(60, 4 * 2 ** tries++) * 1000);
+  }
 }
 export function seal(main: HTMLElement) {
   if (get().step !== "seal" || tooSoon()) return; paying = false;
@@ -152,6 +164,7 @@ async function load(): Promise<Envelope | null> { // stands in for the server
 async function open() {
   render("loading", { still: true });
   let couple: Envelope | null; try { couple = await load(); } catch { render("net", { still: true }); return; }
+  if (couple?.id && couple.goal) goalAt(couple.id).then(at => { const c = get().couple; if (at !== null && c?.goal) { set({ couple: { ...c, goal: { ...c.goal, at } } }); if (get().step === "done") reach({}); } }); // comes in while they write; nothing waits for it
   set({ couple }); if (!couple) return render("lost", { still: true }); if (couple.closed) return render("closed", { still: true });
   document.title = `Shagun for ${couple.names.join(" & ")}: Shubh Lifafa`;
   if (show) {

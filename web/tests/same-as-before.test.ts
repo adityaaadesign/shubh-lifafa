@@ -8,7 +8,6 @@ import { ShagunXlsx } from "@/lib/engines/ledger-xlsx";
 import { matrix } from "@/lib/engines/qr-make";
 import { sampleGifts } from "@/lib/gifts";
 import { digits } from "@/lib/money";
-import { anyMobile, mobile } from "@/lib/phone";
 import { payLink } from "@/lib/upi";
 
 const old = join(__dirname, "../../design/system"), W = window as any;
@@ -22,7 +21,7 @@ const COUPLES = [
   make({ one: "Aishwaryalakshmi Venkat", two: "Venkataramanan Subram", goal: { title: "ஒரு புதிய வீடு எங்கள் கனவு இல்லம்", amount: 9 }, upi: "a-very-long-name.with.many.parts.1234567890@okhdfcbank" }),
 ];
 describe.runIf(has)("same as the first site", () => {
-  it.each(COUPLES)("poster link for $one & $two", c => { const l = guestLink(c); expect(l).toBe(W.LifafaCouple.link(c)); const h = "#" + l.split("#")[1]; expect(read(h)).toEqual(W.LifafaCouple.read(h)); expect(read(h)?.names).toEqual([c.one, c.two]); });
+  it.each(COUPLES)("poster link for $one & $two", c => { const l = guestLink(c); expect(l).toBe(W.LifafaCouple.link(c)); const h = "#" + l.split("#")[1]; const was = W.LifafaCouple.read(h); if (was.goal) was.goal.perPercent = Infinity; /* changed on purpose: adding the guest's own gift to the % gave the goal's amount away */ expect(read(h)).toEqual(was); expect(read(h)?.names).toEqual([c.one, c.two]); });
   it("QR codes", () => { for (const c of COUPLES) expect(matrix(guestLink(c))).toEqual(W.LifafaQR.matrix(guestLink(c))); });
   it("Hindi names", () => { for (const n of ["Ananya", "Rohan", "Venkataramanan", "Zoya Khan", "Om"]) expect(LifafaHindi.guess(n)).toBe(W.LifafaHindi.guess(n)); });
   it("Excel file", () => { const about = { names: "A & B", date: "14 February 2027", goal: { name: "our first home", amount: 500000 }, today: "25 December 2026" }; expect(Buffer.from(ShagunXlsx.build(sampleGifts(), about))).toEqual(Buffer.from(W.ShagunXlsx.build(sampleGifts(), about))); });
@@ -35,6 +34,5 @@ describe("details", () => {
   });
   it("reads amounts and numbers as people type them", () => {
     expect(digits("₹1,500.50")).toBe("1500"); expect(digits("५०१")).toBe("501"); expect(digits("1 500")).toBe("1500");
-    for (const n of ["98220 14365", "098220 14365", "+91 98220 14365", "919822014365"]) expect(mobile(n)).toBe("9822014365"); expect(mobile("12345")).toBe(""); expect(anyMobile("+44 7700 900123")).toBe("+447700900123");
   });
 });

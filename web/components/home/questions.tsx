@@ -3,11 +3,11 @@ import * as Accordion from "@radix-ui/react-accordion";
 import { Plus } from "lucide-react";
 
 const ALL = [
-  ["What if a guest gives cash?", "That's fine. Add it to the same list."],
-  ["Is it easy for older guests?", "Yes. It takes a few taps, and there's nothing to install. They can also give cash."],
+  ["What if a guest gives cash?", "Add it to the same list. Each gift is marked cash or UPI."],
+  ["Is it easy for older guests?", "There's nothing to install and no account to make. They scan, tap a few times and pay in their own UPI app. They can still give cash."],
   ["How do we know the money came?", "We can't see your bank. Check your bank app, then tick the gift in your list."],
   ["Can we save for something, like a home?", "Yes, one thing. Guests see how close you are in %, not in rupees."],
-  ["What do we need to start?", "Your names, wedding date, UPI ID and mobile number."],
+  ["What do we need to start?", "Your names, wedding date, UPI ID and a Google account."],
 ];
 export function Questions() {
   return (

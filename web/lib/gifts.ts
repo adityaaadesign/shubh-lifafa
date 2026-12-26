@@ -1,5 +1,5 @@
 /** bank (UPI only): true = it's there, false = it never came, null = not checked yet. */
-export type Gift = { id: string; from: string; amt: number; how: "upi" | "cash"; at: string; bless: string; bank?: boolean | null; by?: string };
+export type Gift = { id: string; from: string; amt: number; how: "upi" | "cash"; at: string; bless: string; bank?: boolean | null; by?: string; byKey?: string };
 
 const D = (d: number, t: string) => `2027-02-${d}T${t}:00+05:30`;
 type Row = [from: string, amt: number, how: "upi" | "cash", at: string, bless: string, bank?: boolean | null, by?: string];

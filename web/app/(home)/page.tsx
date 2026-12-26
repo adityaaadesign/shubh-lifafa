@@ -48,7 +48,7 @@ export default function Home() {
         <div className="wrap two">
           <div>
             <h2>All your shagun in one list</h2>
-            <p>UPI gifts are added for you. You add the cash, or ask someone you trust to do it. Save the whole list in Excel.</p>
+            <p>Every gift goes in, UPI and cash, with the name and the blessing. You can save the whole list in Excel.</p>
           </div>
           <table className="reg">
             <caption>An example list</caption>

@@ -8,7 +8,7 @@ import "@/styles/home.css";
 
 export const metadata: Metadata = {
   title: "Shubh Lifafa: wedding shagun by UPI, with a blessing",
-  description: "Put our QR at your wedding. Guests scan it, send shagun by UPI and write a blessing.",
+  description: "Put a QR poster at your wedding. Guests scan it, send shagun by UPI and write a blessing.",
   robots: { index: false },
 };
 export const viewport: Viewport = { themeColor: "#14463B" };

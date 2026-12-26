@@ -2,3 +2,4 @@ shots
 tests
 node_modules
 .next
+.next-test

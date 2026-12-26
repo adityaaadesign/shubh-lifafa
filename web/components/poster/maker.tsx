@@ -9,7 +9,7 @@ import { Sheet } from "@/components/sheet";
 import { day, guestLink, SAMPLE, type Couple } from "@/lib/couple";
 import { LifafaHindi } from "@/lib/engines/hindi";
 import { ShagunPoster as P, type Look, type PosterWords, type Tongue } from "@/lib/engines/poster-art";
-import { current, useAwake, useCouple } from "@/lib/stores";
+import { current, useAwake, useCouple, useSession } from "@/lib/stores";
 import { useSteps } from "@/lib/use-steps";
 import { useWide } from "@/lib/use-wide";
 
@@ -36,7 +36,7 @@ function inside(s: S, qr: S["qr"]): S["qr"] {
 /** Hindi names are filled in from the English ones until the couple write their own. */
 const hindi = (s: S, k: "h1" | "h2") => s[k] || (LifafaHindi.has(s.one + s.two) ? "" : LifafaHindi.guess(k === "h1" ? s.one : s.two).trim());
 
-export function Maker() { const awake = useAwake(), couple = current(useCouple()); return awake ? <Desk key={who(couple)} couple={couple} /> : <div className="phone setup" />; }
+export function Maker() { const awake = useAwake(), couple = current(useCouple()), router = useRouter(), helper = useSession(s => s.role === "helper"); useEffect(() => { if (helper) router.replace("/ledger"); }, [helper, router]); return awake && !helper ? <Desk key={who(couple) + couple.id} couple={couple} /> : <div className="phone setup" />; }
 
 function Desk({ couple }: { couple: Couple }) {
   const router = useRouter(), wide = useWide(), [s, setS] = useState(() => begin(couple)), set = (x: Partial<S>) => setS(o => ({ ...o, ...x }));
@@ -65,12 +65,12 @@ function Desk({ couple }: { couple: Couple }) {
         </div></section>}
         {screen === "p1" && <section className="screen on" id="p1"><div className="phone setup"><div className="top"><Back onClick={home} /></div>
           <div className="main ed"><Title>Pick a poster</Title><div className="stagep">{now}</div>{thumbs}</div>
-          <div className="low"><button className="btn btn-primary" onClick={() => go(own ? "p1b" : "p2")}>{own ? "Add our QR to yours" : "Customise this one"}</button></div></div></section>}
+          <div className="low"><button className="btn btn-primary" onClick={() => go(own ? "p1b" : "p2")}>{own ? "Add your QR to it" : "Customise this one"}</button></div></div></section>}
         {screen === "p2" && <section className="screen on" id="p2"><div className="phone setup"><div className="top"><Back onClick={() => back("p1")} /></div>
           <div className="main ed"><div className="stagep sm">{now}</div>{speak}{change}</div>
           <div className="low"><button className="btn btn-primary" onClick={() => go("p3")}>Next</button></div></div></section>}
         {screen === "p1b" && <section className="screen on" id="p1b"><div className="phone setup"><div className="top"><Back onClick={() => back("p1")} /></div>
-          <div className="main ed"><Title>Add our QR to yours</Title><div className="stagep own-stage"><Poster look="own" words={words} s={s} move={qr => set({ qr: inside(s, qr) })} /></div>
+          <div className="main ed"><Title>Put your QR on it</Title><div className="stagep own-stage"><Poster look="own" words={words} s={s} move={qr => set({ qr: inside(s, qr) })} /></div>
             <div className="opt"><p className="hint-c" aria-live="polite">{s.qr.w <= minQr(s) ? "This is the smallest size we allow." : "Drag the QR to an empty spot."}</p>
               <div className="two"><button className="btn btn-secondary" disabled={s.qr.w <= minQr(s)} onClick={() => set({ qr: inside(s, { ...s.qr, w: s.qr.w - 4 }) })}>Smaller</button><button className="btn btn-secondary" disabled={s.qr.w >= 60} onClick={() => set({ qr: inside(s, { ...s.qr, w: s.qr.w + 4 }) })}>Bigger</button></div>
               <Upload quiet label={s.own ? "Upload a different picture" : "Upload your poster"} onPick={(src, ratio) => setS(o => { const n = { ...o, own: { src, ratio }, design: "own" as const }; return { ...n, qr: inside(n, n.qr) }; })} /></div></div>
@@ -116,7 +116,7 @@ function Upload({ label, quiet, onPick }: { label: string; quiet?: boolean; onPi
   const pick = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0]; e.target.value = ""; if (!f) return;
     if (!/^image\/(png|jpeg|webp)$/.test(f.type)) return setWrong("That file isn't a picture. Choose a JPG or PNG.");
-    const r = new FileReader(); r.onload = () => { const im = new Image(), src = r.result as string; im.onload = () => { setWrong(""); onPick(src, im.naturalWidth / im.naturalHeight); }; im.onerror = () => setWrong("We couldn't open that picture. Try another JPG or PNG."); im.src = src; }; r.readAsDataURL(f);
+    const r = new FileReader(); r.onload = () => { const im = new Image(), src = r.result as string; im.onload = () => { setWrong(""); onPick(src, im.naturalWidth / im.naturalHeight); }; im.onerror = () => setWrong("That picture won't open. Try another JPG or PNG."); im.src = src; }; r.readAsDataURL(f);
   };
   return <span className="upload"><label className={"btn up " + (quiet ? "btn-text btn-small" : "btn-secondary")}><input className="vh" type="file" accept="image/png,image/jpeg,image/webp" onChange={pick} />{label}</label>{wrong && <span className="error" role="alert">{wrong}</span>}</span>;
 }

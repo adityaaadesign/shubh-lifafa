@@ -446,3 +446,17 @@ Owner's notes: too plain, too much text, the goal looked like a box filling up, 
 - **Wedding dates** before 2025 or after 2035 are refused. A pasted SMS code may contain a space.
 - **Faded steps on the landing page** were too pale to read; only the heading's colour marks the current step now.
 - **Lotus pond's leaf is 10% bigger** (2026-12-25). Long names scanned badly. Spacing the dots apart was tried first and didn't help. The real cause was the empty margin: the code's corners met the leaf's dark edge. Long names now read in 50 of 72 tries, up from 24. The code's size and its flowing drops are unchanged (`web/tests/scan.mjs`).
+
+## Google sign-in and a real list (2026-12-25)
+
+Owner's call: only Google sign-in on the couple's side, no phone number, and a free backend. Connected to the real backend on 2026-12-26 and tried with a real Google sign-in and a test gift; not on the public site yet.
+- **Google replaces the phone and the code.** There's no SMS to pay for, no code to type and no password. It still comes last in setup, after the envelope is made. Partner and helpers are added by their Google email.
+- **Guests still need no account.** Their phone hands in one gift and can't read any. The rules are in `web/firestore.rules`.
+- **Firebase, free plan.** Google sign-in, a database and live updates in one place, with no server of ours to run.
+- **The poster link carries the envelope's 8-letter name.** Names, date and UPI ID stay in the link too, so a guest can open it and pay even if our backend is down. Scanning didn't get worse (176 of 216, was 177).
+- **A helper** sees gifts and adds cash. They can't tick the bank, remove what others added, download, make posters or add people. The database refuses it too, not only the screen.
+- **Goal %** no longer adds the guest's own gift at once: the jump would have given the goal's amount away.
+- **Undo** reverses only that one change, so a gift that arrives in between isn't lost.
+- **No signal in the hall:** cash can still be added and is sent later. A guest's blessing is kept and tried again.
+- **Signed out,** the list says it's an example. Signing out leaves nothing of the list on the phone.
+- **Posters made before this** still open and pay, but the blessing can't reach a list, and the guest is told so. Couples who made an envelope earlier are moved in when they first sign in, and need to print a new poster.

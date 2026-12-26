@@ -8,6 +8,6 @@ Live test version: https://shubh-lifafa.vercel.app
 - `design/` design system, screens, painted art, film and case study
 - `docs/` research, brief, flow and every design decision with its reason
 
-There is no server yet: gifts are not sent to the couple's list, and no SMS code is sent.
+The couple's side signs in with Google; guests need no account. Gifts are kept in Firebase (free plan), and `web/firestore.rules` decides who can read them.
 
 Fonts, art and sound have their own licences; the sources are noted beside them.
