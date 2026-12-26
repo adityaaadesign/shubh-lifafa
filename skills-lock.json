@@ -35,6 +35,13 @@
       "source": "anthropics/skills",
       "sourceType": "github"
     },
+    "carousel-writer": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "0f0f5fef3e5729562d47b6470efac8fd353f68be4268489589c1ed448854590b",
+      "skillPath": "skills/carousel-writer/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
     "emil-design-eng": {
       "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
       "computedHash": "04a0079d8c7ffa2223872da7ec4422608ceefa5e07b714355ed9b7000c028b3d",
@@ -54,6 +61,20 @@
       "computedHash": "19fe06f48c6c540268b33c3f88b26439506fa4186d1c0b27fda57acb3876dd66",
       "skillPath": "SKILL.md",
       "source": "op7418/Humanizer-zh",
+      "sourceType": "github"
+    },
+    "ig-carousel": {
+      "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6",
+      "computedHash": "38cb1a4a9a92b649c8c031217c0a82cc766aa888ae7e84e6b42fb651cd54d382",
+      "skillPath": "skills/ig-carousel/SKILL.md",
+      "source": "Jakeschincariol/instagram-agent-skill",
+      "sourceType": "github"
+    },
+    "li-carousel": {
+      "commit": "add2c23882fe79180737d242ff80a5da205eda6a",
+      "computedHash": "ced784622187d9abc134affe3f9dce47c79a3a4db8ccb9aabf21dbe8828af065",
+      "skillPath": "skills/li-carousel/SKILL.md",
+      "source": "Jakeschincariol/linkedin-agent-skill",
       "sourceType": "github"
     }
   },

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Making a UPI payment feel like a wedding envelope · Aditya Bhosale</title>
+<title>A first home instead of a third mixer · Aditya Bhosale</title>
 <!-- Looks like adybh.framer.website: its beige, its two browns, Switzer. To place it there, copy the <article>; every style sits under .sl-case.
      Every claim comes from the facts table in docs/06-case-study-facts.md. Rules: case-study-kit/1-case-study-writing/01-rules-on-one-page.md -->
-<meta name="description" content="A product design case study: wedding guests scan a poster, give shagun by UPI with a blessing, and seal it in an envelope on their phone.">
+<meta name="description" content="A product design case study: wedding guests scan a poster and give money by UPI, straight to the couple, for a goal like their first home.">
 <link rel="preconnect" href="https://api.fontshare.com"><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap">
 <link rel="stylesheet" href="case-study.css">
@@ -19,23 +19,26 @@
 
   <header class="wrap top">
     <p class="name">Shubh Lifafa</p>
-    <h1>Making a UPI payment feel like a wedding envelope</h1>
-    <p class="facts">Product design, from idea to working test version. <a href="https://shubh-lifafa.vercel.app/guest">Try it as a guest</a></p>
+    <h1>A first home instead of a third mixer</h1>
+    <p class="facts">Wedding guests give money by UPI, straight to the couple, for a goal like their first home. I designed it and built a working test version. <a href="https://shubh-lifafa.vercel.app/guest">Try it as a guest</a></p>
     <div class="film">
-      <video id="film" src="film/film-loop-v4.mp4" poster="film/poster-v4.jpg" width="1920" height="1080" muted loop playsinline preload="metadata" aria-label="A film of the app: wedding gifts pile up, but the couple are saving for a first home. Guests scan a poster, give 501 rupees by UPI with a blessing and seal it, and every gift lands in the couple's list"></video>
-      <div class="bar"><button type="button" id="pause">Pause</button><button type="button" id="sound">Watch with sound</button></div>
+      <div class="screen"><video id="film" src="film/film-loop-v6.mp4" poster="film/poster-v5.jpg" width="1920" height="1080" muted loop playsinline preload="metadata" aria-label="A film of the app: wedding gifts pile up, but the couple are saving for a first home. Guests scan a poster, give 501 rupees by UPI with a blessing and seal it, and every gift lands in the couple's list"></video>
+        <button type="button" id="pause" aria-label="Pause the film"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/><path class="i-play" d="M6 3l11 7-11 7z"/></svg></button></div>
+      <div class="bar"><button type="button" id="sound">Watch with sound</button></div>
     </div>
   </header>
 
   <section class="wrap" data-section="Opening">
-    <h2>An envelope is easy to give, and easy to lose track of</h2>
-    <p>You’re at a wedding with ₹501 in an envelope. It joins a pile, and if your name isn’t on it, nobody knows it was you.</p>
-    <p>UPI would keep your name. But asking for it can feel like begging, a small amount can feel judged, and a payment can fail.</p>
+    <h2>It started with a reel about too many mixers</h2>
+    <p>I saw <a href="https://www.instagram.com/p/Dfr2SJdRjFu/">a reel</a> asking people to stop gifting mixers and chip in for the couple’s home instead. We already give money at weddings: shagun, in an envelope.</p>
+    <p>Some envelopes have no name on them, though. UPI would keep the name, but asking can feel like begging, a small gift can feel judged, and a payment can fail.</p>
   </section>
 
   <section class="wrap" data-section="Guest side">
     <h2>A guest scans the poster, pays by UPI and seals the envelope</h2>
     <p>Scanning opens an envelope in the phone’s browser. The guest chooses an amount, adds a name and a blessing, and pays in their own UPI app. Then they come back and seal it.</p>
+    <p>Guests include grandparents, so there’s nothing to install and no account to make.</p>
+    <p>If the couple set a goal, the last screen shows it as a lotus that opens as they get closer. Guests see the percentage, never the total in rupees.</p>
     <ol class="flow" tabindex="0" aria-label="The guest's six screens">
       <li><img src="img/guest-1-open.webp" width="640" height="1391" loading="lazy" alt="Sealed envelope with the couple's names and a Give shagun button"><b>Open</b></li>
       <li><img src="img/guest-2-amount.webp" width="640" height="1391" loading="lazy" alt="Choosing 500 rupees and the one rupee coin"><b>Choose</b></li>
@@ -58,29 +61,6 @@
       <li><img src="img/couple-helper.webp" width="640" height="1391" loading="lazy" alt="Adding a family member who can help"><b>Helper</b></li>
       <li><img src="img/couple-excel.webp" width="640" height="1391" loading="lazy" alt="Downloading the list as an Excel file"><b>Excel</b></li>
     </ol>
-  </section>
-
-  <div class="wrap part"><p>Why it works this way</p></div>
-
-  <section class="wrap" data-section="Context">
-    <h2>We never touch the money, so we can’t see it either</h2>
-    <p>Guests pay the couple’s own UPI ID, so ₹501 arrives as ₹501 and nobody has to trust a new company.</p>
-    <p>A payment gateway could confirm each gift, but it takes about 2% plus tax. So the last screen says “sealed”, never “paid”.</p>
-    <figure class="route">
-      <div><b>With a gateway</b><ol><li>Guest</li><li class="stop">Gateway keeps about ₹12</li><li>Couple gets about ₹489</li></ol></div>
-      <div class="kept"><b>Kept: straight to the couple</b><ol><li>Guest</li><li>Couple gets ₹501</li></ol></div>
-    </figure>
-  </section>
-
-  <section class="wrap" data-section="Envelope">
-    <h2>The phone became the envelope, with no app and no login</h2>
-    <p>Guests include grandparents, so there’s nothing to install and no account to make. The steps are the ones a paper envelope has: open, fill, seal.</p>
-    <p>I tried three looks. In two, you watch an envelope on a screen. In the one I kept, the screen is the envelope.</p>
-    <div class="compare">
-      <figure><img src="img/look-night.webp" width="330" height="624" loading="lazy" alt="An envelope above a dark lotus pond"><figcaption><b>Tried: over a night pond</b> Pretty, but the envelope is a small picture.</figcaption></figure>
-      <figure><img src="img/look-morning.webp" width="330" height="624" loading="lazy" alt="An envelope on a leaf in pink morning light"><figcaption><b>Tried: on a morning leaf</b> The same distance, in softer light.</figcaption></figure>
-      <figure class="kept"><img src="img/look-inside.webp" width="330" height="624" loading="lazy" alt="The whole screen is the envelope"><figcaption><b>Kept: inside the envelope</b> The flap opens and closes around you.</figcaption></figure>
-    </div>
   </section>
 
   <section class="wrap" data-section="Poster">
@@ -126,25 +106,19 @@
     </picture>
   </section>
 
-  <section class="wrap" data-section="Sign-in">
-    <h2>The couple signs in with Google, so there’s no code to wait for</h2>
-    <p>My first version asked for a mobile number and a texted code. But texts cost money, and my test version never really sent one.</p>
-    <p>Google is free and leaves nothing to type. It does mean family helpers need a Google account too. Guests still don’t sign in at all.</p>
-    <div class="compare">
-      <figure><img src="img/old-number.webp" width="640" height="1391" loading="lazy" alt="Earlier screen asking the couple for a mobile number"><figcaption><b>Tried: a mobile number</b> The couple would use it to get back in.</figcaption></figure>
-      <figure><img src="img/old-code.webp" width="640" height="1391" loading="lazy" alt="Earlier screen asking for a six-digit code"><figcaption><b>Tried: a texted code</b> One more screen, and a text to pay for.</figcaption></figure>
-      <figure class="kept"><img src="img/couple-google.webp" width="640" height="1391" loading="lazy" alt="Saving the envelope with one Continue with Google button"><figcaption><b>Kept: one Google button</b> It comes last, once the envelope is made.</figcaption></figure>
-    </div>
+  <section class="wrap" data-section="Smaller choices">
+    <h2>Three smaller choices</h2>
+    <dl class="rows">
+      <div><dt>We never touch the money</dt><dd>Guests pay the couple’s own UPI ID, so ₹501 arrives as ₹501. A payment gateway could confirm each gift, but it takes about 2% plus tax. Without one we can’t see the payment, so the last screen says “sealed”, never “paid”.</dd></div>
+      <div><dt>The phone is the envelope</dt><dd>I tried three looks. In two, you watch an envelope on a screen. In the one I kept, the flap opens and closes around you.</dd></div>
+      <div><dt>The couple signs in with Google</dt><dd>My first version asked for a mobile number and a texted code, but texts cost money. Google is free. It does mean family helpers need a Google account too.</dd></div>
+    </dl>
   </section>
 
   <section class="wrap" data-section="Learned">
     <h2>What I learned</h2>
-    <dl class="learned">
-      <div><dt>I cut the app list too early</dt><dd>It was helping people reach the right app. I only found out by trying my single button on a real iPhone.</dd></div>
-      <div><dt>A QR can look right and never scan</dt><dd>The one that blended in best scanned 0 times out of 72. I couldn’t have told by looking at it.</dd></div>
-      <div><dt>Some things worked, and I still took them out</dt><dd>The WhatsApp link, the guest list and the ₹2,100 button did what I built them to do. I removed them because they could make a guest feel pushed.</dd></div>
-      <div><dt>The list had to replace the family’s register</dt><dd>Families already write down who gave what. My list was only useful once it held the cash gifts as well.</dd></div>
-    </dl>
+    <p>I cut the app list too early. It was helping people reach the right app, and I only found out by trying my single button on a real iPhone.</p>
+    <p>The WhatsApp link, the guest list and the ₹2,100 button did what I built them to do. I still removed them, because they could make a guest feel pushed.</p>
   </section>
 
   <section class="wrap" data-section="Next">
@@ -159,14 +133,14 @@
     <p>Film voice: made with ElevenLabs (<a href="https://elevenlabs.io/">elevenlabs.io</a>).</p>
   </footer>
 
-  <dialog id="full" aria-label="Film with sound"><video id="loud" controls playsinline preload="none" src="film/film-laura.mp4" poster="film/poster-v4.jpg" width="1920" height="1080"></video><form method="dialog"><button>Close</button></form></dialog>
+  <dialog id="full" aria-label="Film with sound"><video id="loud" controls playsinline preload="none" src="film/film-v6.mp4" poster="film/poster-v5.jpg" width="1920" height="1080"></video><form method="dialog"><button>Close</button></form></dialog>
 </article>
 </main>
 <script>
 /* The film: silent and looping while you can see it, paused when you can't, still for people who turn motion off */
 { const v = document.getElementById("film"), b = document.getElementById("pause"), d = document.getElementById("full"), loud = document.getElementById("loud");
   let wanted = !matchMedia("(prefers-reduced-motion: reduce)").matches, seen = false;
-  const sync = () => { wanted && seen && !d.open ? v.play().catch(() => {}) : v.pause(); b.textContent = wanted ? "Pause" : "Play"; };
+  const sync = () => { wanted && seen && !d.open ? v.play().catch(() => {}) : v.pause(); b.classList.toggle("off", !wanted); b.setAttribute("aria-label", wanted ? "Pause the film" : "Play the film"); };
   new IntersectionObserver(e => { seen = e[0].isIntersecting; sync(); }, { threshold: .25 }).observe(v);
   b.onclick = () => { wanted = !wanted; sync(); };
   document.getElementById("sound").onclick = () => { d.showModal(); sync(); loud.currentTime = 0; loud.play().catch(() => {}); };

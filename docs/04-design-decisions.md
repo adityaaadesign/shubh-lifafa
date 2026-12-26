@@ -426,6 +426,8 @@ Owner's notes: too plain, too much text, the goal looked like a box filling up, 
 - **That voice was rejected as unnatural.** Lines had been recorded one by one, which sounds stiff. Now whole passages are read in one flow, with three voices for the owner to choose from.
 - **Sound round 4 (2026-12-25): no voice, no music.** The owner rejected every AI voice and the kalimba, and asked for whooshes and pops that are not the typical ones. Each sound is now a thing from a wedding: silk, envelope paper, coins, petals, glass bangles, beads, steel, hand drums, wax. Each scene change has its own material. The house is built by nine pops that climb in pitch; the seal gets a breath in, a beat of nothing, then wax and a low drum.
 - **Sound round 5 (2026-12-25):** the owner asked for the very first sounds back, with Laura (ElevenLabs) speaking. The first soundtrack's own code is rerun on the new film's timing. The effects dip while she talks and come forward between lines.
+- **Voice reads the captions (2026-12-26):** the owner wants Laura to say the words on screen, lightly reworded so they sound spoken. Picture, effects and music unchanged. She says the product name (owner OK to send it to ElevenLabs) but not the designer credit or the Hindi blessing. Script and timing: `design/film/mix-captions.py`.
+- **Calmer film (2026-12-26, awaiting owner):** the owner found the 50-second film far too fast for the voice, wanted it under a minute, and loves the visuals. So the words were cut from about 130 to 77, Laura was recorded first, and the text and picture were timed to her (56.5 s). Gone: the dinner set as its own moment, "4 air fryers, 2 mixers", "Their home is closer", setting a goal, picking a poster. She no longer says the product name; it stays on screen. Times live in one file, `design/film/calm-plan.json`. **Second pass, same day:** the owner found the pauses between the falling gifts too long and the music too forward. The gifts now land back to back (54 s in all) and the music is 7 dB quieter.
 
 ## Next.js rebuild (2026-12-25)
 - **Same look, sturdier build.** The owner asked for the live site in Next.js with popular libraries, and more polish. The approved look, words and rules stay; only behaviour and movement changed.
@@ -449,7 +451,7 @@ Owner's notes: too plain, too much text, the goal looked like a box filling up, 
 
 ## Google sign-in and a real list (2026-12-25)
 
-Owner's call: only Google sign-in on the couple's side, no phone number, and a free backend. Connected to the real backend on 2026-12-26 and tried with a real Google sign-in and a test gift; not on the public site yet.
+Owner's call: only Google sign-in on the couple's side, no phone number, and a free backend. Connected to the real backend on 2026-12-26 and tried with a real Google sign-in and a test gift, then put live the same day.
 - **Google replaces the phone and the code.** There's no SMS to pay for, no code to type and no password. It still comes last in setup, after the envelope is made. Partner and helpers are added by their Google email.
 - **Guests still need no account.** Their phone hands in one gift and can't read any. The rules are in `web/firestore.rules`.
 - **Firebase, free plan.** Google sign-in, a database and live updates in one place, with no server of ours to run.
@@ -460,3 +462,6 @@ Owner's call: only Google sign-in on the couple's side, no phone number, and a f
 - **No signal in the hall:** cash can still be added and is sent later. A guest's blessing is kept and tried again.
 - **Signed out,** the list says it's an example. Signing out leaves nothing of the list on the phone.
 - **Posters made before this** still open and pay, but the blessing can't reach a list, and the guest is told so. Couples who made an envelope earlier are moved in when they first sign in, and need to print a new poster.
+
+### Case study title (2026-12-26, owner's pick)
+"Making a UPI payment feel like a wedding envelope" is now **"A first home instead of a third mixer"**. The old title described how the payment feels. The product answers the reel: money goes to what the couple is saving for instead of repeated gifts. The envelope is how, so it stays inside the page. The line under the title says what the product is, with "a goal like their first home", because the goal is optional.

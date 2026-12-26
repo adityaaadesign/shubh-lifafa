@@ -3,16 +3,16 @@
 The case study (`design/case-study/index.html`) is written only from this table. Rules: `case-study-kit/1-case-study-writing/01-rules-on-one-page.md`. Finished example: mayureshbhosale.xyz/work/superwallet.
 
 ## The story, from headings alone
-1. Making a UPI payment feel like a wedding envelope
-2. An envelope is easy to give, and easy to lose track of
-3. We never touch the money, so we can't see it either
-4. The phone became the envelope, with no app and no login
+1. A first home instead of a third mixer
+2. It started with a reel about too many mixers
+3. A guest scans the poster, pays by UPI and seals the envelope
+4. The couple makes one envelope and keeps one list
 5. I put the QR on a venue poster, so nobody is asked for money
 6. Guests can't see each other's amounts, and their buttons stop at ₹1,000
 7. My single pay button opened WhatsApp on an iPhone, so the app logos came back
 8. I put cash in the same list, so the couple gets one record
-9. The couple signs in with Google, so there's no code to wait for
-10. What I learned (four lessons, each from one decision above)
+9. Three smaller choices (never touching the money, the phone as envelope, Google sign-in)
+10. What I learned
 11. It isn't proven until a wedding uses it
 
 ## Facts
@@ -29,8 +29,9 @@ Gateway sum: 2% of ₹501 is ₹10.02, plus 18% GST is ₹11.82, so about ₹12 
 
 ## Not proven, so the page says so or leaves it out
 - The new iPhone logos have not been confirmed on a real iPhone.
-- No real wedding has used it. Gifts reach the couple's list and helpers can sign in, tried only with test envelopes. **True on the public site only once this version is live; don't publish the page before that.**
+- No real wedding has used it. Gifts reach the couple's list and helpers can sign in, tried only with test envelopes. Live since 2026-12-26.
 - Nobody was asked how the link, the guest list or the ₹2,100 button felt. The page gives that as the designer's own view.
+- The owner showed it to 3 or 4 people, who liked it (2026-12-26). Not on the page: we need what each person did or said first.
 - The QR numbers are simulated photos, not real phones.
 - Nameless envelopes, and grandparents finding the steps familiar, come from general knowledge of the custom, not from interviews.
 
@@ -40,8 +41,8 @@ Sealing motion as stills (the film shows it), goal lotus, setup, poster maker, t
 ## The film, v4, now on the page (50.2 s, `design/film/story.*`)
 - **Order:** gifts pile up (4 air fryers, 2 mixers), the couple want a first home, shagun by UPI straight to them, the poster at the wedding, the guest's side, the couple's side.
 - **Sound:** Laura (ElevenLabs, free plan: **the elevenlabs.io credit must stay on the page, no commercial use**), plus the original code-made whooshes, hits and plucked string. `sound-classic.py`, `mix-laura.py`. No kalimba any more, so no Kevin MacLeod credit.
-- **Files:** `film/film-laura.mp4` (with sound), `film/film-loop-v4.mp4` (silent), `film/poster-v4.jpg`.
-- The voice says every gift lands in the list. The new version does it (checked against the real backend, 2026-12-26); the public site does once that version is live.
+- **Files:** `film/film-v6.mp4` (with sound; the calmer 54-second cut, 2026-12-26; earlier: `film/film-v5.mp4`, `film/film-captions.mp4`, `film/film-laura.mp4`), `film/film-loop-v6.mp4` (silent), `film/poster-v5.jpg`.
+- The voice says every gift lands in the list. The new version does it (checked against the real backend, 2026-12-26); live since that day.
 
 ## Older film, v3, no longer on the page (49.5 s, `design/film/tour.*`)
 The owner rejected v2 (`reel.*`): it showed mistakes and rejected ideas. **The film shows only what the app is and how it works, for the couple and the guest. Never mistakes, tests or rejected versions; those belong lower on the page.**
