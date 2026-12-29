@@ -22,3 +22,6 @@ img/old-wall.webp {"url":"https://framerusercontent.com/images/PCPZ04HbqCIl3XmYa
 img/old-apps.webp {"url":"https://framerusercontent.com/images/C6FfVVSwiQMJ7fTzJQfGAjdTm1I.webp"}
 img/old-one-button.webp {"url":"https://framerusercontent.com/images/NxzO6cSWO1b47ql3P65vN2UsjRg.webp"}
 framer/shubh-lifafa-film.mp4 {"url":"https://framerusercontent.com/assets/TRGjdIbAxVifCwKZanMBYGFTn4.mp4"}
+film/poster-v5.jpg {"url":"https://framerusercontent.com/images/nvsru91ePpvPaKZiH7uYEZhSaQ.jpg"}
+film/film-loop-v6.mp4 {"url":"https://framerusercontent.com/assets/TzVNCCo6VACOIcurWC3Badw8Yw.mp4"}
+framer/shubh-lifafa-film-v6.mp4 {"url":"https://framerusercontent.com/assets/W4fyaaEghmnTiaV9b5pLN44g3g.mp4"}

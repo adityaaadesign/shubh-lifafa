@@ -18,9 +18,9 @@ const facts = R("../index.html", "utf8").match(/<p class="facts">(.*?)<\/p>/)[1]
 W("CaseStudy.tsx", `import { useEffect, useRef, useState } from "react"
 import { useIsStaticRenderer } from "framer"
 
-const FILM = "${url["film-loop-v4.mp4"]}"
-const FILM_WITH_SOUND = "${url["shubh-lifafa-film.mp4"]}"
-const POSTER = "${url["poster-v4.jpg"]}"
+const FILM = "${url["film-loop-v6.mp4"]}"
+const FILM_WITH_SOUND = "${url["shubh-lifafa-film-v6.mp4"]}"
+const POSTER = "${url["poster-v5.jpg"]}"
 
 const css = \`
 ${css}

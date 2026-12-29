@@ -77,3 +77,38 @@ Case study: link in bio.
 
 **Link for the bio**
 https://adybh.framer.website/studio/shubh-lifafa
+
+## Follow-up reel (with `reel/shubh-lifafa-reel-9x16.mp4`)
+The carousel is already posted on LinkedIn and Instagram. This comes after it.
+
+### LinkedIn
+Two mixers. Four air fryers. One new home to fit them in.
+
+I shared Shubh Lifafa here as a carousel. This is the film, in 54 seconds.
+
+A guest scans a poster at the wedding, chooses an amount, adds a blessing and pays by UPI. The couple see every gift in one list, even the cash.
+
+It's a working test version, and you can try it as a guest. Link in the comments.
+
+What's the most repeated gift you've seen at a wedding?
+
+Voice: elevenlabs.io
+
+**First comment**
+Try it as a guest: https://shubh-lifafa.vercel.app/guest
+Case study: https://adybh.framer.website/studio/shubh-lifafa
+
+### Instagram
+Your friend is getting married. Please don't buy another air fryer 😭
+
+You've seen the slides, now here's the film.
+
+Scan the poster, choose an amount, add a blessing, pay by UPI. It goes straight to the couple.
+
+What's the most repeated gift you've seen at a wedding? Tell me below 👇
+
+Case study: link in bio.
+
+Voice: elevenlabs.io
+
+#indianwedding #weddinggifts #shagun #productdesign #uiuxdesign
