@@ -3,8 +3,8 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
 // The story of Shubh Lifafa: too many mixers, what the couple want, the idea, then the guest's side and the couple's side. The phone screens are the real app, filmed by clips.mjs.
-const PLAN = await (await fetch("calm-plan.json")).json(), LENGTH = PLAN.length, FPS = 30, Q = new URLSearchParams(location.search), RENDER = Q.has("render"), TALL = Q.has("tall"), W = +Q.get("w") || (TALL ? 1080 : 1920), H = TALL ? W * 16 / 9 : W * 9 / 16;
-const fit = (wide, tall) => TALL ? tall : wide; // ?tall = the same film for phones, 9:16: same times, words on top, picture below
+const PLAN = await (await fetch("calm-plan.json")).json(), Q = new URLSearchParams(location.search), HOOK = Q.has("tall") && Q.has("hook"), OFF = HOOK ? 17 / 30 : 0, LENGTH = PLAN.length - OFF, FPS = 30, RENDER = Q.has("render"), TALL = Q.has("tall"), W = +Q.get("w") || (TALL ? 1080 : 1920), H = TALL ? W * 16 / 9 : W * 9 / 16;
+const fit = (wide, tall) => TALL ? tall : wide; // ?tall&hook = the reel: opens by unwrapping gifts, joins the film at 7.05 s and runs OFF seconds ahead of it from there. ?tall = the same film for phones, 9:16: same times, words on top, picture below
 const C = { beige: "#E8E1D0", ink: "#332107", soft: "#665944", green: "#173D2D", deep: "#0E2A1E", red: "#A3333A", gold: "#E2C27A", pink: "#EFA9B5", khadi: "#F7F1E5" };
 
 /* ── Two clocks: NOW is the film; the scenes below keep the older film's times, and old(NOW) says which one to show ── */
@@ -147,10 +147,23 @@ const GIFT = {
   box(color, ribbon) { const g = group(put(slab(1.35, 1.0, 1.15, color, .05), 0, .5, 0), put(slab(1.43, .24, 1.23, color, .05), 0, 1.0, 0), put(slab(.2, 1.14, 1.25, ribbon, .01), 0, .565, 0), put(slab(1.45, 1.14, .2, ribbon, .01), 0, .565, 0), put(bow(ribbon, 1.1), 0, 1.25, .1)); g.userData.h = 1.13; return g; } };
 // [kind, colours, lands at, column, turn]. A column is a stack; its height adds up by itself
 const COLS = [[.75, 0], [2.55, 0], [4.3, 0], [5.75, -.1], [1.65, 1.75], [3.4, 1.8], [4.75, 1.5]], PILE = [["mixer", ["#C8323B"], 1, -.3], ["fryer", ["#2F3A40"], 0, .35], ["fryer", ["#E9E2D2"], 2, -.3], // these three are named by Laura, the rest pour in at once
-  ["mixer", ["#F4F0E6"], 0, .3], ["fryer", ["#7E9C86"], 3, -.4], ["box", ["#1F5A41", "#E2C27A"], 5, .3], ["plates", ["#D9A93F"], 4, 0], ["box", ["#D9738A", "#F7F1E5"], 3, .2], ["fryer", ["#B9483F"], 6, -.35], ["box", ["#E3A83B", "#7C1F26"], 4, -.25], ["box", ["#7C1F26", "#E2C27A"], 3, -.15], ["box", ["#2D6B86", "#F7F1E5"], 2, .25]].map(([a, b, c, d], i) => [a, b, PLAN.gifts[i], c, d]);
+  ["mixer", ["#F4F0E6"], 0, .3], ["fryer", ["#7E9C86"], 3, -.4], ["box", ["#1F5A41", "#E2C27A"], 5, .3], ["plates", ["#D9A93F"], 4, 0], ["box", ["#D9738A", "#F7F1E5"], 3, .2], ["fryer", ["#B9483F"], 6, -.35], ["box", ["#E3A83B", "#7C1F26"], 4, -.25], ["box", ["#7C1F26", "#E2C27A"], 3, -.15], ["box", ["#2D6B86", "#F7F1E5"], 2, .25]].map(([a, b, c, d], i) => [a, b, HOOK && { 1: 3.07, 2: 4.6, 0: 5.95, 4: 6.92 }[i] || PLAN.gifts[i], c, d]);
 const pile = new THREE.Group(), tall = COLS.map(() => 0), FLOOR = fit(-2.95, -3.75); world.add(pile);
 const gifts = PILE.map(([kind, col, at, c, turn], i) => { const g = GIFT[kind](...col); g.userData.at = at; g.userData.home = [COLS[c][0] + (rnd(i + 11) - .5) * .12, tall[c], COLS[c][1]]; g.userData.turn = turn; tall[c] += g.userData.h; pile.add(g); return g; });
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 14), new THREE.MeshStandardMaterial({ color: "#DE8496", roughness: 1, envMapIntensity: .6 })); floor.rotation.x = -PI / 2; floor.position.set(0, FLOOR, 3.7); floor.receiveShadow = true; world.add(floor);
+
+/* The reel's opening: four wrapped boxes, one after another. [which gift is inside, opens at, box, ribbon, comes from: 1 right, -1 left] */
+const UNWRAP = HOOK ? [[1, 2.15, "#A3333A", "#E2C27A", 0], [2, 3.55, "#1F5A41", "#E2C27A", 1], [0, 5.0, "#2D6B86", "#F7F1E5", -1], [4, 6.2, "#E3A83B", "#7C1F26", 1]].map(([i, open, c, bowC, side]) => {
+  const base = group(put(slab(1.35, 1, 1.15, c, .05), 0, .5, 0), put(slab(.2, 1.0, 1.17, bowC, .01), 0, .5, 0), put(slab(1.37, 1.0, .2, bowC, .01), 0, .5, 0), put(slab(1.2, .02, 1.0, "#2b120f", .005), 0, 1.0, 0)), lid = group(slab(1.45, .26, 1.25, c, .05), slab(.2, .27, 1.27, bowC, .01), slab(1.47, .27, .2, bowC, .01), put(bow(bowC, 1.35), 0, .27, .1)), box = group(base, lid); box.scale.setScalar(1.8); world.add(box); return { g: gifts[i], open, side, box, lid, here: side ? open - .42 : -9 }; }) : [];
+function unwrap() {
+  const t = NOW; UNWRAP.forEach(({ g, open, side, box, lid, here }, i) => {
+    const next = UNWRAP[i + 1], out = next ? next.here - .11 : open + .5, push = next ? -next.side : -1, q = t - open; box.visible = t > here - .3 && t < out + .5; if (box.visible) { // slides in, knocks the last one off the table
+      const come = Math.max(0, here - t) * 25, go = Math.max(0, t - out), land = ring(t, here, 30, 9), nerves = clamp((t - open + .3) / .3) * (q < 0 ? 1 : 0); let hop = 0, tip = 0; if (!i) [.5, .9, 1.28, 1.62].forEach((h, n) => { const p = (t - h) / .3; if (p > 0 && p < 1) { hop += Math.sin(p * PI) * (.22 + n * .09); tip += Math.sin(p * PI * 2) * (n % 2 ? -.09 : .09); } });
+      const puff = q > 0 ? ring(t, open, 26, 8) * .1 : -nerves * .06; box.position.set(side * come + push * go * 24 - side * Math.abs(land) * .1, FLOOR + hop + go * 5 - go * go * 12, 4.2); box.rotation.set(0, .32 - go * push * 3, tip + side * land * .05 + Math.sin(t * 75) * .025 * nerves - push * go * 5); box.scale.set(1.8 * (1 - puff * .5), 1.8 * (1 + puff), 1.8 * (1 - puff * .5));
+      const f = Math.max(0, q), d = i % 2 ? -1 : 1; lid.visible = q < .9; lid.position.set(d * f * 4, 1.02 + f * 7.5 - f * f * 5, f * .5); lid.rotation.set(-f * 5, f * 2, -d * f * 4); }
+    const { at, home, turn } = g.userData; if (t < at) { g.visible = q > 0; const big = 2.25 / g.userData.h, p = k(t, open, .4, E.back), f = k(t, at - .34, .34, E.io), up = Math.sin(f * PI) * 1.1; // jumps out, shows itself, then takes its place on the table
+      const y0 = mix(FLOOR + .4, -1.65, p) + Math.sin((t - open) * 9) * .04; g.position.set(mix(0, pile.position.x + home[0], f) - pile.position.x, mix(y0, FLOOR + home[1], f) + up - FLOOR, mix(mix(4.2, 4.6, p), home[2], f)); g.rotation.set(0, mix((1 - p) * -5 - .3 + (t - open) * .5, turn, f), 0); g.scale.setScalar(mix(mix(.7, big, clamp(p)), 1, f)); } });
+}
 
 /* The goal: a small paper house. The pale one is the plan; the painted one fills it from the ground up */
 R.localClippingEnabled = true; const level = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
@@ -171,7 +184,9 @@ const FLY = post.map((_, i) => ({ at: T.build + .3 + i * .17, d: .9, from: [i % 
 
 /* Words, on the film's own clock: what Laura says, as she says it */
 const say2 = (s, a, b, o = {}) => say(s, o.x ?? X, o.y ?? .85, o.size ?? .95, o.color ?? C.ink, a, b, o);
-say2("Your friend is\ngetting married", .5, 2.6, { size: .84 }); say2("Here comes\na mixer", 2.65, 4.15); say2("An air fryer", 4.2, 5.5, { y: .35 }); say2("And another\nair fryer", 5.55, 7.45); say2("That’s too much\nfor one home", 8.05, 10.6, { size: .72, y: 1.15 });
+if (HOOK) [["Let’s open the\nwedding gifts", 3.1, .84, -1, 2.1], ["Air fryer", 2.7, 1.4, 2.17, 3.4], ["Another\nair fryer", 3.25, 1.15, 3.57, 4.85], ["A mixer", 2.7, 1.4, 5.02, 6.05], ["Yet another\nair fryer", 3.25, 1.05, 6.22, 7.9]].forEach(([s, y, size, a, b]) => say(s, 0, y, size, C.ink, a, b, { align: .5, step: .04 }));
+else { say2("Your friend is\ngetting married", .5, 2.6, { size: .84 }); say2("Here comes\na mixer", 2.65, 4.15); say2("An air fryer", 4.2, 5.5, { y: .35 }); say2("And another\nair fryer", 5.55, 7.45); }
+say2("That’s too much\nfor one home", 8.05, 10.6, { size: .72, y: 1.15 });
 say2("What they want\nis a first home", 11.45, 13.95, { color: C.khadi, size: .72, y: .6 });
 say("So give shagun by UPI instead", 0, -2.72, .56, C.ink, 15.25, 18.15, { align: .5 });
 say2("Every gift\nhelps build it", 18.75, 21.85, { size: .84 }); say("Straight to the couple’s account", X, -.95, .37, "#5a3c10", 19.7, 21.85, SMALL);
@@ -201,10 +216,11 @@ const LAND = T.poster + .75;
 // Tall film: the phone stands in the middle, all of it in the picture, under the words
 if (TALL) for (const [at, v] of [...COUPLE, ...GUEST]) { if (Math.abs(v[0]) < 3) v[0] = 0; if (v[1] > -9) v[1] = -1.85 + (at > 32 && at < 34.5 ? .1 : 0) + v[1] * .08; v[2] -= .5; v[6] = .92; }
 function scenes(t) {
-  world.background.copy(back); look(0, 0, 12); shade.position.z = -3.4; const hits = gifts.reduce((n, g) => n + ring(NOW, g.userData.at, 44, 11) * (g.userData.at < 7 ? .035 : .05), 0), shake = hits + ring(t, T.brand + 1.0, 50, 10) * .05 + ring(t, LAND, 50, 10) * .06 + ring(t, STAMP, 48, 8) * .13; cam.position.x += shake * .5; cam.position.y += shake;
+  world.background.copy(back); look(0, 0, 12); shade.position.z = -3.4; const hits = gifts.reduce((n, g) => n + ring(NOW, g.userData.at, 44, 11) * (g.userData.at < 7 ? .035 : .05), 0), shake = hits + ring(t, T.brand + 1.0, 50, 10) * .05 + ring(t, LAND, 50, 10) * .06 + ring(t, STAMP, 48, 8) * .13 + UNWRAP.reduce((n, u) => n + ring(NOW, u.open, 44, 9) * .09 + ring(NOW, u.here, 40, 11) * .05, 0); cam.position.x += shake * .5; cam.position.y += shake;
   // 1. The gift table fills up, leans, and falls away
   const falling = Math.max(0, t - (T.home - .15)); pile.visible = floor.visible = t < T.home + 1; if (pile.visible) { const lean = k(NOW, 8.1, 2.3, x => x * x); pile.position.set(fit(0, -3.25), FLOOR, 0); floor.position.y = FLOOR - falling * falling * 16; gifts.forEach((g, i) => { const { at, home, turn } = g.userData, f = clamp((NOW - (at - .45)) / .45), l = Math.exp(-Math.max(0, NOW - at) * 9) * Math.cos(Math.max(0, NOW - at) * 24) * (f >= 1 ? 1 : 0); g.visible = f > 0;
       const near = hits * home[1] * .25, sway = Math.sin(NOW * 5.2 + home[0]) * .012 * home[1] * lean; g.position.set(home[0] + near * .3 + sway * 3 + falling * falling * (home[0] - 3) * 1.5, home[1] + (1 - f * f) * fit(8.5, 13) - falling * falling * 16 + near * .15, home[2]); g.rotation.set((1 - f) * (rnd(i) - .5) * 2.4 + falling * (rnd(i + 5) - .5) * 5, turn, (1 - f) * (rnd(i + 9) - .5) * 2.6 - sway + falling * (rnd(i + 2) - .5) * 5); g.scale.set(1 + l * .05, 1 - l * .09, 1 + l * .05); }); }
+  unwrap();
   // 2. The house: first only a plan, then gifts fill it, at the end it is whole
   house.visible = false; const sx = fit(2.7, 0), hy = fit(-2.05, -3.7), hs = fit(1.25, 1.32), far = fit(1, 1.7);
   if (t > T.home + .2 && t < T.brand + .9) { const p = k(t, T.home + .55, .8, E.back), o = k(t, T.brand + .15, .55, E.in); setHouse(sx + fit(.35, 0), hy - ((1 - p) * 5 + o * 6) * far, .6, hs, -.5 + (t - T.home) * .07, 0, "#3F6A55"); }
@@ -217,7 +233,7 @@ function scenes(t) {
   if (small) { const p = E.io(fly), hop = Math.sin(fly * PI); env.userData.set(0); env.position.set(mix(-8, fit(2.0, 0), p), mix(3.4, fit(.1, -1.4), p) + hop * .5, mix(3, 5.0, p) + hop * .5); env.scale.setScalar(.42 * (1 - k(t, 42.55, .2, E.in) * .9)); env.rotation.set(-.12 * hop, mix(.7, -.35, p), mix(.35, -.16, p)); }
   // 4. The poster at the wedding
   const gone = k(t, T.amount - .2, .55, E.in); stand.visible = t > T.poster + .2 && t < T.amount + .5; if (stand.visible) { const f = k(t, LAND - .5, .5, x => x * x), l = ring(t, LAND, 24, 7); stand.position.set(fit(2.55, 0), ((1 - f) - gone) * fit(9, 14), 0); board.position.set(0, fit(.35, -1.75) - l * .05, -.2); board.rotation.set(-.05, -.1, l * .02); legs.position.set(0, fit(-.2, -2.9), -.35); legs.rotation.y = -.1; stand.rotation.z = (1 - f) * .12; }
-  t < 14 ? strings(t, -.35, T.home) : strings(t, T.poster + .3, T.amount - .25);
+  t < 14 ? strings(t, HOOK ? -1.6 : -.35, T.home) : strings(t, T.poster + .3, T.amount - .25);
   // 5. The two phones
   couple.visible = t > T.couple && t < 45.95; if (couple.visible) { pose7(couple, along(t, COUPLE)); const c = list; couple.userData.show(c); couple.userData.touch(t, c.taps); }
   guest.visible = t > 20.4 && t < 38.3; if (guest.visible) { const v = along(t, GUEST).slice(), h = ring(t, STAMP, 24, 6); v[2] -= h * .5; v[3] += h * .07; pose7(guest, v); if (base < 22.35) guest.userData.paint("cam" + Math.floor(base * FPS), c => { finder(c, base - 4.6); }); else guest.userData.show(give); guest.userData.touch(t, [[22.28, 196, 566], ...give.taps]); }
@@ -226,7 +242,7 @@ function scenes(t) {
   row.visible = t > 42.6 && t < 43.6; if (row.visible) { const p = k(t, 42.65, .4, E.back), o = k(t, 43.2, .35, E.io), z = p * (1 - o); row.position.set(0, (426 - 466.5) * U, mix(.03, .75, z)).applyEuler(couple.rotation).multiplyScalar(couple.scale.x).add(couple.position); row.rotation.copy(couple.rotation); row.scale.setScalar(1 + z * .16); }
   // 6. Petals
   const since = u => NOW - now(u);
-  if (t < 12) flock(0); else if (t < T.build + .4) burst(170, since(T.brand + 1.0), 0, fit(-.6, .6), .4, 6, 1.1); else if (t < T.poster) burst(160, since(FLY[8].at + .9), sx, fit(.2, -1.5), 2.2, 5, .9); else if (t < 24) burst(220, since(LAND), fit(2.5, 0), fit(.3, -1.5), .4, 7, 1.2); else if (t < 28) burst(120, since(26.2), beside(cx + .6), fit(-.9, 2.8), .5, 5, 1); else if (t < 30) burst(100, since(28.25), fit(-3.1, -.6), fit(-.5, -2), fit(4.7, 4.3), 4.5, .8); else if (t < 37.6) burst(1500, since(STAMP + .3), 0, fit(.95, 0), fit(4.7, 4.3), 9, 1.25); else if (t < T.end) burst(130, since(42.7), fit(2.3, 0), fit(0, -1.8), fit(4.6, 4.1), 3.5, .8);
+  const pop = UNWRAP.findLast(u => NOW >= u.open); if (pop && t < 12) burst(130, NOW - pop.open, 0, -1.5, 4.2, 6, .85); else if (t < 12) flock(0); else if (t < T.build + .4) burst(170, since(T.brand + 1.0), 0, fit(-.6, .6), .4, 6, 1.1); else if (t < T.poster) burst(160, since(FLY[8].at + .9), sx, fit(.2, -1.5), 2.2, 5, .9); else if (t < 24) burst(220, since(LAND), fit(2.5, 0), fit(.3, -1.5), .4, 7, 1.2); else if (t < 28) burst(120, since(26.2), beside(cx + .6), fit(-.9, 2.8), .5, 5, 1); else if (t < 30) burst(100, since(28.25), fit(-3.1, -.6), fit(-.5, -2), fit(4.7, 4.3), 4.5, .8); else if (t < 37.6) burst(1500, since(STAMP + .3), 0, fit(.95, 0), fit(4.7, 4.3), 9, 1.25); else if (t < T.end) burst(130, since(42.7), fit(2.3, 0), fit(0, -1.8), fit(4.6, 4.1), 3.5, .8);
   else flock(RANGOLI.length, i => { const [r, a, s, j] = RANGOLI[i], p = k(t, T.end + .1 + j * .07 + rnd(i) * .15, 1.15, E.expo), turn = (1 - p) * (j % 2 ? 2.6 : -2.6), rad = mix(16 + rnd(i) * 6, r, p); return [Math.cos(a + turn) * rad, Math.sin(a + turn) * rad, (1 - p) * (rnd(i + 4) * 9 - 2) - .5, (1 - p) * 9 * rnd(i + 2), (1 - p) * 8 * rnd(i + 5), a + turn - PI / 2 + (j % 3 - 1) * .32, s * .66]; });
 }
 const RANGOLI = [[3.55, 56, 2.4], [4.05, 62, 2.8], [4.65, 70, 3.3], [5.4, 80, 3.9], [6.3, 92, 4.5], [7.3, 104, 5], ...fit([], [[8.4, 116, 5.4]])].flatMap(([r, n, s], j) => Array.from({ length: n }, (_, i) => [r, i / n * 2 * PI + (j % 2) * PI / n, s, j]));
@@ -239,12 +255,12 @@ const addM = new THREE.ShaderMaterial({ uniforms: { a: { value: null }, n: { val
 const outM = new THREE.ShaderMaterial({ uniforms: { a: { value: null } }, vertexShader: V, fragmentShader: "uniform sampler2D a; varying vec2 v; void main(){ vec3 c = clamp(texture2D(a, v).rgb, 0., 1.); gl_FragColor = vec4(mix(c * 12.92, 1.055 * pow(c, vec3(1. / 2.4)) - .055, step(.0031308, c)), 1.); }", depthTest: false, toneMapped: false });
 function pose(t) { NOW = t; const u = old(t); petals.visible = false; papers(u); scenes(u); speak(t); badges(t); cam.updateMatrixWorld(); sun.position.set(-4, 8, 12); sun.target.position.set(0, 0, 0); }
 function draw(t, blur = 1) {
-  t = Math.min(Math.max(t, 0), LENGTH - .001); base = old(t); R.setRenderTarget(sum); R.setClearColor(0, 1); R.clear();
+  t = Math.min(Math.max(t, 0), LENGTH - .001) + OFF; base = old(t); R.setRenderTarget(sum); R.setClearColor(0, 1); R.clear();
   for (let i = 0; i < blur; i++) { pose(t + i / blur * .55 / FPS); R.setRenderTarget(shot); R.render(world, cam); quad.material = addM; addM.uniforms.a.value = shot.texture; addM.uniforms.n.value = 1 / blur; R.setRenderTarget(sum); R.autoClear = false; R.render(quad, flatCam); R.autoClear = true; }
   quad.material = outM; outM.uniforms.a.value = sum.texture; R.setRenderTarget(null); R.render(quad, flatCam);
 }
 CUES.sort((a, b) => a[0] - b[0]);
-Object.assign(window, { draw, LENGTH, FPS, CUES, picture: async (t, blur, q = .94) => { for (let i = 0; i < 4; i++) { missing.clear(); base = old(t); pose(t); if (!missing.size) break; await Promise.all([...missing].map(bring)); } draw(t, blur); return R.domElement.toDataURL("image/jpeg", q).slice(23); } });
+Object.assign(window, { draw, LENGTH, FPS, CUES, picture: async (t, blur, q = .94) => { for (let i = 0; i < 4; i++) { missing.clear(); base = old(t + OFF); pose(t + OFF); if (!missing.size) break; await Promise.all([...missing].map(bring)); } draw(t, blur); return R.domElement.toDataURL("image/jpeg", q).slice(23); } });
 if (!RENDER) { let at = +Q.get("t") || 0, last = 0, going = !Q.has("t"); addEventListener("keydown", e => { if (e.key === " ") going = !going; if (e.key === "ArrowRight") at += .05; if (e.key === "ArrowLeft") at -= .05; }); requestAnimationFrame(function loop(ms) { if (going) at = (at + Math.min(.1, (ms - last) / 1000)) % LENGTH; last = ms; missing.clear(); draw(at); missing.forEach(bring); requestAnimationFrame(loop); }); }
 // Send every picture to the graphics card before the first frame, so no word can be missing when it is first needed
 world.traverse(o => [o.material].flat().forEach(m => { if (m?.map) R.initTexture(m.map); })); { const seen = []; world.traverse(o => { seen.push([o, o.visible]); o.visible = true; }); R.setRenderTarget(shot); R.render(world, cam); R.setRenderTarget(null); seen.forEach(([o, v]) => { o.visible = v; }); } R.getContext().finish();

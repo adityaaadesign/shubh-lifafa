@@ -28,7 +28,7 @@ The case study (`design/case-study/index.html`) is written only from this table.
 Gateway sum: 2% of ₹501 is ₹10.02, plus 18% GST is ₹11.82, so about ₹12 (Razorpay pricing, checked December 2026).
 
 ## Not proven, so the page says so or leaves it out
-- The new iPhone logos have not been confirmed on a real iPhone.
+- Payment on an iPhone: the owner checked it on their own iPhone and it works (told 2026-12-30). Tapping an app logo opened the app. One phone; which UPI app is not noted.
 - No real wedding has used it. Gifts reach the couple's list and helpers can sign in, tried only with test envelopes. Live since 2026-12-26.
 - Nobody was asked how the link, the guest list or the ₹2,100 button felt. The page gives that as the designer's own view.
 - The owner showed it to 3 or 4 people, who liked it (2026-12-26). Not on the page: we need what each person did or said first.

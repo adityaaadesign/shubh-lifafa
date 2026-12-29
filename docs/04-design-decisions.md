@@ -368,7 +368,7 @@ Owner's notes: too plain, too much text, the goal looked like a box filling up, 
 - **Not real yet:** gifts don't reach the ledger, helpers can't sign in, an envelope lives only on the device that made it.
 
 ### Owner's first phone test (2026-12-25)
-- **iPhone opened WhatsApp for every UPI payment.** iOS has no "choose an app" step for UPI links; it picks one app itself. So on iPhones the pay sheet names the apps (Google Pay, PhonePe, Paytm, BHIM), each opened by its own address. Android keeps one button, because it does ask. Same change where the couple check their own UPI ID. **App addresses are from public sources and not tried on a real iPhone yet.**
+- **iPhone opened WhatsApp for every UPI payment.** iOS has no "choose an app" step for UPI links; it picks one app itself. So on iPhones the pay sheet names the apps (Google Pay, PhonePe, Paytm, BHIM), each opened by its own address. Android keeps one button, because it does ask. Same change where the couple check their own UPI ID. **App addresses are from public sources and not tried on a real iPhone yet.** (2026-12-30: the owner says payments work on their own iPhone.)
 - **The UPI ID is now always on the pay sheet with a Copy button.** It is the way that can't be blocked. We did not add "save the QR picture": UPI apps cap payments from a saved QR picture at ₹2,000, too low for many gifts.
 - **Poster names have their own language choice** (Both, English, Hindi), apart from the other words. Hindi names are filled in on the device from the English ones (`system/hindi.js`; names are never sent anywhere) and the couple checks the spelling.
 - **"Ledger" became "Shagun list"** everywhere people read it. File names keep the old word.

@@ -172,7 +172,7 @@ export default function ShubhLifafaCaseStudy(props: any) {
   <section className="wrap" data-section="Payment">
     <h2>My single pay button opened WhatsApp on an iPhone, so the app logos came back</h2>
     <p>I had cut a list of UPI apps down to one button. Android asks which app to use, but the iPhone chose for you.</p>
-    <p>So iPhones got four logos, and a UPI ID to copy if none open. I haven’t confirmed this on a real iPhone yet.</p>
+    <p>So iPhones got four logos, and a UPI ID to copy if none open. Payments now work on my own iPhone.</p>
     <div className="compare">
       <figure><img src="https://framerusercontent.com/images/C6FfVVSwiQMJ7fTzJQfGAjdTm1I.webp" width={603} height={1311} loading="lazy" alt="A long list of UPI apps with letter icons" /><figcaption><b>Tried: a list of apps</b> Four rows to read before you could pay.</figcaption></figure>
       <figure><img src="https://framerusercontent.com/images/NxzO6cSWO1b47ql3P65vN2UsjRg.webp" width={603} height={1311} loading="lazy" alt="One Pay with UPI button" /><figcaption><b>Tried: one button</b> Simple to look at, but it opened the wrong app.</figcaption></figure>

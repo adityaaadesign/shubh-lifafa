@@ -78,13 +78,13 @@ Case study: link in bio.
 **Link for the bio**
 https://adybh.framer.website/studio/shubh-lifafa
 
-## Follow-up reel (with `reel/shubh-lifafa-reel-9x16.mp4`)
+## Follow-up reel (with `reel/shubh-lifafa-reel-hook-9x16.mp4`)
 The carousel is already posted on LinkedIn and Instagram. This comes after it.
 
 ### LinkedIn
 Two mixers. Four air fryers. One new home to fit them in.
 
-I shared Shubh Lifafa here as a carousel. This is the film, in 54 seconds.
+I shared Shubh Lifafa here as a carousel. This is the film, in 53 seconds.
 
 A guest scans a poster at the wedding, chooses an amount, adds a blessing and pays by UPI. The couple see every gift in one list, even the cash.
 
