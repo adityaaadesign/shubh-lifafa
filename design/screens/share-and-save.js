@@ -5,14 +5,14 @@
   const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const BACK = `<button class="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
   const GO = `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  const people = MINE ? [] : [{ name: "Meera", phone: "9822014365", joined: true }, { name: "Kunal", phone: "9890055217", joined: false }];
-  const mate = { name: TWO, phone: MINE ? APP.mate : "9011043786", joined: false }; // the partner: full access; phone is "" if setup skipped it
+  const people = MINE ? [] : [{ name: "Meera", phone: "9876543211", joined: true }, { name: "Kunal", phone: "9876543212", joined: false }];
+  const mate = { name: TWO, phone: MINE ? APP.mate : "9876543213", joined: false }; // the partner: full access; phone is "" if setup skipped it
   let own = MINE ? APP.phone : "9876543210", next = ""; // your number, and the new one waiting for its code
   if (MINE) try { const m = JSON.parse(localStorage.getItem(KEEP)); if (m) { people.push(...m.people); mate.phone = m.mate; own = m.own; } } catch { /* start fresh */ }
   const store = () => { if (MINE) try { localStorage.setItem(KEEP, JSON.stringify({ people, mate: mate.phone, own })); } catch { /* private mode */ } };
   let leaving = null, fixing = "", note = "", file = "";
 
-  // Indian numbers however they are typed: 98220 14365, 098220 14365, +91 98220 14365. Other countries need their + code.
+  // Indian numbers however they are typed: 98765 43211, 098765 43211, +91 98765 43211. Other countries need their + code.
   function phone(t) {
     const d = t.replace(/[^\d+]/g, "");
     if (/^\+(?!91)\d{8,15}$/.test(d)) return d;
@@ -124,7 +124,7 @@
     add: `<div class="setup fill" data-person>${top}<div class="main"><div><h2>Add someone you trust</h2><p class="lead">A sister, a cousin, a parent: whoever is looking after the envelopes.</p></div>${addForm("p")}${CAN}</div><div class="low"><button class="btn btn-primary" data-add-person>Add to your list</button></div></div>`,
     people: `<div class="setup fill">${top}<div class="main"><h2>Who can see it</h2><div data-list></div></div><div class="low"><p class="under" data-note aria-live="polite"></p><button class="btn btn-secondary">Add someone</button></div></div>`,
     remove: `<div class="setup fill" inert>${top}<div class="main"><h2>Who can see it</h2><div data-list></div></div></div><div class="scrim" aria-hidden="true"></div><div class="sheet" role="dialog" aria-labelledby="rm-h"><span class="grab" aria-hidden="true"></span><div data-rm class="rm"></div></div>`,
-    signin: `<div class="setup fill" data-person><div class="top"></div><div class="main"><div class="env-front"><p class="word" lang="hi">शगुन</p><p class="names">Ananya &amp; Rohan</p><p class="date">14 February 2027</p></div><div><h2>Help with the shagun</h2><p class="lead">Ananya &amp; Rohan added you to their shagun list. Sign in with the number they added.</p></div><div class="field"><label for="s-hp">Your mobile number</label><input id="s-hp" data-h="phone" type="tel" inputmode="tel" maxlength="20" value="98900 55217" aria-describedby="s-hpe"><p class="error" id="s-hpe" data-e="phone" role="alert" hidden></p></div></div><div class="low"><button class="btn btn-primary" data-signin>Send code</button></div></div>`,
+    signin: `<div class="setup fill" data-person><div class="top"></div><div class="main"><div class="env-front"><p class="word" lang="hi">शगुन</p><p class="names">Ananya &amp; Rohan</p><p class="date">14 February 2027</p></div><div><h2>Help with the shagun</h2><p class="lead">Ananya &amp; Rohan added you to their shagun list. Sign in with the number they added.</p></div><div class="field"><label for="s-hp">Your mobile number</label><input id="s-hp" data-h="phone" type="tel" inputmode="tel" maxlength="20" value="98765 43212" aria-describedby="s-hpe"><p class="error" id="s-hpe" data-e="phone" role="alert" hidden></p></div></div><div class="low"><button class="btn btn-primary" data-signin>Send code</button></div></div>`,
     save: `<div class="setup fill">${top}<div class="main"><h2>Download as Excel</h2><div class="peek" data-peek aria-hidden="true"></div><div data-save-body class="grp"></div></div><div class="low"><p class="under" data-file aria-live="polite"></p><button class="btn btn-primary" data-download>Download</button></div></div>`,
     desk: `<div class="side"><div data-pond></div></div><div class="cols"><section data-person><h2>Who can see it</h2><div data-list></div><p class="quiet" data-note aria-live="polite"></p><h3>Add someone you trust</h3>${addForm("d")}${CAN}<button class="btn btn-primary" data-add-person>Add to your list</button></section><section><h2>Download as Excel</h2><div class="peek" data-peek aria-hidden="true"></div><div data-save-body class="grp"></div><button class="btn btn-primary" data-download>Download</button><p class="quiet" data-file aria-live="polite"></p></section></div>`,
   };

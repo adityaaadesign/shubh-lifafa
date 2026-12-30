@@ -1,0 +1,3 @@
+# Lets GitHub show the languages of the app (web/), not of the design pages
+design/** linguist-documentation
+docs/** linguist-documentation

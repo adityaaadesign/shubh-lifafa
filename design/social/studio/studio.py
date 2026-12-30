@@ -1,9 +1,9 @@
 # The carousel's photo studio. blender -b --factory-startup -P studio.py -- <scene> <percent> <samples> <out.png>
-# Scenes: cover table night seal posters list end. Everything is modelled here; only the painted art and the phone screens are pictures.
+# Scenes: cover table night seal posters list end; xmixers xhome xscan xgoal are the nearly square ones for X, with room for words above (below in xhome). Everything is modelled here; only the painted art and the phone screens are pictures.
 import bpy, sys, math, random
 import numpy as np
 from mathutils import Vector, Matrix, noise
-A = sys.argv[sys.argv.index("--") + 1:]; SCENE, PCT, SPP, OUT = A[0], int(A[1]), int(A[2]), A[3]
+A = sys.argv[sys.argv.index("--") + 1:]; SCENE, PCT, SPP, OUT = A[0], int(A[1]), int(A[2]), A[3]; DIM = SCENE in ("night", "xscan", "xgoal")
 TEX = "D:/Apps/render/tex/"; CLIPS = "D:/Code/shagun/design/film/clips/"; IMG = "D:/Code/shagun/design/case-study/img/"
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; C = S.collection; random.seed(7); pi = math.pi
 def rgb(h): return tuple(((int(h[i:i+2], 16) / 255 + .055) / 1.055) ** 2.4 if int(h[i:i+2], 16) > 10 else int(h[i:i+2], 16) / 255 / 12.92 for i in (1, 3, 5)) + (1,)
@@ -138,8 +138,8 @@ def phone(parent, screen, W=1.5, emit=.55):   # iPhone 17 Pro, Cosmic Orange: 71
     u = W * 1.055 / 71.9; w, h, R = 71.9, 150.0, 12.9; al = bump(mat("aluminium", "#e0672a", Metallic=1, Roughness=.34), 500, .04, .004)
     def ring(ins, z): return [(x * u, y * u, z * u) for x, y in squircle(w - 2 * ins, h - 2 * ins, R - ins)]
     loft("unibody", [ring(a, z) for a, z in ((2.2, 0), (1.1, .25), (.45, .8), (.1, 1.7), (0, 2.6), (0, 6.3), (.1, 7.1), (.4, 7.9), (.85, 8.4), (1.15, 8.55))], al, parent=parent)
-    g = mat("front glass", "#040404", Roughness=.5, Specular=.05) if SCENE == "night" else mat("front glass", "#040404", Roughness=.05, Clearcoat=1); loft("glass", [ring(1.12, 8.4), ring(1.12, 8.62), ring(1.3, 8.75)], g, parent=parent)
-    sw, sh = 66.6, 66.6 * 2622 / 1206; ps = squircle(sw, sh, 10.2); m = tex(mat("screen", Roughness=.1, Clearcoat=1, Clearcoat_Roughness=.03), screen, emit=emit); q = nodes(m)[2]; q.inputs["Specular"].default_value = 0 if SCENE == "night" else .4; q.inputs["Clearcoat"].default_value = 0 if SCENE == "night" else 1; m.node_tree.links.remove(q.inputs["Base Color"].links[0]); q.inputs["Base Color"].default_value = (0, 0, 0, 1)
+    g = mat("front glass", "#040404", Roughness=.5, Specular=.05) if DIM else mat("front glass", "#040404", Roughness=.05, Clearcoat=1); loft("glass", [ring(1.12, 8.4), ring(1.12, 8.62), ring(1.3, 8.75)], g, parent=parent)
+    sw, sh = 66.6, 66.6 * 2622 / 1206; ps = squircle(sw, sh, 10.2); m = tex(mat("screen", Roughness=.1, Clearcoat=1, Clearcoat_Roughness=.03), screen, emit=emit); q = nodes(m)[2]; q.inputs["Specular"].default_value = 0 if DIM else .4; q.inputs["Clearcoat"].default_value = 0 if DIM else 1; m.node_tree.links.remove(q.inputs["Base Color"].links[0]); q.inputs["Base Color"].default_value = (0, 0, 0, 1)
     add("screen", [(x * u, y * u, 8.77 * u) for x, y in ps], [tuple(range(len(ps)))], m, [(x / sw + .5, y / sh + .5) for x, y in ps], False, parent)
     for sx, y, l, out, t in ((1, 28, 17.5, .45, 3), (1, -17, 18, .12, 3.2), (-1, 43, 7, .45, 3), (-1, 30, 11, .45, 3), (-1, 16.5, 11, .45, 3)):   # side button, Camera Control; Action button, volume
         b = box("button", 1.6 * u, t * u, l * u, al, .5 * u, parent, (sx * (w / 2 - .8 + out) * u, y * u, 4.4 * u)); b.rotation_euler = (pi / 2, 0, 0)
@@ -199,7 +199,7 @@ def world(col, s):
 def camera(loc, to, h, wide=1, f=None, focus=None):
     d = bpy.data.cameras.new("c"); o = bpy.data.objects.new("c", d); C.objects.link(o); o.location = loc; v = Vector(to) - Vector(loc); o.rotation_euler = v.to_track_quat("-Z", "Y").to_euler(); d.sensor_fit = "VERTICAL"; d.angle = 2 * math.atan(h / 2 / v.length); S.camera = o
     if f: d.dof.use_dof = True; d.dof.aperture_fstop = f; d.dof.focus_distance = (Vector(focus or to) - Vector(loc)).length
-    S.render.resolution_x = 1620 * wide; S.render.resolution_y = 2025
+    S.render.resolution_x = round(1620 * wide); S.render.resolution_y = 2025
 def stand(loc, rx=78, ry=0, rz=0, s=1): return empty(loc, (rx, ry, rz), s)
 def bokeh(n, xr, y, zr):
     for i in range(n):
@@ -251,6 +251,30 @@ def s_end():
     k = empty((-.35, -.42, 1.36), (4, 0, 28), .46); housekey(k)
     for x, y, s in ((-1.75, -.9, .5), (-1.4, -1.35, .36), (1.8, -.8, .48), (1.5, -1.3, .32)): flower((x, y, s * .22), s)
     petals(20, (-2.3, 2.3, -2.4, 0)); camera((0, -13, 7.2), (0, 0, 1.65), 5.3, 1, 3.2, (0, -.4, 1.2))
+XW = 1600 / 1366 * 1.25   # the tile X shows on its site, measured from the owner's screenshot
+def day(x): world("#fff3e0", .4); cyc("#dcc3a4", 5, 60); sun((.8, .8, -.75), 3.2, 2.5); light((-6, -6, 7), (x, 0, 1), 4, 420); light((7, -3, 6), (x + 1, 0, .5), 3, 200, "#ffe2c0")
+def flags():
+    for x, y, w in ((-9, -4, 4), (-.4, -13.5, 2.2), (9, -5, 4)): b = box("flag", w, .1, 9, BLACK, .01, None, (x, y, 4)); b.rotation_euler = (0, 0, math.atan2(x, 4) if abs(x) > 1 else 0); b.visible_camera = False; b.visible_shadow = False; b.visible_diffuse = False
+def s_xmixers():
+    day(1.6); flags(); mixer((.62, .55, .04), -14, .95); mixer((2.72, .6, .04), -8, .95, mat("teal", "#173D2D", Roughness=.25, Clearcoat=.8)); mixer((1.7, -.3, .04), 10, 1.08, mat("red", "#7C1F26", Roughness=.25, Clearcoat=.8))
+    petals(14, (-.9, 4.2, -2.0, -.9)); camera((1.68, -16, 3.2), (1.68, 0, 1.78), 4.35, XW, 4, (1.6, -.3, 1.3))
+def s_xhome():
+    day(1.6); k = empty((1.75, -.5, 3.7), (80, 4, 8), .98); housekey(k); tube("thread", [(1.76, -.5, 4.1), (1.76, -.5, 4.4), (1.76, -.5, 6), (1.76, -.5, 9)], .018, SATIN)
+    petals(12, (-1.2, 4.6, -4.7, -3.9)); [setattr(o, 'visible_shadow', False) for o in k.children_recursive]; camera((1.66, -16, 3.2), (1.66, 0, 1.77), 5.0, XW, 4, (1.8, -.5, 2.5))
+def s_xscan():
+    world("#2a5a48", .4); cyc("#1a4a37", 9, 60, .7); light((0, 2.5, 6), (0, 9, 2.5), 6, 260, "#ffd9a8"); light((-4, -6, 7), (1, 0, 1.6), 3, 1100, "#ffe6c4"); light((7, -6, 6), (2.6, 0, 1.6), 3, 800, "#ffeedb"); light((0, 5, 7), (0, 0, 2), 4, 500, "#ffb060")
+    X = .92; p = stand((X - .07, .1, 1.53), 82, 0, 9); w, h = 1.8, 2.545; box("frame", w + .14, h + .14, .09, BRASS, .03, p); m = tex(mat("poster", Roughness=.42), TEX + "poster.png"); add("print", [(x * w / 2, y * h / 2, .05) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(0, 1, 2, 3)], m, [(0, 0), (1, 0), (1, 1), (0, 1)], False, p)
+    for a, b in (((X - .8, .16, 0), (X - .15, .5, 3.08)), ((X + .7, .42, 0), (X + .07, .5, 3.08)), ((X + .15, 1.6, 0), (X - .05, .5, 3.08))): tube("leg", [a, tuple(Vector(a).lerp(Vector(b), .33)), tuple(Vector(a).lerp(Vector(b), .66)), b], .045, BRASS)
+    t = box("tray", 2.1, .2, .07, BRASS, .02, None, (X, -.12, .22)); t.rotation_euler = (0, 0, .157)
+    g = stand((2.72, -.45, 1.48), 80, 5, -16); phone(g, TEX + "ip-amount.jpg", 1.28, 1.15)
+    for x, y, s in ((-.25, -.9, .44), (.1, -1.25, .32), (2.0, -1.0, .42), (3.65, -1.0, .44)): flower((x, y, s * .22), s)
+    petals(16, (-1.2, 4.7, -2.0, 0)); camera((1.72, -16, 2.9), (1.72, 0, 2.43), 5.5, XW, .9, (1.6, -.1, 1.6))
+def s_xgoal():
+    world("#1c3a30", .3); cyc("#1a4634", 5, 60, .75); light((-4, -6, 7), (1, 0, 1.6), 3, 860, "#ffeace"); light((6, -1, 4), (2, 0, 1.6), 2, 340, "#ffc98a"); light((0, 4, 8), (0, 1, 1), 4, 260)
+    g = stand((1.78, -1.75, .36), 84, 6, -10); phone(g, TEX + "ip-list.jpg", 2.15, 1.15)
+    for i in range(6): e = empty((.02 + random.uniform(-.05, .05), -.5 + random.uniform(-.05, .05), .06 + i * .1), (0, 0, -14 + random.uniform(-9, 9)), 1); envelope(e, 1.5, i == 5, .02)
+    k = empty((.04, -.75, .74), (6, 0, 24), .3); housekey(k)
+    petals(12, (-1.4, 4, -2.0, -.6)); camera((1.3, -16, 3.6), (1.3, 0, 2.15), 4.8, XW, 2.8, (1.8, -1.75, 1.6))
 globals()["s_" + SCENE]()
 # ---------- render
 P = bpy.context.preferences.addons["cycles"].preferences; P.compute_device_type = "OPTIX"; P.get_devices()

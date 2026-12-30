@@ -4,7 +4,7 @@
 (() => {
   const KEY = "lifafa:couple", UPI = /^[a-z0-9._-]{2,120}@[a-z][a-z0-9.-]{1,40}$/i;
   const blank = () => ({ one: "", two: "", date: "", upi: "", goal: null, phone: "", mate: "", done: false });
-  const SAMPLE = { one: "Ananya", two: "Rohan", date: "2027-02-14", upi: "", goal: { title: "Our first home", amount: 500000 }, phone: "9876543210", mate: "9011043786", done: false, sample: true };
+  const SAMPLE = { one: "Ananya", two: "Rohan", date: "2027-02-14", upi: "", goal: { title: "Our first home", amount: 500000 }, phone: "9876543210", mate: "9876543213", done: false, sample: true };
   const get = () => { try { return { ...blank(), ...JSON.parse(localStorage.getItem(KEY)) }; } catch { return blank(); } };
   const set = c => { try { localStorage.setItem(KEY, JSON.stringify(c)); return true; } catch { return false; } };
   const day = (iso, o = { day: "numeric", month: "long", year: "numeric" }) => /^\d{4}-\d\d-\d\d$/.test(iso || "") ? new Intl.DateTimeFormat("en-GB", { ...o, timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z")) : "";

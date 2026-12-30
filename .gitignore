@@ -27,3 +27,11 @@ next-env.d.ts
 /.impeccable/
 /.unslop-anything/
 /anti-slop/
+
+# The repository is public. Working notes and this computer's own settings stay here
+/CLAUDE.md
+/docs/08-field-feedback.md
+/.claude/
+/.mcp.json
+/skills-lock.json
+/design/assets/inspo-crops/

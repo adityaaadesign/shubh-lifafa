@@ -1,6 +1,6 @@
 # 06 · Case study facts and rules
 
-The case study (`design/case-study/index.html`) is written only from this table. Rules: `case-study-kit/1-case-study-writing/01-rules-on-one-page.md`. Finished example: mayureshbhosale.xyz/work/superwallet.
+The case study (`design/case-study/index.html`) is written only from this table. Rules: `case-study-kit/1-case-study-writing/01-rules-on-one-page.md`.
 
 ## The story, from headings alone
 1. A first home instead of a third mixer

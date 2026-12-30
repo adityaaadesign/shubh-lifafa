@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "playwright": {
-      "command": "cmd",
-      "args": ["/c", "npx", "-y", "@playwright/mcp@latest", "--browser", "chrome", "--isolated", "--output-dir", "D:/Code/shagun/web/shots/mcp"],
-      "env": { "npm_config_cache": "D:/Apps/npm-cache" }
-    }
-  }
-}

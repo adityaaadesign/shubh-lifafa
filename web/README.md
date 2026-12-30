@@ -13,7 +13,7 @@ npm test         # old poster links, QR codes and the Excel file stay identical
 npm run build && npm start
 node tests/walk.mjs   # with the site running: walks every screen in Chrome, pictures in shots/
 ```
-On this computer, set `npm_config_cache=D:/Apps/npm-cache` before installing.
+`npm run dev` talks to the live backend. To try things without touching it, run the test backend and `sh tests/serve.sh` (below).
 
 ## Backend (Firebase, free plan)
 

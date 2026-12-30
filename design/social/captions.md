@@ -30,6 +30,20 @@ How I designed it: https://adybh.framer.website/studio/shubh-lifafa
 
 Voice: elevenlabs.io
 
+## X, four pictures (with `x/pictures/1.jpg` to `4.jpg`, in that order)
+The film is already posted on X. This comes a few days after it.
+
+How many mixers does one newly married couple need?
+
+So I designed Shubh Lifafa. The couple set a goal, like a first home. Guests scan a poster and pay by UPI.
+
+The money goes straight to the couple, and every gift counts towards that goal.
+
+**First reply**
+Try it as a guest (it's a working test version): https://shubh-lifafa.vercel.app/guest
+
+How I designed it: https://adybh.framer.website/studio/shubh-lifafa
+
 ## LinkedIn (with `linkedin/shubh-lifafa-carousel.pdf`)
 Document title: Shubh Lifafa: the Indian wedding envelope, redesigned
 
