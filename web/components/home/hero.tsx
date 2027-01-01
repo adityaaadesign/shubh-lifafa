@@ -1,13 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { start } from "@/lib/engines/hero-live";
-import { Compare } from "./compare";
 
 /** The first screen: a flower rangoli of thousands of petals that parts under the finger and settles back. */
 export function Hero() {
   const hero = useRef<HTMLElement>(null), [past, setPast] = useState(false);
   useEffect(() => {
-    const h = hero.current!, b = new URLSearchParams(location.search).get("b"); if (b) document.documentElement.dataset.b = b; start(h);
+    const h = hero.current!; start(h);
     const see = new IntersectionObserver(([e]) => setPast(!e.isIntersecting), { rootMargin: "-76px 0px 0px" }); see.observe(h);
     return () => see.disconnect();
   }, []);
@@ -30,7 +29,6 @@ export function Hero() {
           <p className="new">Shagun is the money guests give at an Indian wedding. UPI is how India pays by phone.</p>
         </div>
       </main>
-      <Compare />
     </>
   );
 }
