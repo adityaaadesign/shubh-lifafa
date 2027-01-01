@@ -11,7 +11,7 @@ export function payLink({ upi, names, amount, from }: Pay, room = Infinity) {
   const name = `&pn=${e(names.join(" and "))}`, tn = `&tn=${e(note === "Shagun from" ? "Shagun" : note)}`;
   return [must + name + tn, must + name, must + `&pn=${e(names[0])}`, must].find(l => l.length <= room) || must;
 }
-/** Opens the couple's own UPI app on their ID, to see whose name it shows. */
+/** Opens a UPI app on the couple's ID, to see whose name it shows. Only an extra, apps may refuse links: pasting the ID always comes first. */
 export const checkLink = (upi: string, names: string) => `upi://pay?pa=${encodeURIComponent(upi).replace("%40", "@")}&pn=${encodeURIComponent(names)}&cu=INR`;
 
 /* iPhones have no "choose an app" step: a plain upi:// link opens whichever app iOS likes, often WhatsApp.

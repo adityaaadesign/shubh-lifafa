@@ -7,6 +7,7 @@ import { AppButtons } from "@/components/app-buttons";
 import { Arch, Coin, Qr } from "@/components/bits";
 import { MoneyInput } from "@/components/money-input";
 import { Sheet } from "@/components/sheet";
+import { UpiId } from "@/components/upi-id";
 import { svg } from "@/lib/engines/qr-make";
 import { langOf, rupees } from "@/lib/money";
 import { payLink, useDevice } from "@/lib/upi";
@@ -41,9 +42,10 @@ export function Guest() {
       <section className={clsx("say", say.className)} inert={say.inert} aria-labelledby="h-say"><Say /></section>
 
       <section className={clsx("sealing", sealing.className)} inert={sealing.inert} aria-labelledby="h-seal">
-        <h1 className="t-display" id="h-seal" tabIndex={-1}>Paid?</h1>
+        <h1 className="t-display" id="h-seal" tabIndex={-1}>Your envelope is ready</h1>
+        <p className="note">We can't see your payment. Your UPI app shows if it went through.</p>
         <button type="button" className="btn btn-primary" onClick={() => g.seal(main.current!)}>Seal my envelope</button>
-        <button type="button" className="btn btn-text" onClick={g.notYet}>Not yet</button>
+        <button type="button" className="btn btn-text" onClick={g.notYet}>I haven't paid yet</button>
       </section>
 
       <section className={clsx("done", done.className)} inert={done.inert} aria-labelledby="h-done"><Done who={who} /></section>
@@ -152,25 +154,29 @@ function Letter() {
 function Pay() {
   const s = useGuest(), device = useDevice(), couple = s.couple!, open = s.step === "pay" || s.step === "qr", last = useRef<"pay" | "qr">("pay");
   if (s.step === "pay" || s.step === "qr") last.current = s.step; // keep the same side showing while the sheet slides away
-  const who = couple.names.join(" & "), sum = total(s.gift), pay = { upi: couple.upi, names: couple.names, amount: sum, from: s.gift.name }, link = payLink(pay), [id, bank] = couple.upi.split("@");
-  const vpa = <>{id}<wbr />@{bank}</>, phone = device !== "computer";
+  const who = couple.names.join(" & "), sum = total(s.gift), pay = { upi: couple.upi, names: couple.names, amount: sum, from: s.gift.name }, link = payLink(pay), phone = device !== "computer";
+  const main = (b: "copy" | "paid") => `btn btn-${s.lead === b ? "primary" : "secondary"}`;
   return (
     <Sheet open={open} onClose={g.dismiss} alwaysBottom className="pay" title={<span className="sum-pay"><b>{rupees(sum)}</b><span>to {who}</span></span>}>
       {last.current === "pay" ? (
         <div className="by-app">
-          {device === "iphone" ? <div className="pick-app"><p>Pay with</p><AppButtons link={link} onLeave={g.leaving} /></div> : <a className="btn btn-primary" href={link} onClick={g.leaving}>Pay with UPI</a>}
+          <ol className="pay-steps"><li>Copy the UPI ID</li><li>Open your UPI app and paste it</li><li><span>Enter <b>{rupees(sum)}</b></span></li><li>Check the name, then pay</li></ol>
+          <UpiId upi={couple.upi} />
+          <button type="button" className={main("copy")} onClick={g.copyId}>Copy UPI ID</button>
           <div className="help" role="status">{s.help && <><b>{s.help.title}</b>{s.help.text}</>}</div>
-          {s.help && <button type="button" className="btn btn-secondary" onClick={g.paid}>I've paid</button>}
-          <div className="id-row"><p><span>Or pay to this UPI ID</span><b className="vpa">{vpa}</b></p><button type="button" className="btn btn-secondary" onClick={g.copyId}>Copy</button></div>
+          <button type="button" className={main("paid")} onClick={g.paid}>I've paid</button>
+          <div className="pick-app"><p>Or open your app from here</p>
+            {device === "iphone" ? <AppButtons link={link} onLeave={g.leaving} /> : <a className="btn btn-secondary" href={link} onClick={g.leaving}>Open a UPI app</a>}
+            <p className="fine">If the app refuses, copy the UPI ID instead.</p></div>
           <button type="button" className="btn btn-text btn-small" onClick={g.showQr}>Show QR</button>
         </div>
       ) : (
         <div className="by-qr">
           <Qr className="qr" svg={svg(payLink(pay, 210), `UPI QR code to pay ${rupees(sum)} to ${who}`)} />
-          <p className="vpa">{vpa}</p>
-          <p className="fine">{phone ? "Scan with any phone to pay. The blessing stays yours." : "Scan with your phone to pay."}</p>
+          <p className="fine">{phone ? "Open a UPI app on another phone and scan this. The blessing stays yours." : "Open a UPI app on your phone and scan this."}</p>
+          <UpiId upi={couple.upi} />
           <button type="button" className="btn btn-secondary" onClick={g.paid}>{phone ? "They've paid" : "I've paid"}</button>
-          <div className="more">{!phone && <button type="button" className="btn btn-text btn-small" onClick={g.copyId}>Copy ID</button>}<button type="button" className="btn btn-text btn-small" onClick={g.back}>Back</button></div>
+          <div className="more">{!phone && <button type="button" className="btn btn-text btn-small" onClick={g.copyId}>Copy UPI ID</button>}<button type="button" className="btn btn-text btn-small" onClick={g.back}>Back</button></div>
           <p className="copied" role="status">{s.copied}</p>
         </div>
       )}

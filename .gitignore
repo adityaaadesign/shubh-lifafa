@@ -31,6 +31,7 @@ next-env.d.ts
 # The repository is public. Working notes and this computer's own settings stay here
 /CLAUDE.md
 /docs/08-field-feedback.md
+/docs/09-product-hunt.md
 /.claude/
 /.mcp.json
 /skills-lock.json

@@ -12,6 +12,8 @@ import { Back, Coin, Private, Qr, Title } from "@/components/bits";
 import { GoogleButton, useBusy } from "@/components/google";
 import { MoneyInput } from "@/components/money-input";
 import { Sheet } from "@/components/sheet";
+import { UpiId } from "@/components/upi-id";
+import { copy } from "@/lib/copy";
 import { day, guestLink, type Couple } from "@/lib/couple";
 import { svg } from "@/lib/engines/qr-make";
 import { digits, num, tidy } from "@/lib/money";
@@ -63,7 +65,7 @@ function Flow() {
   const submit: Partial<Record<Step, () => unknown>> = {
     c1: () => go("c2"),
     c2: async () => { if (await good("one", "two", "date")) { put({ one, two, date: a.date }); go("c3"); } },
-    c3: async () => { if (await good("upi")) { put({ upi: getValues("upi").replace(/\s/g, "") }); go("c4"); if (device === "phone") location.href = link(); } },
+    c3: async () => { if (await good("upi")) { put({ upi: getValues("upi").replace(/\s/g, "") }); go("c4"); } },
     c5: async () => { if (await good(...(a.goal === GOALS[2] ? ["title" as const] : []), "amount")) { put({ goal: { title: a.goal === GOALS[2] ? tidy(a.title) : a.goal, amount: +digits(a.amount) } }); go("c6"); } },
     c6: () => save(),
     c8: async () => { if (await good("mate")) { usePeople.getState().setMate(goodEmail(a.mate)); go("c9"); } },
@@ -97,7 +99,7 @@ function Flow() {
   const low: Partial<Record<Step, React.ReactNode>> = {
     c1: <>{button("Start")}{button("I've already made one", "text", () => go("signin"))}</>,
     c2: button("Next"),
-    c3: <>{button(device === "phone" ? "Check in my UPI app" : device === "iphone" ? "Check this ID" : "Check it with my phone")}<p className="under">{device === "phone" ? "It opens your app with this ID. You don't need to pay." : device === "iphone" ? "Your UPI app will show the name. You don't need to pay." : "You'll scan a code. You don't need to pay."}</p></>,
+    c3: <>{button("Check this ID")}<p className="under">A UPI app will show whose account it is. You don't need to pay.</p></>,
     c5: <>{button("Add this goal")}{button("Skip, no goal", "text", () => { put({ goal: null }); go("c6"); })}</>,
     c6: <><p className="error" role="alert">{saving.wrong}</p>{user ? <button className="btn btn-primary" disabled={saving.busy}>{saving.busy ? "Saving…" : saved ? "Save your changes" : "Save your envelope"}</button> : <GoogleButton busy={saving.busy} onClick={save} />}</>,
     c8: <>{button(`Add ${partner}`)}{button("Skip for now", "text", () => go("c9"))}</>,
@@ -128,9 +130,12 @@ function Flow() {
           <p className="lead">This Google account already has the envelope for {had}, so we opened that one. To change its names, date or UPI ID, make your changes here again and save.</p>
           <div className="acts"><button className="btn btn-primary" onClick={() => router.push("/ledger")}>Open your shagun list</button></div>
         </Sheet>
-        <Sheet open={step === "c4"} onClose={() => back("c3")} title="Did you see your own name?">
-          <p className="lead">{device === "iphone" ? "Open your app to see whose account it is. It should be one of you." : device === "phone" ? "Your UPI app shows whose account it is. It should be one of you." : "Scan this with your phone. Your UPI app shows whose account it is, and it should be one of you."}</p>
-          {device === "iphone" ? <AppButtons link={link()} /> : device === "computer" && <Qr className="scan" svg={svg(link(), "Code that opens your UPI app")} />}
+        <Sheet open={step === "c4"} onClose={() => back("c3")} title="Is it your account?">
+          <p className="lead">{device === "computer" ? "Scan this with a UPI app on your phone. It shows whose account it is, and it should be one of you. Check the name, but don't pay." : "Paste the ID in a UPI app, as if you were paying. It shows whose account it is, and it should be one of you. Check the name, but don't pay."}</p>
+          {device === "computer" && <Qr className="scan" svg={svg(link(), "UPI QR code to check whose account this is")} />}
+          <div className="check-id"><UpiId upi={couple.upi} /><button type="button" className="btn btn-secondary" onClick={async () => toast(await copy(c().upi) ? "UPI ID copied" : "Couldn't copy it. Hold the UPI ID to copy it yourself.")}>Copy UPI ID</button></div>
+          {device !== "computer" && <div className="check-id"><p className="fine">Or open your app from here. Some apps may refuse.</p>{device === "iphone" ? <AppButtons link={link()} /> : <a className="btn btn-secondary plain" href={link()}>Open a UPI app</a>}</div>}
+          <p className="fine">Your own app may not show a name for your own ID. Then try it on a family member's phone.</p>
           <div className="acts"><button className="btn btn-primary" onClick={() => go("c5")}>Yes, that's us</button><button className="btn btn-secondary" onClick={() => { back("c3"); setTimeout(() => setFocus("upi"), 350); }}>No, change the ID</button></div>
         </Sheet>
       </main>

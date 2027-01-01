@@ -3,6 +3,7 @@
 import { flushSync } from "react-dom";
 import { create } from "zustand";
 import { goalAt, Refused, sendGift } from "@/lib/cloud/send";
+import { copy } from "@/lib/copy";
 import { read, type Envelope } from "@/lib/couple";
 import { asMoney, digits, num, rupees, tidy, UPI_MAX } from "@/lib/money";
 
@@ -14,6 +15,7 @@ type State = {
   couple: Envelope | null; gift: Gift;
   custom: boolean; typed: string; coinTouched: boolean; words: string; letter: boolean;
   wrongAmount: string; wrongName: string; help: { title: string; text: string } | null; copied: string; unsent: string; pct: number;
+  tried: "" | "copy" | "app"; lead: "copy" | "paid"; // how they went off to pay, and which button on the pay sheet is the main one
 };
 
 const HOUR = 36e5, PRESETS = [100, 500, 1000];
@@ -21,7 +23,7 @@ export const BLESSINGS = [{ text: "सदा सुखी रहो", lang: "hi"
 const SAMPLES: Record<string, Envelope> = { "ananya-rohan": { names: ["Ananya", "Rohan"], date: "14 February 2027", place: "Jaipur", upi: "sample@notabank", thanks: "Thank you for blessing our first home.", goal: { title: "Our first home", at: 62, perPercent: 500 } } };
 
 const fresh = (): Gift => ({ id: crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2), base: 0, coin: true, name: "", bless: "", own: false });
-const clear = { custom: false, typed: "", coinTouched: false, words: "", letter: false, wrongAmount: "", wrongName: "", help: null, copied: "", unsent: "" };
+const clear = { custom: false, typed: "", coinTouched: false, words: "", letter: false, wrongAmount: "", wrongName: "", help: null, copied: "", unsent: "", tried: "" as const, lead: "copy" as const };
 
 export const useGuest = create<State>(() => ({ step: "loading", way: 1, still: true, burst: false, play: false, couple: null, gift: { id: "", base: 0, coin: true, name: "", bless: "", own: false }, pct: 0, ...clear }));
 const get = useGuest.getState, set = useGuest.setState;
@@ -30,14 +32,14 @@ export const total = (g: Gift) => (g.base ? g.base + (g.coin ? 1 : 0) : 0);
 const TOO_MUCH = `UPI allows up to ${rupees(UPI_MAX)} at a time. Type a smaller amount.`;
 
 /* ── What this visit is about ── */
-let q = new URLSearchParams(), carried = "", code = "", show: Step | null = null, phone = true, depth = 0, paying = false, timer = 0, unwinding: (() => void) | null = null;
+let q = new URLSearchParams(), carried = "", code = "", show: Step | null = null, phone = true, depth = 0, timer = 0, unwinding: (() => void) | null = null;
 const KEY = () => "lifafa:" + code;
 
 /* ── Memory: a phone may drop this page while the UPI app is open, so we keep the envelope for a while ── */
-type Kept = { d: Gift; step: Step; paying: boolean; at: number; pct?: number; unsent?: Record_ };
+type Kept = { d: Gift; step: Step; paying: boolean; tried?: State["tried"]; at: number; pct?: number; unsent?: Record_ };
 function keep(extra: Partial<Kept> = {}) {
   if (show) return;
-  try { localStorage.setItem(KEY(), JSON.stringify({ d: get().gift, step: get().step, paying, at: Date.now(), ...extra })); } catch { /* private mode: the page still works, it just can't resume */ }
+  try { localStorage.setItem(KEY(), JSON.stringify({ d: get().gift, step: get().step, paying: !!get().tried, tried: get().tried, at: Date.now(), ...extra })); } catch { /* private mode: the page still works, it just can't resume */ }
 }
 function recall(): Kept | null {
   if (show) return null;
@@ -67,7 +69,8 @@ function popped(e: PopStateEvent) {
   depth = e.state?.depth || 0;
   if (["lost", "closed", "net", "loading", "done"].includes(get().step)) return; // a sealed envelope stays sealed
   let s: Step = e.state?.step || "open"; if (!ready(s) || s === "done") s = "open";
-  paying = false; render(s, { way: -1 }); keep();
+  if (s !== "pay" && s !== "qr") set({ tried: "", lead: "copy", help: null }); // the amount may change, so paying starts over
+  render(s, { way: -1 }); keep();
 }
 /** After sealing, the steps behind us are dropped, so Back leaves the page and can never reopen the envelope. */
 function settle(step: Step) {
@@ -105,27 +108,33 @@ export function next(): "amount" | "name" | null {
     set({ wrongAmount: wrong }); if (wrong) return "amount"; go("from");
   } else if (step === "from") {
     if (!gift.name) { set({ wrongName: "Write your name, so they know who to thank." }); return "name"; }
-    set({ help: null }); go(phone ? "pay" : "qr");
+    set({ help: null, tried: "", lead: "copy" }); go(phone ? "pay" : "qr");
   }
   return null;
 }
 
-/* ── Paying ── */
+/* ── Paying ──
+   UPI apps may refuse a payment to a person that starts from a link (NPCI), so the main way is to copy the UPI ID and paste it.
+   We never see the bank: nothing here may say that a payment went through. */
+const AFTER = { copy: { title: "Back from your UPI app?", text: "If it shows the payment went through, tap I've paid." }, app: { title: "Did the app refuse?", text: "Check that no money was sent. Then copy the UPI ID and paste it in your app." } };
 export function leaving(e: React.MouseEvent) {
   if (show) { e.preventDefault(); go("seal"); return; }
-  paying = true; keep(); clearTimeout(timer);
-  timer = window.setTimeout(() => { if (!document.hidden && get().step === "pay") set({ help: { title: "No app opened?", text: "Copy the UPI ID and paste it in your app." } }); }, 2500);
+  set({ tried: "app", help: null }); keep(); clearTimeout(timer);
+  timer = window.setTimeout(() => { if (!document.hidden && get().step === "pay") set({ lead: "copy", help: { title: "No app opened?", text: "Copy the UPI ID and paste it in your app." } }); }, 2500);
 }
 export async function copyId() {
-  const { couple, gift, step } = get(); let ok = true; try { await navigator.clipboard.writeText(couple!.upi); } catch { ok = false; }
-  const t = ok ? "UPI ID copied" : "Hold the ID to copy it", amount = rupees(total(gift));
-  if (step === "qr") set({ copied: `${t}: ${couple!.upi}` });
-  else { paying = ok; keep(); set({ help: { title: t, text: ok ? `Paste it in your UPI app and pay ${amount}. Then come back here.` : `Pay ${amount} to it in your UPI app, then come back here.` } }); }
+  clearTimeout(timer); const { couple, step } = get(), ok = await copy(couple!.upi);
+  if (step === "qr") { set({ copied: ok ? "UPI ID copied" : "Hold the ID to copy it" }); return; }
+  set({ tried: "copy", lead: "paid", help: ok ? { title: "UPI ID copied", text: "Now open your UPI app and paste it." } : { title: "Couldn't copy it", text: "Hold the UPI ID above to copy it yourself." } }); keep();
 }
 export const showQr = () => { if (!tooSoon()) go("qr"); };
 export const paid = () => { if (!tooSoon()) go("seal"); };
-export const notYet = () => { if (!tooSoon()) { paying = false; back(); } };
-const returned = () => { if (document.hidden) { clearTimeout(timer); return; } if (paying && get().step === "pay") go("seal"); }; // back from the UPI app
+export const notYet = () => { if (!tooSoon()) { set({ tried: "", lead: "copy", help: null }); back(); } };
+/** Back from the UPI app. The sheet stays as they left it, so they can still check the amount or paste the ID again. */
+function returned() {
+  if (document.hidden) { clearTimeout(timer); return; }
+  const { tried, step } = get(); if (tried && step === "pay") set({ lead: "paid", help: AFTER[tried] });
+}
 
 /* ── Sealing ── */
 /** Puts the gift in the couple's list. The sample couple and posters made before there was a server have nowhere to send it. */
@@ -146,7 +155,7 @@ async function post(rec: Record_) {
   }
 }
 export function seal(main: HTMLElement) {
-  if (get().step !== "seal" || tooSoon()) return; paying = false;
+  if (get().step !== "seal" || tooSoon()) return;
   const rec: Record_ = { ...get().gift, total: total(get().gift) }; reach(rec);
   main.classList.add("still", "pressing"); void main.offsetWidth; main.classList.remove("still"); void main.offsetWidth; main.classList.remove("pressing"); // the stamp starts high, then comes down
   flushSync(() => set({ step: "done", still: false, burst: true, way: 1 }));
@@ -177,11 +186,11 @@ async function open() {
     const g = m.unsent || m.d, odd = !!g.base && !PRESETS.includes(g.base);
     set({ gift: { ...fresh(), ...g }, words: g.own ? g.bless : "", custom: odd, typed: odd ? num(g.base) : "" });
     if (m.step === "done" || m.unsent) { reach(m.unsent || { pct: m.pct }); render("done", { still: true }); depth = 0; history.replaceState({ step: "done", depth: 0 }, ""); if (m.unsent) post(m.unsent); return; }
-    const to: Step = m.paying ? "seal" : m.step === "qr" && phone ? "pay" : m.step; // they left to pay and the phone dropped this page
+    const to: Step = m.step === "qr" && phone ? "pay" : m.step; // they left to pay and the phone dropped this page
     if (["amount", "from", "pay", "qr", "seal"].includes(to) && ready(to)) {
       depth = s?.depth || 0;
       if (s?.step !== to) { if (!s?.step) history.replaceState({ step: "open", depth: 0 }, ""); history.pushState({ step: to, depth: ++depth }, ""); }
-      render(to, { still: true }); return;
+      render(to, { still: true }); if (to === "pay" && m.paying) { const tried = m.tried || "app"; set({ tried, lead: "paid", help: AFTER[tried] }); } return;
     }
   }
   set({ ...clear, gift: fresh() }); depth = 0; history.replaceState({ step: "open", depth: 0 }, ""); render("open", { still: true });

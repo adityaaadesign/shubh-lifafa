@@ -465,3 +465,13 @@ Owner's call: only Google sign-in on the couple's side, no phone number, and a f
 
 ### Case study title (2026-12-26, owner's pick)
 "Making a UPI payment feel like a wedding envelope" is now **"A first home instead of a third mixer"**. The old title described how the payment feels. The product answers the reel: money goes to what the couple is saving for instead of repeated gifts. The envelope is how, so it stays inside the page. The line under the title says what the product is, with "a goal like their first home", because the goal is optional.
+
+## Paying: copy the UPI ID first (2027-01-01)
+- **Why:** NPCI rules say a UPI app must not allow a payment to a personal UPI ID that starts from a link. Our "Pay with UPI" button and the iPhone app logos are such links. They worked on one iPhone; we don't know how strictly each app applies the rule.
+- **Guest page:** "Copy UPI ID" is the main button on every phone, with four steps above it. The app buttons stay as a second choice, with "If the app refuses, copy the UPI ID instead."
+- **One main button at a time:** first "Copy UPI ID", then "I've paid" once they have copied or come back.
+- **Coming back no longer jumps to the seal.** People who paste an ID may return to check the amount, so the pay screen stays as they left it.
+- **We never say a payment went through.** The seal screen says we can't see it. If an app refused, we ask them to check that no money was sent before they try again, so nobody pays twice.
+- **Show QR** tells people to scan from inside a UPI app. A plain camera may open the same kind of link.
+- **Couple setup:** the ID is checked by pasting it, or by scanning on a computer. The link is an extra.
+- **Not tested yet:** real payments in the four apps. The test sheet is `10-phone-test.md`.

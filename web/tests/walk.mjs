@@ -22,8 +22,8 @@ const walks = {
     await btn(p, "₹500").click(); await rest(p); await shot("3"); await btn(p, "Next").click(); await rest(p);
     await p.locator("#nm").fill("The Sharma family"); await btn(p, "सदा सुखी रहो").click(); await shot("4");
     await p.locator("#own-open").click(); await rest(p); await p.locator("#own-words").fill("Be happy always, you two"); await shot("5"); await btn(p, "Done").click(); await rest(p, 900);
-    await btn(p, "Pay").click(); await rest(p, 1100); await shot("6"); const href = await p.getByRole("link", { name: "Pay with UPI" }).getAttribute("href"); assert.match(href, /am=501\.00/); assert.match(href, /pa=sample@notabank/);
-    await btn(p, "Show QR").click(); await rest(p); await shot("7"); await p.goBack(); await rest(p); assert.equal(await p.locator("main").getAttribute("data-step"), "pay");
+    await btn(p, "Pay").click(); await rest(p, 1100); await shot("6"); const href = await p.getByRole("link", { name: "Open a UPI app" }).getAttribute("href"); assert.match(href, /am=501\.00/); assert.match(href, /pa=sample@notabank/);
+    await btn(p, "Copy UPI ID").click(); await rest(p); await shot("6-copied"); await btn(p, "Show QR").click(); await rest(p); await shot("7"); await p.goBack(); await rest(p); assert.equal(await p.locator("main").getAttribute("data-step"), "pay");
     await btn(p, "Show QR").click(); await rest(p); await btn(p, "They've paid").click(); await rest(p, 1300); await shot("8"); await btn(p, "Seal my envelope").click(); await rest(p, 500); await shot("9"); await rest(p, 3300); await shot("10");
     assert.equal(await p.locator("main").getAttribute("data-step"), "done"); assert.ok(!(await p.evaluate(() => JSON.stringify(localStorage))).includes("500"), "amount is wiped"); },
   async guest_laptop(p, shot) { await p.goto(ROOT + "/guest"); await rest(p, 900); await btn(p, "Give shagun").click(); await rest(p, 1300); await btn(p, "₹1,000").click(); await btn(p, "Next").click(); await rest(p); await p.locator("#nm").fill("Jo"); await btn(p, "Pay").click(); await rest(p, 1100); await shot("qr"); },
