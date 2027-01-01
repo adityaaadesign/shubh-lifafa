@@ -1,0 +1,16 @@
+/* iPhone 17 Pro from the front: a thin black metal rim (owner's pick, 2027-01-02), a black edge, then the screen (402 x 874 points). --u is one point. */
+.iph { display: block; container-type: inline-size; width: 100%; aspect-ratio: 430 / 902; }
+.iph-body { --u: calc(100cqw / 430); position: relative; display: block; height: 100%; padding: calc(14 * var(--u)); border-radius: calc(76 * var(--u)); background: #050505; box-shadow: inset 0 0 0 calc(1 * var(--u)) #17171A, inset 0 0 0 calc(4.5 * var(--u)) #47474C, inset 0 0 0 calc(5.5 * var(--u)) #1E1E21, 0 calc(10 * var(--u)) calc(18 * var(--u)) rgba(30, 20, 8, .16), 0 calc(34 * var(--u)) calc(50 * var(--u)) calc(-14 * var(--u)) rgba(30, 20, 8, .38); }
+.iph-glass { position: relative; display: block; height: 100%; border-radius: calc(62 * var(--u)); overflow: hidden; background: var(--green-900); }
+.iph-glass img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Side buttons: action, volume up, volume down, power, camera control */
+.iph-key { position: absolute; z-index: -1; left: calc(-3 * var(--u)); width: calc(6 * var(--u)); border-radius: calc(2 * var(--u)); background: linear-gradient(90deg, #17171A, #3A3A3F); }
+.k1 { top: 19%; height: 3.6%; } .k2 { top: 25.6%; height: 7%; } .k3 { top: 34.2%; height: 7%; } .k4, .k5 { left: auto; right: calc(-3 * var(--u)); background: linear-gradient(270deg, #17171A, #3A3A3F); } .k4 { top: 29%; height: 11.4%; } .k5 { top: 61%; height: 7.6%; }
+
+/* What iOS draws over every page: time, Dynamic Island, signal and battery, home bar */
+.iph-status { position: absolute; z-index: 2; inset: 0 0 auto; height: calc(62 * var(--u)); display: grid; grid-template-columns: 1fr calc(126 * var(--u)) 1fr; align-items: center; justify-items: center; padding: calc(4 * var(--u)) calc(6 * var(--u)) 0; color: #fff; background: linear-gradient(rgba(8, 24, 17, .62), rgba(8, 24, 17, 0)); }
+.iph-status b { font: 600 calc(17 * var(--u))/1 -apple-system, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; letter-spacing: calc(-.3 * var(--u)); }
+.iph-status i { width: 100%; height: calc(37 * var(--u)); border-radius: calc(19 * var(--u)); background: #000; }
+.iph-status svg { width: calc(76 * var(--u)); height: calc(14 * var(--u)); }
+.iph-home { position: absolute; z-index: 2; left: 50%; bottom: calc(8 * var(--u)); width: calc(139 * var(--u)); height: calc(5 * var(--u)); margin-left: calc(-69.5 * var(--u)); border-radius: calc(3 * var(--u)); background: #fff; } .iph-glass.on-paper .iph-home { background: #000; }

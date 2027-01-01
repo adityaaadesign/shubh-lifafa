@@ -33,7 +33,7 @@ section { scroll-margin-top: var(--s-5); }
 .steps, .wall { list-style: none; margin: var(--s-7) 0 0; padding: 0 max(var(--space-screen), (100% - 1160px) / 2) var(--s-3); display: grid; grid-auto-flow: column; gap: var(--s-5); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space-screen); }
 .steps { grid-auto-columns: min(250px, 68vw); } .wall { grid-auto-columns: min(300px, 74vw); }
 :is(.steps, .wall) li { scroll-snap-align: start; min-width: 0; }
-.steps img { display: block; width: 100%; height: auto; border-radius: var(--radius-control); box-shadow: var(--shadow-envelope); margin: 6px 0 var(--s-5); }
+.steps .iph { margin: 6px 0 var(--s-6); }
 .steps h3 { font-size: var(--text-xl); line-height: 1.25; } .steps p { margin: var(--s-1) 0 0; color: var(--text-muted); text-wrap: pretty; }
 
 /* ── Posters ── */

@@ -5,6 +5,7 @@ import "@/styles/components.css";
 import "@/styles/poster.css";
 import "@/styles/landing.css";
 import "@/styles/hero-live.css";
+import "@/styles/iphone.css";
 import "@/styles/home.css";
 import "@/styles/home-buttons.css";
 
