@@ -73,6 +73,6 @@ details p { margin: 0; padding: 0 var(--s-6) var(--s-5) 0; max-width: 58ch; colo
 .last { background: var(--green-950); color: var(--khadi-50); padding-top: clamp(64px, 9vw, 120px); }
 .last > .wrap:first-child { display: grid; justify-items: center; text-align: center; gap: var(--s-6); }
 .last .holds { width: min(520px, 100%); } /* the envelope's padding is a % of this box */ .last .env-front { transform: rotate(-2deg); } .last h2 { max-width: 16ch; }
-.btn.light { max-width: 340px; background: var(--khadi-50); color: var(--green-800); box-shadow: inset 0 0 0 4px var(--khadi-50), inset 0 0 0 5px var(--gold-600); }
+.btn.light { max-width: 340px; background: var(--khadi-50); color: var(--green-800); box-shadow: none; }
 @media (hover: hover) and (pointer: fine) { .btn.light:hover { background: var(--khadi-0) !important; } }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-6); margin-top: clamp(56px, 8vw, 104px); padding-block: var(--s-5) var(--s-6); border-top: 1px solid rgba(209,170,85,.3); font-size: var(--text-xs); color: var(--green-200); } footer > span:first-child { font-family: var(--font-display); font-size: var(--text-md); } footer b { font-size: 1.125rem; color: var(--gold-300); margin-right: var(--s-1); }

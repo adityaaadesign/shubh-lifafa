@@ -11,7 +11,7 @@
 
 .hero .in { position: absolute; inset: 76px var(--edge) max(20px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: var(--s-3); pointer-events: none; } .hero .in > * { pointer-events: auto; }
 .hero .tell { margin: 0; max-width: 34ch; font-size: var(--text-lg); line-height: 1.45; text-wrap: pretty; }
-.hero .btn { text-decoration: none; background: var(--khadi-50); color: var(--green-800); box-shadow: inset 0 0 0 4px var(--khadi-50), inset 0 0 0 5px var(--gold-600); } @media (hover: hover) and (pointer: fine) { .hero .btn:hover { background: var(--khadi-0) !important; } }
+.hero .btn { text-decoration: none; background: var(--khadi-50); color: var(--green-800); box-shadow: none; } @media (hover: hover) and (pointer: fine) { .hero .btn:hover { background: var(--khadi-0) !important; } }
 .hero .in > .btn { margin-top: auto; flex: none; position: relative; z-index: 5; }
 
 .hero canvas { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms; } .hero.live canvas { opacity: 1; }
