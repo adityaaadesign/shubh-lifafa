@@ -6,6 +6,7 @@ import "@/styles/poster.css";
 import "@/styles/landing.css";
 import "@/styles/hero-live.css";
 import "@/styles/home.css";
+import "@/styles/ribbon.css";
 
 export const metadata: Metadata = {
   ...share("Shubh Lifafa: wedding shagun by UPI, with a blessing", "Put a QR poster at your wedding. Guests scan it, send shagun by UPI and write a blessing."),

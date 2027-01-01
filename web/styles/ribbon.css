@@ -1,0 +1,38 @@
+/* Silk ribbon buttons for the landing page. Loads last.
+   The ribbon is drawn on ::before, so its cut end never clips the keyboard ring. */
+:root { --silk-red: #942330; --silk-green: #0F2E22; --zari: rgba(226, 194, 122, .8);
+  --sheen: linear-gradient(100deg, rgba(255, 225, 205, 0) 10%, rgba(255, 225, 205, .16) 28%, rgba(0, 0, 0, .12) 48%, rgba(255, 225, 205, .12) 70%, rgba(0, 0, 0, .12) 94%); }
+
+/* Sign in: a ribbon hanging from the top edge */
+.nav { align-items: flex-start; } .nav .logo { min-height: 76px; }
+.nav .enter { position: relative; isolation: isolate; width: 78px; min-height: 72px; padding: 0 0 8px; background: none !important; color: #FFFCF6; font-size: var(--text-md); transform-origin: top; }
+.nav .enter::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(var(--zari), var(--zari)) 5px 0/1px 100% no-repeat, linear-gradient(var(--zari), var(--zari)) calc(100% - 5px) 0/1px 100% no-repeat, var(--sheen), var(--silk-red); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 12px), 0 100%); transition: transform 200ms var(--ease-out); transform-origin: top; }
+.nav .enter:active { transform: none; } .nav .enter:active::before { transform: scaleY(1.06); }
+
+/* The two ways in: ribbons that come from the left edge of the screen, words in line with the headline */
+.hero .ways { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; align-self: stretch; gap: 10px; margin-top: var(--s-2); pointer-events: none; }
+.hero .ways .btn { position: relative; isolation: isolate; flex: none; width: auto; min-height: 50px; margin-left: calc(-1 * var(--edge)); padding: 0 38px 0 var(--edge); border-radius: 0; background: none !important; box-shadow: none; color: #FFFCF6; font-size: 1.0625rem; transform-origin: left; }
+.hero .ways .try { min-height: 46px; font-size: 1rem; }
+.hero .ways .btn::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(var(--zari), var(--zari)) 0 5px/100% 1px no-repeat, linear-gradient(var(--zari), var(--zari)) 0 calc(100% - 5px)/100% 1px no-repeat, var(--sheen), var(--silk-red); clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%); transform-origin: left; transition: transform 200ms var(--ease-out); }
+.hero .ways .try::before { background: linear-gradient(var(--zari), var(--zari)) 0 5px/100% 1px no-repeat, linear-gradient(var(--zari), var(--zari)) 0 calc(100% - 5px)/100% 1px no-repeat, var(--sheen), var(--silk-green); }
+.hero .ways .btn:active { transform: none; } .hero .ways .btn:active::before { transform: scaleX(.97); }
+.hero .ways .btn:focus-visible, .nav .enter:focus-visible { outline: 3px solid #FFFCF6; outline-offset: -3px; }
+
+/* The same red where "Make your envelope" comes back */
+.bar-go { border-radius: 4px; background: var(--sheen), var(--silk-red); color: #FFFCF6; }
+.btn.light { border-radius: 4px; background: var(--sheen), var(--silk-red); color: #FFFCF6; }
+
+@media (hover: hover) and (pointer: fine) { .hero .ways .btn:hover::before { transform: scaleX(1.03); } .nav .enter:hover::before { transform: scaleY(1.05); } .btn.light:hover { background: var(--sheen), #A52B39 !important; } }
+@media (max-width: 345px) { .nav .logo span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nav .enter::before, .hero .ways .btn::before { transition: none; transform: none !important; } }
+
+/* ── Comparing only: removed once a look is chosen ── */
+:root:is([data-b="slim"], [data-b="red"], [data-b="cream"]) .hero .ways .try { min-height: 44px; margin-left: 0; padding: 0; color: var(--gold-300); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+:root:is([data-b="slim"], [data-b="red"], [data-b="cream"]) .hero .ways .try::before { content: none; }
+:root[data-b="slim"] .hero .ways .btn:not(.try)::before { background: var(--silk-red); }
+:root:is([data-b="red"], [data-b="cream"]) .hero .ways { flex-direction: row; align-items: center; gap: 22px; } :root:is([data-b="red"], [data-b="cream"]) .hero .ways .btn:not(.try) { margin-left: 0; padding: 0 24px; }
+:root[data-b="red"] .hero .ways .btn:not(.try)::before { background: var(--silk-red); clip-path: inset(0 round 4px); }
+:root[data-b="cream"] .hero .ways .btn:not(.try) { color: var(--green-800); } :root[data-b="cream"] .hero .ways .btn:not(.try)::before { background: var(--khadi-50); clip-path: inset(0 round 4px); }
+:root[data-b="cream"] :is(.bar-go, .btn.light) { background: var(--khadi-50); color: var(--green-800); }
+.compare { position: fixed; z-index: 50; left: 50%; bottom: 12px; translate: -50% 0; display: flex; gap: 2px; padding: 4px; border-radius: 10px; background: #fff; box-shadow: 0 4px 18px rgba(0, 0, 0, .35); font: 600 13px/1 system-ui, sans-serif; white-space: nowrap; }
+.compare button { min-height: 44px; padding: 0 11px; border: 0; border-radius: 7px; background: none; color: #222; font: inherit; cursor: pointer; } .compare [aria-pressed="true"] { background: #222; color: #fff; } .compare button:focus-visible { outline: 3px solid #1a66ff; }
