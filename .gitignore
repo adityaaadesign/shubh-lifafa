@@ -32,6 +32,9 @@ next-env.d.ts
 /CLAUDE.md
 /docs/08-field-feedback.md
 /docs/09-product-hunt.md
+/docs/12-product-hunt-launch.md
+# Big, and made again with design/film/mix-novoice.py
+/design/social/producthunt/*.mp4
 /.claude/
 /.mcp.json
 /skills-lock.json

@@ -3,7 +3,7 @@
 import bpy, sys, math, random
 import numpy as np
 from mathutils import Vector, Matrix, noise
-A = sys.argv[sys.argv.index("--") + 1:]; SCENE, PCT, SPP, OUT = A[0], int(A[1]), int(A[2]), A[3]; DIM = SCENE in ("night", "xscan", "xgoal")
+A = sys.argv[sys.argv.index("--") + 1:]; SCENE, PCT, SPP, OUT = A[0], int(A[1]), int(A[2]), A[3]; DIM = SCENE in ("night", "xscan", "xgoal", "phcover", "phsteps", "phpay")
 TEX = "D:/Apps/render/tex/"; CLIPS = "D:/Code/shagun/design/film/clips/"; IMG = "D:/Code/shagun/design/case-study/img/"
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; C = S.collection; random.seed(7); pi = math.pi
 def rgb(h): return tuple(((int(h[i:i+2], 16) / 255 + .055) / 1.055) ** 2.4 if int(h[i:i+2], 16) > 10 else int(h[i:i+2], 16) / 255 / 12.92 for i in (1, 3, 5)) + (1,)
@@ -275,6 +275,23 @@ def s_xgoal():
     for i in range(6): e = empty((.02 + random.uniform(-.05, .05), -.5 + random.uniform(-.05, .05), .06 + i * .1), (0, 0, -14 + random.uniform(-9, 9)), 1); envelope(e, 1.5, i == 5, .02)
     k = empty((.04, -.75, .74), (6, 0, 24), .3); housekey(k)
     petals(12, (-1.4, 4, -2.0, -.6)); camera((1.3, -16, 3.6), (1.3, 0, 2.15), 4.8, XW, 2.8, (1.8, -1.75, 1.6))
+# Product Hunt's gallery, 1270 x 760: the thing on the right, words on the left. Screens ph-*.jpg are photographs of the app at 402 x 874
+PW = 1270 / 760 * 1.25
+def s_phcover(): s_xscan(); camera((-.1, -16, 2.9), (-.1, 0, 2.02), 4.65, PW, .9, (1.6, -.1, 1.6))
+def s_phmixers(): s_xmixers(); camera((-.15, -16, 3.2), (-.15, 0, 1.95), 4.7, PW, 4, (1.6, -.3, 1.3))
+def green(x=0): world("#2a5a48", .4); cyc("#1a4a37", 9, 60, .7); light((0, 2.5, 6), (0, 9, 2.5), 6, 260, "#ffd9a8"); light((x - 5, -6, 7), (x, 0, 1.6), 3, 1000, "#ffe6c4"); light((x + 6, -6, 6), (x, 0, 1.6), 3, 800, "#ffeedb"); light((0, 5, 7), (0, 0, 2), 4, 500, "#ffb060")
+def s_phsteps():
+    green()
+    for x, t, ry, rz in ((-2.75, "ph-amount", 3, 9), (0, "ph-from", 0, 0), (2.75, "ph-done", -3, -9)): phone(stand((x, -.2 if x else -.5, 1.62), 82, ry, rz), TEX + t + ".jpg", 1.5, 1.15)
+    for x, y, s in ((-4.1, -.9, .48), (-1.4, -1.1, .4), (1.42, -1.1, .42), (4.05, -.95, .48)): flower((x, y, s * .22), s)
+    petals(26, (-4.6, 4.6, -2.1, 0)); camera((0, -16, 3.0), (0, 0, 2.42), 5.5, PW, 1.4, (0, -.4, 1.6))
+def s_phpay():
+    green(2); phone(stand((2.0, -.3, 1.93), 82, 5, -14), TEX + "ph-pay.jpg", 1.8, 1.15); e = empty((.0, .5, .9), (72, 0, 10), 1); envelope(e, 2.3)
+    for x, y, s in ((.35, -1.0, .46), (3.35, -1.0, .46), (.75, -1.4, .32)): flower((x, y, s * .22), s)
+    petals(18, (-1.2, 4.2, -2.1, -.4)); camera((-.4, -16, 3.1), (-.4, 0, 2.3), 5.3, PW, 1.4, (1.8, -.4, 1.8))
+def s_phlist(): s_list(); camera((-1.55, -15, 3.6), (-1.55, 0, 1.85), 4.5, PW, 2.8, (.3, -.4, 1.4))
+def s_phposters(): s_posters(); camera((-1.45, -15, 3.2), (-1.45, 0, 1.6), 4.5, PW, 2.8, (0, -.4, 1.2))
+def s_phenvelope(): s_cover(); camera((-1.7, -15, 3.0), (-1.7, 0, 1.9), 4.7, PW, 2.8, (0, -.2, 1.5))
 globals()["s_" + SCENE]()
 # ---------- render
 P = bpy.context.preferences.addons["cycles"].preferences; P.compute_device_type = "OPTIX"; P.get_devices()

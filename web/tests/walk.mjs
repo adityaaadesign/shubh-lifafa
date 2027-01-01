@@ -54,7 +54,7 @@ const jobs = [["home_phone", PHONE], ["home_laptop", LAPTOP], ["guest", PHONE], 
 let bad = 0;
 async function run([name, size, tag = ""]) {
   const id = name + (tag && "_" + tag), ctx = await browser.newContext({ ...size, acceptDownloads: true }), p = await ctx.newPage(), errs = []; p.setDefaultTimeout(8000);
-  p.on("console", m => { if (m.type() === "error" && !m.text().includes("Failed to launch 'upi:'")) errs.push(m.text().slice(0, 300)); }); p.on("pageerror", e => errs.push("page: " + e.message.slice(0, 300)));
+  p.on("console", m => { if (m.type() === "error" && !m.text().includes("Failed to launch 'upi:'")) errs.push(m.text().slice(0, 300)); }); p.on("response", r => { if (r.status() >= 400) errs.push(r.status() + " from " + r.url().split("?")[0].slice(0, 160)); }); p.on("pageerror", e => errs.push("page: " + e.message.slice(0, 300)));
   const shot = async n => { const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (over > 1) errs.push(`${n}: ${over}px too wide`); await p.screenshot({ path: `shots/${id}-${n}.png` }); };
   try { await walks[name](p, shot, tag); } catch (e) { errs.push("STOPPED " + e.message.split("\n").slice(0, 4).join(" | ")); await p.screenshot({ path: `shots/${id}-stopped.png` }).catch(() => {}); }
   console.log(errs.length ? "✗" : "✓", id, errs.length ? "\n   " + [...new Set(errs)].join("\n   ") : ""); bad += errs.length; await ctx.close();

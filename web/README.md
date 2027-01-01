@@ -25,6 +25,7 @@ node tests/walk.mjs   # with the site running: walks every screen in Chrome, pic
 - `lib/site.ts` holds the site's address and contact email. The visit counter only counts on that address.
 - Visit totals: Firebase console, Firestore, `counts`, one record per day in India. `opened` home page, `tried` guest page, `sealed` envelopes, `started` envelopes, `signed` in. They include people trying the sample envelope.
 - `tests/launch.mjs` checks deleting, counting, the privacy page and what links and search engines are told.
+- `tests/old-posters.mjs` opens links made by the first site, and one saved by the December version, in today's guest page.
 - `tests/share-picture.mjs` makes `public/share.jpg`.
 - If you change what is kept, change `app/(home)/privacy/page.tsx` with it.
 - Publish `firestore.rules` before a version of the site that needs them.
