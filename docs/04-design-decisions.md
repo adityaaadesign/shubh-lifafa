@@ -486,4 +486,4 @@ Owner's call: only Google sign-in on the couple's side, no phone number, and a f
 - **Links show one picture for everyone.** The couple's names stay out of it because they never reach our server.
 - **Search engines may list the first page only.**
 - More than one UPI ID: planned, not built. See `11-more-than-one-upi-id.md`.
-- **On phones the rangoli comes first again.** The second button and the note had landed on top of it. Both buttons now share one row, the note is narrow with no box, and the flower starts below the last word, so a finger can reach it.
+- **On phones the rangoli comes first again.** The second button and the note had landed on top of it. Both buttons now share one row, the note is two lines in a dark box (three lines looked like too much to read), and the flower starts below the last word, so a finger can reach it.

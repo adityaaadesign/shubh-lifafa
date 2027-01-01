@@ -52,8 +52,8 @@ section { scroll-margin-top: 60px; }
 .hero .ways { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-3); } .hero .ways .btn { flex: 1 1 200px; white-space: nowrap; } .hero .ways .btn { pointer-events: auto; position: relative; z-index: 5; } /* the words let a finger through to the flowers; the buttons must not */
 .hero .ways .try { background: rgba(12, 34, 25, .62); color: var(--gold-300); box-shadow: inset 0 0 0 1px var(--gold-400); } @media (hover: hover) and (pointer: fine) { .hero .ways .try:hover { background: var(--green-950) !important; } }
 .hero .new { margin: 0; max-width: 52ch; font-size: var(--text-xs); line-height: var(--leading-small); color: var(--green-200); text-wrap: pretty; }
-/* Phones: both buttons in one row and a narrow note, so the flower below is clear and can be touched */
-@media (max-width: 599px) { .hero .ways { flex-wrap: nowrap; gap: var(--s-2); margin-top: var(--s-1); } .hero .ways .btn { flex: 1 1 auto; min-height: 48px; padding: 0 var(--s-2); font-size: clamp(.8125rem, 3.9vw, 1rem); } .hero .new { max-width: 36ch; text-wrap: balance; } }
+/* Phones: both buttons in one row and a two-line note in a dark box, so the flower below is clear and can be touched */
+@media (max-width: 599px) { .hero .ways { flex-wrap: nowrap; gap: var(--s-2); margin-top: var(--s-1); } .hero .ways .btn { flex: 1 1 auto; min-height: 48px; padding: 0 var(--s-2); font-size: clamp(.8125rem, 3.9vw, 1rem); } .hero .new { max-width: none; padding: var(--s-2) 10px; border-radius: var(--radius-inner); background: rgba(12, 34, 25, .8); color: var(--khadi-50); text-wrap: wrap; } }
 @media (min-width: 600px) { .hero .ways { align-self: flex-start; } .hero .ways .btn { flex: none; width: auto; padding-inline: 40px; } }
 footer a { color: inherit; text-underline-offset: 3px; display: inline-block; padding-block: 10px; } footer a:focus-visible { outline: var(--focus-width) solid var(--gold-300); outline-offset: 3px; }
 
