@@ -19,3 +19,4 @@
 .pay-steps li { counter-increment: s; display: flex; align-items: baseline; gap: var(--s-3); } .pay-steps li::before { content: counter(s); flex: none; width: 1.5em; height: 1.5em; border-radius: 50%; display: grid; place-items: center; align-self: center; font: 600 var(--text-xs)/1 var(--font-ui); color: var(--green-800); box-shadow: inset 0 0 0 1px var(--foil-hairline); }
 .pick-app > .fine { font-weight: 400; }
 .sealing h1 { text-wrap: balance; font-size: min(9vw, 2.3rem); line-height: 1.2; margin-bottom: var(--s-2); } .sealing .note { max-width: 32ch; margin: 0 auto var(--s-5); color: var(--quiet); text-wrap: balance; }
+.private a { color: inherit; text-underline-offset: 3px; } .done .write-us { margin: var(--s-2) 0 0; font-size: var(--text-xs); color: var(--quiet); text-align: center; } .done .write-us a { color: var(--gold-300); display: inline-block; padding-block: 8px; text-underline-offset: 3px; }

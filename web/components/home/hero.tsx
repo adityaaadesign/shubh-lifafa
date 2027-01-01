@@ -25,7 +25,8 @@ export function Hero() {
         <div className="in">
           <h1><span>A little from</span> <span>everyone, all</span> <span>for you two</span></h1>
           <p className="tell">Guests pay by UPI and leave a blessing. It goes straight to you.</p>
-          <a className="btn" href="/couple-setup">Make your envelope</a>
+          <div className="ways"><a className="btn" href="/couple-setup">Make your envelope</a><a className="btn try" href="/guest">Try it as a guest</a></div>
+          <p className="new">Shagun is the money guests give at an Indian wedding. UPI is how India pays from phone to phone.</p>
         </div>
       </main>
     </>

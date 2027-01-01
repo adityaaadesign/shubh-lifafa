@@ -4,6 +4,7 @@ import { flushSync } from "react-dom";
 import { create } from "zustand";
 import { goalAt, Refused, sendGift } from "@/lib/cloud/send";
 import { copy } from "@/lib/copy";
+import { count } from "@/lib/count";
 import { read, type Envelope } from "@/lib/couple";
 import { asMoney, digits, num, rupees, tidy, UPI_MAX } from "@/lib/money";
 
@@ -81,7 +82,7 @@ function settle(step: Step) {
 
 /* ── The taps ── */
 const edit = (g: Partial<Gift>) => set(s => ({ gift: { ...s.gift, ...g } }));
-export const start = () => { const s = get().step; if (s === "net") open(); else if (s === "open") go("amount"); };
+export const start = () => { const s = get().step; if (s === "net") open(); else if (s === "open") { if (!show) count("tried"); go("amount"); } };
 export function pickAmount(n: number) { edit({ base: n, ...(get().coinTouched ? {} : { coin: true }) }); set({ custom: false, typed: "", wrongAmount: "" }); keep(); }
 export function otherAmount() { edit({ base: 0 }); set({ custom: true, wrongAmount: "" }); }
 export function typeAmount(t: string) {
@@ -159,7 +160,7 @@ export function seal(main: HTMLElement) {
   const rec: Record_ = { ...get().gift, total: total(get().gift) }; reach(rec);
   main.classList.add("still", "pressing"); void main.offsetWidth; main.classList.remove("still"); void main.offsetWidth; main.classList.remove("pressing"); // the stamp starts high, then comes down
   flushSync(() => set({ step: "done", still: false, burst: true, way: 1 }));
-  settle("done"); post(rec);
+  settle("done"); post(rec); if (!show) count("sealed");
   setTimeout(() => { if (get().step === "done") navigator.vibrate?.(18); }, 980);
 }
 export function another() { try { localStorage.removeItem(KEY()); } catch { /* nothing kept */ } set({ ...clear, gift: fresh() }); go("amount"); }
@@ -173,7 +174,7 @@ async function load(): Promise<Envelope | null> { // stands in for the server
 async function open() {
   render("loading", { still: true });
   let couple: Envelope | null; try { couple = await load(); } catch { render("net", { still: true }); return; }
-  if (couple?.id && couple.goal) goalAt(couple.id).then(at => { const c = get().couple; if (at !== null && c?.goal) { set({ couple: { ...c, goal: { ...c.goal, at } } }); if (get().step === "done") reach({}); } }); // comes in while they write; nothing waits for it
+  if (couple?.id) goalAt(couple.id).then(at => { const c = get().couple; if (at === "gone") { if (get().step === "open") render("closed", { still: true }); return; } if (at !== null && c?.goal) { set({ couple: { ...c, goal: { ...c.goal, at } } }); if (get().step === "done") reach({}); } }); // comes in while they write; nothing waits for it
   set({ couple }); if (!couple) return render("lost", { still: true }); if (couple.closed) return render("closed", { still: true });
   document.title = `Shagun for ${couple.names.join(" & ")}: Shubh Lifafa`;
   if (show) {

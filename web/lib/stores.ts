@@ -6,6 +6,7 @@ import { create } from "zustand";
 import * as cloud from "./cloud/couple";
 import { EMU } from "./cloud/config";
 import { emailKey } from "./cloud/keys";
+import { count } from "./count";
 import { BLANK, SAMPLE, type Couple } from "./couple";
 import { sampleGifts, type Gift } from "./gifts";
 
@@ -134,19 +135,21 @@ function why(e: unknown) {
 export type Came = { ok: true; found: cloud.Found[] } | { ok: false; say: string };
 /** Opens Google's window, then their envelope if they have just one. */
 export async function signIn(): Promise<Came> {
-  saving = true; try { if (!session().user) await cloud.google(); const found = await settle(); if (found.length === 1) await openOne(found[0].id); return { ok: true, found }; } catch (e) { return { ok: false, say: why(e) }; } finally { saving = false; }
+  saving = true; try { if (!session().user) { await cloud.google(); count("signed"); } const found = await settle(); if (found.length === 1) await openOne(found[0].id); return { ok: true, found }; } catch (e) { return { ok: false, say: why(e) }; } finally { saving = false; }
 }
 /** Saves the envelope they have just filled in. An account that already has one keeps it: `had` says so. */
 export async function saveEnvelope(): Promise<{ ok: true; had?: string } | { ok: false; say: string }> {
   const { put: _, ...draft } = useCouple.getState(); saving = true;
   try {
-    if (!session().user) await cloud.google();
+    if (!session().user) { await cloud.google(); count("signed"); }
     if (session().id && session().role !== "helper") { await cloud.save(draft, session().id!); latest = { ...latest!, ...draft }; return { ok: true }; }
     const own = (await cloud.find()).find(f => f.role !== "helper"); if (own) { await openOne(own.id); return { ok: true, had: own.names }; }
     const id = await cloud.save(draft); box.drop(DRAFT); await openOne(id); useCouple.setState({ id, done: true }); return { ok: true };
   } catch (e) { return { ok: false, say: why(e).replace("Google sign-in didn't work.", "That didn't save.") }; } finally { saving = false; }
 }
 export const openEnvelope = openOne;
+/** Deletes the envelope and every gift in it. True once the server has done all of it. */
+export async function deleteEnvelope() { try { await cloud.wipe(); box.drop(LAST); return true; } catch { return false; } }
 export async function signOut() { try { await cloud.leave(); } catch { /* the page is left anyway */ } box.drop(DRAFT, OLD_GIFTS, "lifafa:people", LAST, IN, "lifafa:poster"); location.assign("/"); }
 
 /* ── Waking up: the server that makes the page can't see this device, so pages read it once they are on screen ── */

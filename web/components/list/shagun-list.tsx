@@ -16,10 +16,12 @@ import { asMoney, digits, langOf, num, rupees } from "@/lib/money";
 import { byWho, current, signOut, useAwake, useCouple, useGifts, usePeople, useSession, type Person } from "@/lib/stores";
 import { useSteps } from "@/lib/use-steps";
 import { useWide } from "@/lib/use-wide";
+import { EMAIL, writeTo } from "@/lib/site";
+import { DeleteEnvelope } from "./delete";
 import { Excel } from "./excel";
 import { AddPerson, PeopleList, RemovePerson } from "./people";
 
-const ALL = ["l1", "l2", "l3", "h1", "h3", "h2", "h3b", "e1", "desk", "lsdesk"] as const, PAGE = 100;
+const ALL = ["l1", "l2", "l3", "h1", "h3", "h2", "h3b", "e1", "x1", "desk", "lsdesk"] as const, PAGE = 100;
 type Step = (typeof ALL)[number];
 const alias = (s: Step): Step => (s === "desk" ? "l1" : s === "lsdesk" ? "h3" : s); // addresses the wide layouts used to have
 
@@ -40,8 +42,8 @@ const useHelper = () => useSession(s => s.role === "helper");
 function List() {
   const wide = useWide(), router = useRouter(), { gifts, clear } = useGifts(), people = usePeople(), helper = useHelper(), example = useSession(s => !s.id), [hide, setHide] = useState(false), [open, setOpen] = useState<string | null>(null), [leaving, setLeaving] = useState<Person | null>(null);
   const opened = useRef(open); opened.current = open; const going = useRef(leaving); going.current = leaving;
-  const { step, way, go, back } = useSteps<Step>("l1", ALL, s => { s = alias(s); if (helper && ["h1", "h2", "h3", "h3b", "e1"].includes(s) && s !== "h1") return "l1"; return s === "l3" && !opened.current ? "l1" : s === "h3b" && !going.current ? "h3" : s; });
-  useEffect(() => { if (["l2", "h1", "h3b"].includes(step)) toast.dismiss(); }, [step]); // an old note would sit on the sheet's buttons
+  const { step, way, go, back } = useSteps<Step>("l1", ALL, s => { s = alias(s); if (helper && ["h1", "h2", "h3", "h3b", "e1", "x1"].includes(s) && s !== "h1") return "l1"; if (s === "x1" && !useSession.getState().id) return "l1"; return s === "l3" && !opened.current ? "l1" : s === "h3b" && !going.current ? "h3" : s; });
+  useEffect(() => { if (["l2", "h1", "h3b", "x1"].includes(step)) toast.dismiss(); }, [step]); // an old note would sit on the sheet's buttons
   const [q, setQ] = useState(""), [f, setF] = useState<Filter>("all"), [n, setN] = useState(PAGE), search = useDeferredValue(q);
   const shown = match(gifts, f, search), last = useRef<Gift | undefined>(undefined), found = gifts.find(g => g.id === open); if (found) last.current = found; const gift = found ?? last.current;
   const seeGift = (g: Gift) => { setOpen(g.id); go("l3"); }, seePoster = () => router.push("/poster-maker"), dropGift = (g: Gift) => { remove(g); back("l1"); };
@@ -49,29 +51,31 @@ function List() {
   const pond = <Pond gifts={gifts} hide={hide} onHide={() => setHide(!hide)} />, tools = <Tools {...{ q, f, gifts }} setQ={v => { setQ(v); setN(PAGE); }} setF={v => { setF(v); setN(PAGE); }} />;
   const empty = <div className="nobody"><b>Your shagun list is ready</b>{helper ? "Gifts appear here as guests send them. You can add the cash envelopes." : <>When a guest scans your poster and seals their envelope, the gift appears here. You add the cash.<div className="nobody-acts"><button className="btn btn-secondary" onClick={seePoster}>See your poster</button></div></>}</div>;
   const removing = <RemovePerson person={leaving} open={step === "h3b"} onClose={() => back("h3")} />, askRemove = (p: Person) => { setLeaving(p); go("h3b"); };
+  const halfGone = useCouple(s => !!s.done && !!s.closing) && !helper && <div className="half-gone" role="status"><p><b>Deleting didn't finish</b>Your posters no longer save gifts.</p><button className="btn btn-secondary btn-small" onClick={() => go("x1")}>Finish deleting</button></div>;
+  const deleting = <DeleteEnvelope open={step === "x1"} onClose={() => back(wide ? "h3" : "l1")} onExcel={() => go("e1")} />;
 
   if (wide) {
-    const second = ["h2", "h3", "h3b", "e1"].includes(step);
+    const second = ["h2", "h3", "h3b", "e1", "x1"].includes(step);
     return <>
       <CoupleBar at={second ? "people" : "list"} onList={() => second && go("l1")} onPeople={() => !second && go("h3")} />
       <main data-app="ledger">
         {second ? <section className="screen on"><div className="desk ledger share"><div className="side"><div data-pond="">{pond}</div></div><div className="cols">
           <section><Title>Who can see it</Title><PeopleList onRemove={askRemove} /><AddPerson>{(form, button) => <><h3>Add someone you trust</h3>{form}{button}</>}</AddPerson></section>
-          <section><h2>Download as Excel</h2><Excel hide={hide}>{(body, button, note) => <>{body}{button}{note}</>}</Excel></section></div></div></section>
+          <section><h2>Download as Excel</h2><Excel hide={hide}>{(body, button, note) => <>{body}{button}{note}</>}</Excel><p className="help">Questions or feedback: <a href={writeTo("shagun list")}>{EMAIL}</a>. <a href="/privacy" target="_blank" rel="noopener">Privacy</a></p>{!example && <button className="btn btn-text btn-small wipe-it" onClick={() => go("x1")}>Delete envelope</button>}</section></div></div></section>
           : <section className="screen on"><div className="desk ledger"><div className="side">{pond}<AddCash className="add" title={<h3>Add a cash gift</h3>} /></div>
-            <div className="reg">{gifts.length ? <>{tools}<div className="wrap"><Table {...list} /></div></> : <div className="wrap mid">{empty}</div>}{example && gifts.length > 0 && <div className="foot"><button className="btn btn-text btn-small" onClick={clear}>Clear the sample gifts</button></div>}</div></div></section>}
+            <div className="reg">{halfGone}{gifts.length ? <>{tools}<div className="wrap"><Table {...list} /></div></> : <div className="wrap mid">{empty}</div>}{example && gifts.length > 0 && <div className="foot"><button className="btn btn-text btn-small" onClick={clear}>Clear the sample gifts</button></div>}</div></div></section>}
         <Sheet open={step === "l3" && !!found} onClose={() => back("l1")} title="One gift" hideTitle>{gift && <div className="slip in-sheet"><GiftCard g={gift} hide={hide} onRemove={dropGift} /></div>}</Sheet>
-        {removing}
+        {removing}{deleting}
       </main></>;
   }
 
-  const at: Step = ["l2", "h1"].includes(step) ? "l1" : step === "h3b" ? "h3" : step;
+  const at: Step = ["l2", "h1", "x1"].includes(step) ? "l1" : step === "h3b" ? "h3" : step;
   const page = (title: string, up: Step, body: React.ReactNode, low?: React.ReactNode) => <div className="setup fill"><div className="top"><Back onClick={() => back(up)} /></div><div className="main"><Title>{title}</Title>{body}</div>{low && <div className="low">{low}</div>}</div>;
   return (
     <MotionConfig reducedMotion="user">
       <main data-app="ledger">
         <motion.div key={at} className={clsx("phone led", at === "l1" && "on-pond")} initial={{ opacity: 0, x: way * 24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .22, ease: [.23, 1, .32, 1] }}>
-          {at === "l1" && <><div className="scroll">{pond}{gifts.length ? <>{tools}<Rows {...list} /></> : empty}</div>
+          {at === "l1" && <><div className="scroll">{pond}{halfGone}{gifts.length ? <>{tools}<Rows {...list} /></> : empty}</div>
             <div className="low"><div className="pairlow"><button className="btn btn-primary" onClick={() => go("l2")}>Add cash gift</button><button className="btn btn-secondary" onClick={() => go("h1")}>More</button></div></div></>}
           {at === "l3" && gift && <div className="slip"><Back onClick={() => back("l1")} /><motion.div className="card" initial={{ y: 90 }} animate={{ y: 0 }} transition={{ type: "spring", duration: .6, bounce: .15 }}><Arch /><div className="body"><GiftCard g={gift} hide={hide} onRemove={dropGift} /></div></motion.div><Pocket /></div>}
           {at === "h3" && page("Who can see it", "l1", <PeopleList onRemove={askRemove} />, <button className="btn btn-secondary" onClick={() => go("h2")}>Add someone</button>)}
@@ -85,11 +89,13 @@ function List() {
             <Item t="Download as Excel" s={gifts.length ? plural(gifts.length) : "Nothing to download yet"} onClick={() => go("e1")} />
             <Item t="Your poster" s="Print it, or try the QR" onClick={seePoster} />
             </>}
+            <a href={writeTo("shagun list")}><span><b>Write to us</b><i>{EMAIL}</i></span><ChevronRight size={22} aria-hidden="true" /></a>
+            {!helper && !example && <Item t="Delete envelope" s="With every gift in it, for good" onClick={() => go("x1")} />}
             {example && gifts.length > 0 && <Item t="Clear the sample gifts" s="Start with an empty list" onClick={() => { clear(); back("l1"); }} />}
             {helper && <Item t="Sign out" s="The list closes on this phone" onClick={signOut} />}
           </div><button className="btn btn-text" onClick={() => back("l1")}>Close</button>
         </Sheet>
-        {removing}
+        {removing}{deleting}
       </main>
     </MotionConfig>
   );
@@ -149,7 +155,7 @@ function GiftCard({ g, hide, onRemove }: { g: Gift; hide: boolean; onRemove(g: G
     <p className="facts">{g.how === "cash" ? `Cash, added by ${byWho(g)}` : "Sent by UPI"}<br />{dayOf(g)}, {timeOf(g)}</p>
     <div className="bank">{g.how === "cash" ? mine && <button className="btn btn-text btn-small" onClick={() => onRemove(g)}>Remove this gift</button> : helper ? <p>{g.bank === null ? "The couple still have to check this one" : g.bank ? "It's in their bank" : "Not in their bank"}</p> : <>
       <p>{g.bank === null ? "Is it in your bank?" : g.bank ? "It's in your bank" : "Not in your bank"}<small>{g.bank === false ? "Kept here, but not counted in the total." : g.bank ? "You checked this one." : "We can't see your bank, so only you can tell."}</small></p>
-      {g.bank === null ? <Pair g={g} /> : <button className="btn btn-text btn-small" onClick={() => setBank(g, null)}>Change this</button>}</>}</div></>;
+      {g.bank === null ? <Pair g={g} /> : <><button className="btn btn-text btn-small" onClick={() => setBank(g, null)}>Change this</button><button className="btn btn-text btn-small" onClick={() => onRemove(g)}>Remove this gift</button></>}</>}</div></>;
 }
 
 /* ── Adding cash: ready for the next envelope in the pile as soon as one is in ── */

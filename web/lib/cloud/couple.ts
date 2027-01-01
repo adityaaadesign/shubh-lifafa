@@ -76,7 +76,7 @@ export async function attach(id: string) {
   stops.push(fs.onSnapshot(ref, fresh, s => {
     const d = s.data(); if (!d) { if (!s.metadata.fromCache) gone(); return; }
     role = d.owner === who.uid ? "owner" : d.mateKey === who.key ? "mate" : "helper"; goal = d.goal;
-    news.couple(id, role, { id, one: d.one, two: d.two, date: d.date, upi: d.upi, goal: d.goal, mate: d.mate, done: true }, d.helpers, d.ownerEmail); share();
+    news.couple(id, role, { id, one: d.one, two: d.two, date: d.date, upi: d.upi, goal: d.goal, mate: d.mate, done: true, closing: !!d.closing }, d.helpers, d.ownerEmail); share();
     if (role !== "owner" && !marked && !s.metadata.fromCache) { marked = true; fs.setDoc(fs.doc(ref, "seen", who.key), { at: fs.serverTimestamp() }).catch(() => {}); }
   }, gone));
   stops.push(fs.onSnapshot(fs.query(fs.collection(ref, "gifts"), fs.orderBy("at", "desc")), fresh, s => { gifts = s.docs.map(d => giftOf(d.id, d.data({ serverTimestamps: "estimate" }))); news.gifts(gifts); if (!s.metadata.fromCache) share(); }, gone));
@@ -94,6 +94,19 @@ export async function setHelpers(l: Helper[], dropped?: Helper) {
   const { fs, db } = await load(), ref = fs.doc(db, "envelopes", open), b = fs.writeBatch(db);
   b.update(ref, { helpers: l.map(({ name, email }) => ({ name, email })), helperKeys: l.map(h => emailKey(h.email)) }); if (dropped) b.delete(fs.doc(ref, "seen", emailKey(dropped.email)));
   await b.commit();
+}
+/** Deletes the envelope with everything in it, for good. New gifts are refused from the first step on, so none is left behind.
+    Transactions need the server's answer, so nothing here waits quietly for the internet. If it stops halfway, calling it again carries on. */
+export async function wipe() {
+  const { fs, db } = await load(), id = open, ref = fs.doc(db, "envelopes", id), one = { maxAttempts: 2 };
+  await fs.runTransaction(db, async t => { t.update(ref, { closing: true }); }, one); stop();
+  try {
+    for (const part of ["gifts", "seen"]) for (;;) {
+      const l = (await fs.getDocsFromServer(fs.query(fs.collection(ref, part), fs.limit(200)))).docs; if (!l.length) break;
+      await fs.runTransaction(db, async t => { l.forEach(d => t.delete(d.ref)); }, one);
+    }
+    await fs.runTransaction(db, async t => { t.set(fs.doc(db, "open", id), { gone: true }); t.delete(ref); }, one);
+  } catch (e) { attach(id); throw e; }
 }
 /** Only what changed is sent, so two people working at once don't undo each other. */
 export async function sendChanges(put: { g: Gift; was?: Gift }[], drop: string[], envelope = open) {

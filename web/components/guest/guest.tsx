@@ -1,5 +1,6 @@
 "use client";
 import NumberFlow from "@number-flow/react";
+import { writeTo } from "@/lib/site";
 import { clsx } from "clsx";
 import { Check, Lock, Pencil } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -109,7 +110,7 @@ function Write({ on, who }: { on: boolean; who: string }) {
               <button type="button" className="coin-row" aria-pressed={gift.coin} onClick={g.flipCoin}><Coin /><span><span className="t">Add the ₹1 coin</span><span className="s">So it never ends at zero</span></span><span className="sw" aria-hidden="true"><Check size={16} strokeWidth={3} color="#F7F1E5" /></span></button>
               <div className="sum">
                 <p className={clsx("total", !sum && "none")} aria-live="polite"><span>Your shagun</span><b>{sum ? <NumberFlow value={sum} locales="en-IN" format={{ style: "currency", currency: "INR", maximumFractionDigits: 0 }} willChange /> : "Pick an amount"}</b></p>
-                <p className="private"><Lock size={16} aria-hidden="true" />Hidden from other guests</p>
+                <p className="private"><Lock size={16} aria-hidden="true" /><span>Hidden from other guests. <a href="/privacy#guests" target="_blank" rel="noopener">Privacy</a></span></p>
               </div>
               <button type="submit" className="btn btn-primary">Next</button>
             </section>
@@ -201,6 +202,7 @@ function Done({ who }: { who: string }) {
       </div>}
       <p className="handover">Lifafas for the stage are at the shagun table.</p>
       <div className="foot"><p className="mark" lang="hi">शुभ लिफ़ाफ़ा</p><button type="button" className="btn btn-text" onClick={g.another}>Give another</button></div>
+      <p className="write-us">Trouble with this page? <a href={writeTo("guest page")}>Write to Shubh Lifafa</a></p>
     </>
   );
 }

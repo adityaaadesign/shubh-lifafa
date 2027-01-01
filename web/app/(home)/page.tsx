@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
+import { Count } from "@/components/count";
 import { Hero } from "@/components/home/hero";
 import { LastEnvelope, Posters } from "@/components/home/posters";
 import { Questions } from "@/components/home/questions";
 import { Steps } from "@/components/home/steps";
+
+import { EMAIL, writeTo } from "@/lib/site";
+
+/** The only page search engines may list. */
+export const metadata: Metadata = { robots: { index: true, follow: true }, alternates: { canonical: "/" } };
 
 const GIFTS = [
   { from: "The Sharma family", wish: "सदा सुखी रहो", lang: "hi", amt: "₹501", how: "UPI" },
@@ -15,6 +22,7 @@ export default function Home() {
   return (
     <>
       <a className="skip" href="#why">Skip to the page</a>
+      <Count what="opened" />
       <Hero />
 
       <section id="why" className="why">
@@ -81,7 +89,7 @@ export default function Home() {
           <h2>Now make yours</h2>
           <a className="btn btn-primary light" href="/couple-setup">Make your envelope</a>
         </div>
-        <footer className="wrap"><span><b lang="hi">शुभ लिफ़ाफ़ा</b> Shubh Lifafa</span><span>Paintings adapted from the open collection of the Cleveland Museum of Art.</span></footer>
+        <footer className="wrap"><span><b lang="hi">शुभ लिफ़ाफ़ा</b> Shubh Lifafa</span><span>Questions or feedback: <a href={writeTo("feedback")}>{EMAIL}</a></span><span><a href="/privacy">Privacy</a></span><span>Paintings adapted from the open collection of the Cleveland Museum of Art.</span></footer>
       </section>
     </>
   );

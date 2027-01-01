@@ -13,7 +13,8 @@ const config: NextConfig = {
     ...["guest", "couple-setup", "poster-maker", "ledger"].map(p => ({ source: `/${p}.html`, destination: `/${p}`, permanent: false })),
   ],
   headers: async () => [
-    { source: "/(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex" }, { key: "X-Content-Type-Options", value: "nosniff" }, { key: "Referrer-Policy", value: "no-referrer" }] },
+    { source: "/:path+", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }, // search engines may list the first page and nothing else
+    { source: "/(.*)", headers: [{ key: "X-Content-Type-Options", value: "nosniff" }, { key: "Referrer-Policy", value: "no-referrer" }] },
     { source: "/art/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=86400" }] },
   ],
 };

@@ -475,3 +475,14 @@ Owner's call: only Google sign-in on the couple's side, no phone number, and a f
 - **Show QR** tells people to scan from inside a UPI app. A plain camera may open the same kind of link.
 - **Couple setup:** the ID is checked by pasting it, or by scanning on a computer. The link is an extra.
 - **Not tested yet:** real payments in the four apps. The test sheet is `10-phone-test.md`.
+
+## Ready for strangers (2027-01-01)
+- **Deleting is possible, and hard to do by accident.** The couple type "delete" first, and can download the list before. New gifts are refused from the first step, so none is left behind. If it stops halfway, the list says so and offers to finish.
+- **A deleted envelope leaves its code behind, and nothing else.** The code is on printed posters. If someone else could take it, guests' gifts would land in a stranger's list.
+- **Guests who scan an old poster see that the envelope is closed,** before they pay. When the server can't be reached, they are told after sealing instead.
+- **A UPI gift can be removed** once the couple have said whether it is in their bank. Before this, a guest's name could not be taken off the list.
+- **Visits are counted by us:** five totals a day, no cookies, no outside company. It can't say where people came from, and someone could inflate it.
+- **Two ways in on the first screen:** "Make your envelope" and "Try it as a guest", with one line on what shagun and UPI are for people outside India.
+- **Links show one picture for everyone.** The couple's names stay out of it because they never reach our server.
+- **Search engines may list the first page only.**
+- More than one UPI ID: planned, not built. See `11-more-than-one-upi-id.md`.

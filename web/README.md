@@ -20,3 +20,11 @@ node tests/walk.mjs   # with the site running: walks every screen in Chrome, pic
 - `lib/cloud/config.ts` says which backend; `couple.ts` is sign-in and live list; `send.ts` is the guest's one gift. `firestore.rules` decides who may do what.
 - Tests use a backend on this computer, never the real one: `sh tests/backend.sh`, then `sh tests/serve.sh` (port 5191), then `node tests/rules.mjs`, `together.mjs`, `edge.mjs`, `walk.mjs`, `scan.mjs`.
 - `config.ts` points at the real project, `shubh-lifafa` (database in Mumbai). These values are public by design. To change rules: `firebase deploy --only firestore:rules -P shubh-lifafa`. Pushing to `main` puts the site live, so only on the owner's yes.
+
+## Since 2027-01-01
+- `lib/site.ts` holds the site's address and contact email. The visit counter only counts on that address.
+- Visit totals: Firebase console, Firestore, `counts`, one record per day in India. `opened` home page, `tried` guest page, `sealed` envelopes, `started` envelopes, `signed` in. They include people trying the sample envelope.
+- `tests/launch.mjs` checks deleting, counting, the privacy page and what links and search engines are told.
+- `tests/share-picture.mjs` makes `public/share.jpg`.
+- If you change what is kept, change `app/(home)/privacy/page.tsx` with it.
+- Publish `firestore.rules` before a version of the site that needs them.

@@ -13,10 +13,10 @@ service cloud.firestore {
     function text(v, least, most) { return v is string && v.size() >= least && v.size() <= most; }
 
     function goodEnvelope(e) {
-      return e.keys().hasOnly(['one', 'two', 'date', 'upi', 'goal', 'owner', 'ownerEmail', 'mate', 'mateKey', 'helpers', 'helperKeys', 'made'])
+      return e.keys().hasOnly(['one', 'two', 'date', 'upi', 'goal', 'owner', 'ownerEmail', 'mate', 'mateKey', 'helpers', 'helperKeys', 'made', 'closing'])
         && text(e.one, 1, 60) && text(e.two, 1, 60) && text(e.date, 10, 10) && text(e.upi, 3, 170)
         && (e.goal == null || (e.goal.keys().hasOnly(['title', 'amount']) && text(e.goal.title, 1, 60) && e.goal.amount is int && e.goal.amount > 0))
-        && text(e.mate, 0, 200) && text(e.mateKey, 0, 200)
+        && text(e.mate, 0, 200) && text(e.mateKey, 0, 200) && e.get('closing', false) is bool
         && e.helpers is list && e.helpers.size() <= 20 && e.helperKeys is list && e.helperKeys.size() == e.helpers.size();
     }
     function goodGift(g) {
@@ -33,17 +33,19 @@ service cloud.firestore {
     match /envelopes/{id} {
       allow read: if full(resource.data) || helps(resource.data);
       allow create: if signedIn() && id.matches('[A-Za-z0-9]{8}') && goodEnvelope(request.resource.data)
-        && request.resource.data.owner == request.auth.uid && request.resource.data.ownerEmail == request.auth.token.email;
+        && request.resource.data.owner == request.auth.uid && request.resource.data.ownerEmail == request.auth.token.email
+        && !exists(/databases/$(database)/documents/open/$(id)); // a deleted envelope's code is on printed posters, so nobody may take it again
       allow update: if full(resource.data) && goodEnvelope(request.resource.data)
         && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['owner', 'ownerEmail', 'made']);
-      allow delete: if false;
+      // For good, and only by the couple. It leaves a mark in open/, in the same step, that holds nothing about them.
+      allow delete: if full(resource.data) && getAfter(/databases/$(database)/documents/open/$(id)).data.get('gone', false) == true;
 
       match /gifts/{gift} {
         allow read: if full(envelope(id)) || helps(envelope(id));
         allow create: if gift.size() <= 64 && (
-          (exists(/databases/$(database)/documents/envelopes/$(id)) && guestGift(request.resource.data))
+          (exists(/databases/$(database)/documents/envelopes/$(id)) && !envelope(id).get('closing', false) && guestGift(request.resource.data))
           || (full(envelope(id)) && goodGift(request.resource.data))
-          || (helps(envelope(id)) && goodGift(request.resource.data) && request.resource.data.how == 'cash' && request.resource.data.byKey == me()));
+          || (helps(envelope(id)) && !envelope(id).get('closing', false) && goodGift(request.resource.data) && request.resource.data.how == 'cash' && request.resource.data.byKey == me()));
         // The same guest gift sent twice, because the first answer got lost on a bad line, is not an error.
         allow update: if (full(envelope(id)) && goodGift(request.resource.data))
           || (guestGift(request.resource.data) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['at']));
@@ -61,6 +63,24 @@ service cloud.firestore {
     match /open/{id} {
       allow get: if true;
       allow create, update: if full(envelope(id)) && request.resource.data.keys().hasOnly(['pct']) && request.resource.data.pct is int && request.resource.data.pct >= 0 && request.resource.data.pct <= 100;
+      allow create, update: if full(envelope(id)) && request.resource.data.keys().hasOnly(['gone']) && request.resource.data.gone == true
+        && !existsAfter(/databases/$(database)/documents/envelopes/$(id));
+    }
+
+    // Five totals a day, such as "envelopes sealed". Anyone may add one to one of them. Nobody can read them here, and nothing else fits in.
+    function total(c) { return c.get('opened', 0) + c.get('tried', 0) + c.get('sealed', 0) + c.get('started', 0) + c.get('signed', 0); }
+    function plusOne(c, was) {
+      return c.keys().hasOnly(['opened', 'tried', 'sealed', 'started', 'signed']) && total(c) is int && total(c) == total(was) + 1
+        && c.get('opened', 0) >= was.get('opened', 0) && c.get('tried', 0) >= was.get('tried', 0) && c.get('sealed', 0) >= was.get('sealed', 0)
+        && c.get('started', 0) >= was.get('started', 0) && c.get('signed', 0) >= was.get('signed', 0);
+    }
+    function today(day) { // in India, give or take a few hours
+      let d = day.split('-'); let t = timestamp.date(int(d[0]), int(d[1]), int(d[2]));
+      return request.time > t - duration.value(12, 'h') && request.time < t + duration.value(36, 'h');
+    }
+    match /counts/{day} {
+      allow create: if day.matches('20[0-9]{2}-[01][0-9]-[0-3][0-9]') && today(day) && plusOne(request.resource.data, {});
+      allow update: if today(day) && plusOne(request.resource.data, resource.data);
     }
   }
 }

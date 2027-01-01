@@ -18,9 +18,10 @@ export async function sendGift(envelope: string, g: Sent) {
   if (r.status === 400 || r.status === 403 || r.status === 404) throw new Refused(String(r.status));
   throw new Error(String(r.status)); // busy or down: worth another try
 }
-export async function goalAt(envelope: string): Promise<number | null> {
+/** How close the goal is, in %, or "gone" when the couple have deleted their envelope. */
+export async function goalAt(envelope: string): Promise<number | "gone" | null> {
   try {
-    const r = await fetch(`${REST}/open/${envelope}?key=${CONFIG.apiKey}`, { signal: AbortSignal.timeout(8000) });
-    return r.ok ? Number((await r.json()).fields?.pct?.integerValue ?? 0) : null;
+    const r = await fetch(`${REST}/open/${envelope}?key=${CONFIG.apiKey}`, { signal: AbortSignal.timeout(8000) }); if (!r.ok) return null;
+    const f = (await r.json()).fields; return f?.gone?.booleanValue ? "gone" : Number(f?.pct?.integerValue ?? 0);
   } catch { return null; }
 }

@@ -55,3 +55,8 @@ body.couple { overflow-x: clip; } .couple .phone { font-size: var(--text-md); }
 .enter { display: flex; flex-direction: column; gap: var(--s-3); } .low .error:empty, .enter .error:empty { display: none; } .low .error, .enter .error { text-align: center; margin: 0; }
 .people .mail { overflow-wrap: anywhere; } .pond .example { margin-top: var(--s-2); } .pond .example a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
 .couple-bar button { border: 0; background: none; padding: 0; font: inherit; color: inherit; min-height: 44px; }
+
+/* Writing to us, and deleting everything */
+.help { margin: var(--s-6) 0 0; font-size: var(--text-sm); color: var(--text-muted); } .help a { color: var(--text); text-underline-offset: 3px; overflow-wrap: anywhere; } .wipe-it { padding-inline: 0; width: auto; justify-self: start; align-self: flex-start; margin-top: var(--s-2); }
+.wipe { display: grid; gap: var(--s-3); } .wipe .lead { margin: 0; } .wipe > .btn-text { justify-self: start; padding-inline: 0; } .wipe .acts { margin-top: 0; }
+.half-gone { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); margin: var(--s-4); padding: var(--s-3) var(--s-4); border-radius: var(--radius-inner); background: var(--khadi-0); box-shadow: inset 0 0 0 1px var(--rule); } .half-gone p { margin: 0; font-size: var(--text-sm); } .half-gone b { display: block; } .half-gone .btn { width: auto; padding-inline: var(--s-4); }

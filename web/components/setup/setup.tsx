@@ -18,6 +18,7 @@ import { day, guestLink, type Couple } from "@/lib/couple";
 import { svg } from "@/lib/engines/qr-make";
 import { digits, num, tidy } from "@/lib/money";
 import { goodEmail } from "@/lib/cloud/keys";
+import { count } from "@/lib/count";
 import { canKeep, edit, saveEnvelope, useAwake, useCouple, usePeople, useSession } from "@/lib/stores";
 import { checkLink, useDevice } from "@/lib/upi";
 import { useSteps } from "@/lib/use-steps";
@@ -49,6 +50,7 @@ function Flow() {
   const a = watch(), one = tidy(a.one), two = tidy(a.two), names = [one, two].filter(Boolean).join(" & "), partner = two || "your partner";
 
   // Elders often tap twice, and the second tap lands on the next screen's button. Taps right after a change don't count.
+  const fresh = !saved && step === "c2"; useEffect(() => { if (fresh) count("started"); }, [fresh]);
   const moved = useRef(0); useEffect(() => { moved.current = performance.now(); }, [step]); const calm = (f?: () => unknown) => () => { if (performance.now() - moved.current > 350) f?.(); };
   /** Checks this screen's own answers; puts the cursor in the first one that needs care. */
   async function good(...f: FieldPath<Answers>[]) {

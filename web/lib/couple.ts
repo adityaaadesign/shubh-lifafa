@@ -5,7 +5,7 @@
 import { isId } from "./cloud/keys";
 
 export type Goal = { title: string; amount: number };
-export type Couple = { one: string; two: string; date: string; upi: string; goal: Goal | null; /** The partner's Google address */ mate: string; done: boolean; sample?: boolean; id?: string };
+export type Couple = { one: string; two: string; date: string; upi: string; goal: Goal | null; /** The partner's Google address */ mate: string; done: boolean; sample?: boolean; id?: string; /** Being deleted: posters no longer save gifts */ closing?: boolean };
 /** What a guest's phone knows about the couple. */
 export type Envelope = { id?: string; names: string[]; date: string; place?: string; upi: string; thanks?: string; closed?: boolean; goal?: { title: string; at: number; perPercent: number } };
 
