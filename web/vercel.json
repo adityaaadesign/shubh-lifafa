@@ -2,9 +2,15 @@
   "framework": "nextjs",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [{ "type": "host", "value": "shubh-lifafa.vercel.app" }],
-      "destination": "https://shubh-lifafa.pages.dev/:path*",
+      "destination": "https://shubh-lifafa.pages.dev/",
+      "permanent": false
+    },
+    {
+      "source": "/:path+",
+      "has": [{ "type": "host", "value": "shubh-lifafa.vercel.app" }],
+      "destination": "https://shubh-lifafa.pages.dev/:path+",
       "permanent": false
     }
   ]
