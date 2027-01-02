@@ -15,6 +15,10 @@ node tests/walk.mjs   # with the site running: walks every screen in Chrome, pic
 ```
 `npm run dev` talks to the live backend. To try things without touching it, run the test backend and `sh tests/serve.sh` (below).
 
+## Where it runs
+
+Cloudflare Pages, at https://shubh-lifafa.pages.dev. `npx next build` writes plain files to `out/`; `public/_redirects` and `public/_headers` set the redirects and headers. `npm start` serves `out/` the same way on http://localhost:5190 (`tests/static.mjs`). The old address, shubh-lifafa.vercel.app, stays so that printed posters keep working.
+
 ## Backend (Firebase, free plan)
 
 - `lib/cloud/config.ts` says which backend; `couple.ts` is sign-in and live list; `send.ts` is the guest's one gift. `firestore.rules` decides who may do what.

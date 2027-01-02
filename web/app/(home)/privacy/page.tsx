@@ -37,11 +37,11 @@ export default function Privacy() {
           <li><b>Guests</b> can't see gifts, amounts or who else gave. If there is a goal, they see how close it is, in %.</li>
           <li><b>Anyone with the poster or its link</b> can read the couple's names, wedding date, UPI ID and the name of their goal.</li>
           <li><b>We</b> can open the database, to fix a problem or to answer you.</li>
-          <li><b>Google</b> runs the database and the sign-in. <b>Vercel</b> runs the website. Like any website's hosts, they receive your IP address and browser type.</li>
+          <li><b>Google</b> runs the database and the sign-in. <b>Cloudflare</b> runs the website, and <b>Vercel</b> forwards our old web address to it. Like any website's hosts, they receive your IP address and browser type.</li>
         </ul>
 
         <h2>Where it is</h2>
-        <p>The database is in Mumbai, on Google's servers. Google handles sign-in in the United States. Vercel has servers in several countries.</p>
+        <p>The database is in Mumbai, on Google's servers. Google handles sign-in in the United States. Cloudflare and Vercel have servers in several countries.</p>
 
         <h2>What stays on your phone or computer</h2>
         <p><b>Guests:</b> your unfinished envelope, so you can go to your UPI app and come back. Once it reaches the couple, the amount and blessing are wiped. Your name stays in your browser until you clear its data for this site.</p>
@@ -58,7 +58,7 @@ export default function Privacy() {
 
         <h2>Write to us</h2>
         <p>Shubh Lifafa is made by Aditya Bhosale. For questions or to delete something: <a href={writeTo("privacy")}>{EMAIL}</a></p>
-        <p className="quiet">Last changed on 1 January 2027.</p>
+        <p className="quiet">Last changed on 2 January 2027.</p>
       </main>
     </div>
   );

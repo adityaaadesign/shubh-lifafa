@@ -2,7 +2,7 @@
 
 Send shagun, the Indian wedding gift of money, by UPI and with a blessing. Guests scan a poster at the wedding, pay the couple directly and seal an envelope on their phone.
 
-**[Try it as a guest](https://shubh-lifafa.vercel.app/guest)** · **[Open the site](https://shubh-lifafa.vercel.app)** · **[Read the case study](https://adybh.framer.website/studio/shubh-lifafa)**
+**[Try it as a guest](https://shubh-lifafa.pages.dev/guest)** · **[Open the site](https://shubh-lifafa.pages.dev)** · **[Read the case study](https://adybh.framer.website/studio/shubh-lifafa)**
 
 It is a working test version, designed and built by Aditya Bhosale.
 
@@ -34,7 +34,7 @@ Couples can end up with three mixers when they are saving for a home. At Indian 
 
 ## Built with
 
-Next.js, React and TypeScript. Firebase handles Google sign-in and stores the gifts. The site runs on Vercel.
+Next.js, React and TypeScript. Firebase handles Google sign-in and stores the gifts. The site is built as plain files and runs on Cloudflare Pages.
 
 ## Run it
 
