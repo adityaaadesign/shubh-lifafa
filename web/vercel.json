@@ -1,1 +1,11 @@
-{ "framework": "nextjs" }
+{
+  "framework": "nextjs",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "shubh-lifafa.vercel.app" }],
+      "destination": "https://shubh-lifafa.pages.dev/:path*",
+      "permanent": false
+    }
+  ]
+}
